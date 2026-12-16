@@ -26,9 +26,9 @@ function SignalDots({ value }) {
 
 // ── Table cell helpers ────────────────────────────────────────────────────────
 
-function TH({ children, right = false }) {
+function TH({ children, right = false, title }) {
   return (
-    <th style={{
+    <th scope="col" title={title} style={{
       padding: "10px 12px", fontSize: 9, fontWeight: 700,
       textTransform: "uppercase", letterSpacing: ".08em",
       color: T.dim, textAlign: right ? "right" : "left",
@@ -53,8 +53,8 @@ function TD({ children, right = false, mono = false, color, truncate = false }) 
 
 export function PolyTable({ markets, limit = 8, compact = false }) {
   return (
-    <div style={{ overflowX: "auto", margin: "0 -4px" }}>
-      <table style={{ width: "100%", fontSize: 11, tableLayout: "fixed" }}>
+    <div className="table-scroll" tabIndex={0} role="region" aria-label="Polymarket market table">
+      <table style={{ width: "100%", minWidth: compact ? 460 : 690, fontSize: 12, tableLayout: "fixed" }}>
         <colgroup>
           <col style={{ width: compact ? "42%" : "36%" }} />
           <col style={{ width: "7%" }} />
@@ -72,20 +72,20 @@ export function PolyTable({ markets, limit = 8, compact = false }) {
             <TH right>Yes</TH>
             {!compact && <TH right>No</TH>}
             {!compact && <TH right>Spread</TH>}
-            {!compact && <TH right title="Uncertainty — how far the crowd is from a consensus. 5 dots = maximum uncertainty (price near 50%). More dots = more edge potential.">Unc. (?)</TH>}
+            {!compact && <TH right title="Five dots represent a quoted price near 50¢">Uncertainty</TH>}
             <TH right>24h Vol</TH>
             <TH right>Liq.</TH>
             <TH right>Resolves</TH>
-            <TH right>Edge</TH>
+            <TH right>Attention</TH>
           </tr>
         </thead>
         <tbody>
           {markets.slice(0, limit).map((m, i) => (
-            <tr key={i} style={{ borderBottom: `1px solid rgba(28,28,36,.5)` }}>
-              <TD color={T.sub} truncate>{m.question?.slice(0, compact ? 48 : 56)}</TD>
+            <tr key={m.slug || i} style={{ borderBottom: `1px solid rgba(28,28,36,.5)` }}>
+              <TD color={T.sub}>{m.slug ? <a className="text-link" href={`https://polymarket.com/market/${encodeURIComponent(m.slug)}`} target="_blank" rel="noreferrer">{m.question}</a> : m.question}</TD>
               <TD right mono color={T.green}>{(m.yesPrice * 100).toFixed(0)}¢</TD>
               {!compact && <TD right mono color={T.red}>{(m.noPrice * 100).toFixed(0)}¢</TD>}
-              {!compact && <TD right mono color={T.dim}>{(m.spread * 100).toFixed(1)}¢</TD>}
+              {!compact && <TD right mono color={T.dim}>{Number.isFinite(m.spread) ? `${(m.spread * 100).toFixed(1)}¢` : '—'}</TD>}
               {!compact && (
                 <td style={{ padding: "10px 12px", textAlign: "right" }}>
                   <SignalDots value={m.uncertainty} />

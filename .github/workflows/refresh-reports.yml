@@ -71,27 +71,10 @@ jobs:
           POLYTRADERS_BANKROLL: "100"
 
       - name: Validate generated reports
-        run: |
-          python - <<'PY'
-          import json
-          from datetime import datetime, timedelta, timezone
-          from pathlib import Path
+        run: python -m backend.report_contract --max-age-hours 1
 
-          now = datetime.now(timezone.utc)
-          for name, field in (
-              ("poly2", "categories"),
-              ("polytraders", "opportunities"),
-              ("hedgepoly", "signals"),
-              ("quant_report", "summary"),
-          ):
-              report = json.loads(Path(f"reports/{name}.json").read_text(encoding="utf-8"))
-              if report.get("error") or field not in report:
-                  raise SystemExit(f"{name}: report unavailable")
-              timestamp = datetime.fromisoformat(report["generatedAt"])
-              if not timedelta(0) <= now - timestamp <= timedelta(hours=1):
-                  raise SystemExit(f"{name}: generatedAt is outside this refresh window")
-              print(f"{name}: validated")
-          PY
+      - name: Validate public snapshot contract
+        run: node -e "import('./frontend/scripts/public-reports.mjs').then(module => module.buildPublicReports())"
 
       - name: Commit and push updated reports
         id: commit

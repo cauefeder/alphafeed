@@ -52,6 +52,7 @@ def _fetch_markets(
     *,
     session: Any | None = None,
     sleep_s: float = 0.2,
+    coverage: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Page through the Gamma API. Session is injectable for tests; sleep_s=0
     in tests."""
@@ -61,6 +62,8 @@ def _fetch_markets(
             {"User-Agent": "AlphaFeedMacro/1.0", "Accept": "application/json"}
         )
     all_markets: list[dict[str, Any]] = []
+    fetched = 0
+    interrupted = False
 
     for page in range(pages):
         try:
@@ -78,16 +81,23 @@ def _fetch_markets(
             )
             resp.raise_for_status()
             data = resp.json()
+            if not isinstance(data, list) or any(not isinstance(m, dict) for m in data):
+                raise ValueError("invalid Gamma page")
+            fetched += 1
             if not data:
                 break
             all_markets.extend(data)
-        except requests.RequestException as e:
-            print(f"  [API] Page {page + 1} failed: {e}")
+        except (requests.RequestException, ValueError) as e:
+            print(f"  [API] Page {page + 1} failed: {type(e).__name__}")
+            interrupted = True
             break
         if sleep_s:
             time.sleep(sleep_s)
 
-    print(f"  Fetched {len(all_markets)} markets from {pages} pages")
+    if coverage is not None:
+        coverage.update(status=("partial" if fetched else "error") if interrupted else "complete",
+                        pagesRequested=pages, pagesFetched=fetched, marketsFetched=len(all_markets))
+    print(f"  Fetched {len(all_markets)} markets from {fetched}/{pages} pages")
     return all_markets
 
 
@@ -136,14 +146,19 @@ def _parse_market_info(
             pass
 
     raw_slug = raw.get("slug", "")
+    volume_total = raw.get("volume")
+    liquidity = raw.get("liquidityClob")
+    if liquidity is None:
+        liquidity = raw.get("liquidity")
     return {
         "question": raw.get("question", "Unknown"),
+        "conditionId": raw.get("conditionId"),
         "slug": raw_slug,
         "url": f"https://polymarket.com/event/{raw_slug}" if raw_slug else "https://polymarket.com",
         "yes_price": round(yes_price, 4) if yes_price is not None else None,
         "volume_24h": round(volume_24h, 0),
-        "volume_total": round(float(raw.get("volume") or 0), 0),
-        "liquidity": round(float(raw.get("liquidityClob") or raw.get("liquidity") or 0), 0),
+        "volume_total": round(float(volume_total), 0) if volume_total not in (None, "") else None,
+        "liquidity": round(float(liquidity), 0) if liquidity not in (None, "") else None,
         "days_left": round(days_left, 1) if days_left is not None else None,
     }
 
@@ -211,12 +226,14 @@ def _classify(
 
 def run_export(pages: int = 8) -> dict[str, Any]:
     print(f"  Fetching Polymarket macro data ({pages} pages = ~{pages*100} markets)...")
-    raw = _fetch_markets(pages)
+    coverage: dict[str, Any] = {}
+    raw = _fetch_markets(pages, coverage=coverage)
 
-    if not raw:
+    if coverage.get("status") == "error":
         return {
             "generatedAt": datetime.now(timezone.utc).isoformat(),
             "error": "No markets returned from Polymarket API",
+            "coverage": coverage,
             "totalMarkets": 0,
             "categories": {},
             "topVolume": [],
@@ -243,6 +260,7 @@ def run_export(pages: int = 8) -> dict[str, Any]:
 
     return {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "coverage": coverage,
         "totalMarkets": total,
         "categories": categories_out,
         "topVolume": top_volume,

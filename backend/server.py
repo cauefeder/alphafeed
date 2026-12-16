@@ -38,6 +38,11 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+if __package__:
+    from .report_contract import REPORT_FIELDS, report_health
+else:
+    from report_contract import REPORT_FIELDS, report_health
+
 # ── Logging ───────────────────────────────────────────────────────────────────
 
 logging.basicConfig(
@@ -218,25 +223,14 @@ _REPORT_STALE_HOURS = 26  # flag as stale if older than this (covers 24h cron + 
 def health() -> dict:
     now = datetime.now(timezone.utc)
     reports: dict[str, dict] = {}
-    for name in ["polytraders", "poly2", "quant_report", "hedgepoly"]:
+    for name in REPORT_FIELDS:
         path = REPORTS_DIR / f"{name}.json"
         if not path.exists():
             reports[name] = {"status": "missing"}
             continue
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            gen = data.get("generatedAt")
-            if not gen:
-                reports[name] = {"status": "unknown", "age_hours": None}
-                continue
-            dt = datetime.fromisoformat(gen.replace("Z", "+00:00"))
-            age_h = (now - dt).total_seconds() / 3600
-            status = "error" if age_h < -5 / 60 else ("stale" if age_h > _REPORT_STALE_HOURS else "ok")
-            reports[name] = {
-                "status": status,
-                "age_hours": round(age_h, 1),
-                "generatedAt": gen,
-            }
+            reports[name] = report_health(name, data, now, _REPORT_STALE_HOURS)
         except Exception as exc:
             reports[name] = {"status": "error", "detail": type(exc).__name__}
 

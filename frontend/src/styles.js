@@ -8,6 +8,54 @@ import { T } from "./tokens.js";
 export const globalCss = `
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; color-scheme: dark; background: ${T.bg}; }
+  .app-shell { min-height: 100vh; color: ${T.text}; font-family: ${T.sans}; }
+  .site-header { border-bottom: 1px solid ${T.ln}; background: ${T.s0}; }
+  .header-inner, .primary-nav, .main-view { width: min(100%, 1140px); margin-inline: auto; padding-inline: clamp(12px, 3vw, 28px); }
+  .header-inner, .header-actions, .brand { display: flex; align-items: center; gap: 10px; }
+  .header-inner { justify-content: space-between; min-height: 64px; flex-wrap: wrap; padding-block: 8px; }
+  .header-actions { flex-wrap: wrap; }
+  .brand { text-decoration: none; color: ${T.text}; font-size: 18px; font-weight: 750; }
+  .brand img { border-radius: 9px; }
+  .brand span span { color: ${T.green}; }
+  .primary-nav { display: flex; flex-wrap: wrap; gap: 3px 6px; }
+  .nav-link { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 10px; text-decoration: none; color: ${T.sub}; font-size: 13px; }
+  .primary-nav .nav-link { border-bottom: 2px solid transparent; }
+  .nav-link:hover, .nav-link.selected, .text-link { color: ${T.green}; }
+  .primary-nav .nav-link.selected { border-bottom-color: ${T.green}; }
+  .main-view { padding-block: 24px; min-width: 0; }
+  .main-view h1 { margin: 0 0 16px; font-size: clamp(23px, 4vw, 31px); letter-spacing: -.035em; }
+  .overview-grid, .research-grid, .status-grid, .metric-grid { display: grid; gap: 10px; margin-bottom: 12px; }
+  .overview-grid, .research-grid, .status-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); }
+  .metric-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); }
+  .metric-card { border: 1px solid ${T.ln}; background: ${T.s1}; border-radius: 14px; padding: 16px; }
+  .metric-card h2 { font-size: 15px; margin: 0; }
+  .metric-card h2 span { color: ${T.sub}; font-size: 12px; margin-left: 4px; }
+  .metric-card strong { display: block; color: ${T.green}; font: 650 clamp(22px, 4vw, 32px)/1.35 ${T.mono}; margin-block: 9px; }
+  .feed-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; min-width: 0; margin-block: 5px 10px; color: ${T.sub}; font-size: 12px; line-height: 1.55; }
+  .feed-state { font-weight: 650; }
+  .feed-state.current { color: ${T.green}; }
+  .feed-state.stale, .feed-state.partial, .feed-state.unavailable { color: ${T.amber}; }
+  .status-grid .feed-note { flex-direction: column; padding: 14px; margin: 0; background: ${T.s1}; border: 1px solid ${T.ln}; border-radius: 12px; }
+  .status-grid .feed-note .sr-only { position: static; width: auto; height: auto; clip-path: none; font-weight: 700; color: ${T.text}; }
+  .empty-copy { font-size: 13px; color: ${T.sub}; line-height: 1.55; }
+  .text-link { text-underline-offset: 3px; }
+  .card > .text-link { display: inline-block; margin-top: 10px; font-size: 13px; }
+  .market-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+  .market-controls label { display: grid; gap: 4px; font-size: 12px; color: ${T.sub}; }
+  .market-controls input, .market-controls select { min-height: 38px; max-width: 100%; padding: 5px 8px; border: 1px solid ${T.ln2}; border-radius: 7px; color: ${T.text}; background: ${T.s2}; font: inherit; }
+  .table-scroll { max-width: 100%; overflow-x: auto; }
+  .simple-table { margin-top: 8px; width: 100%; min-width: 500px; font-size: 12px; }
+  .simple-table th, .simple-table td { text-align: right; padding: 9px; border-bottom: 1px solid ${T.ln}; }
+  .simple-table th:first-child, .simple-table td:first-child { text-align: left; }
+  .section-title { font-size: 18px; }
+  .sort-button { padding: 5px; color: inherit; border: 0; background: none; font: inherit; cursor: pointer; white-space: nowrap; }
+  .observations { list-style: none; padding: 0; margin: 0; }
+  .observations li { padding-block: 9px; border-top: 1px solid ${T.ln}; overflow-wrap: anywhere; font-size: 13px; }
+  .observation-detail { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 5px; color: ${T.sub}; font-size: 12px; }
+  .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip-link:focus { position: fixed; inset: 8px auto auto 8px; z-index: 3; background: ${T.s2}; color: ${T.text}; padding: 10px; }
+  :focus-visible { outline: 2px solid ${T.green}; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
   @keyframes fadeUp  { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
   @keyframes glow    { 0%,100%{box-shadow:0 0 12px rgba(52,211,153,.22),0 0 32px rgba(52,211,153,.07)} 50%{box-shadow:0 0 22px rgba(52,211,153,.4),0 0 52px rgba(52,211,153,.13)} }

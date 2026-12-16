@@ -41,6 +41,9 @@ def format_message(report: dict) -> str:
         f"📊 <b>Weekly Quant Report</b> — Week of {week}",
         "",
     ]
+    if report.get("coverage", {}).get("status") == "partial":
+        skipped = summary.get("skippedMissingEnrichment", 0)
+        lines.extend([f"⚠️ Partial coverage · {skipped} candidates excluded for missing market data", ""])
 
     # Macro Pulse
     trends = report.get("categoryTrends", {})

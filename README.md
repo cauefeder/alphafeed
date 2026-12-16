@@ -2,7 +2,7 @@
 
 A quant dashboard integrating BTC volatility analysis, Polymarket prediction markets, and smart-money consensus signals from the PolyTraders and HedgePoly projects.
 
-**Live demo**: Deploy frontend to Vercel/Netlify · backend to Render/Railway
+**Live dashboard**: [AlphaFeed](https://alphafeed.vercel.app/)
 
 ---
 
@@ -10,12 +10,11 @@ A quant dashboard integrating BTC volatility analysis, Polymarket prediction mar
 
 | Tab | Data |
 |-----|------|
-| **Overview** | BTC price, DVOL index chart, top Polymarket opportunities |
-| **Vol Curve** | Intraday RV vs IV, day-of-week seasonality, historical HV |
-| **Term Struct** | BTC options IV surface by expiry (Deribit) |
-| **Polymarket** | All active markets ranked by edge score + **Resolves In** column |
-| **Alpha** | Kelly-sized trade opportunities from top traders + smart-money signals |
-| **Config** | Data source status, quick-start guide |
+| **Overview** | BTC/USDT spot, Deribit DVOL, and Polymarket activity |
+| **Markets** | Searchable attention-ranked catalogue and macro categories |
+| **BTC Volatility** | DVOL history, realized volatility, and near-ATM IV by expiry |
+| **Research** | PolyTraders observations, HedgePoly consensus, and model diagnostics |
+| **Data status** | Source timestamps, freshness, availability, and reported coverage |
 
 All external APIs are **free and require no authentication**.
 
@@ -38,11 +37,11 @@ AlphaFeed/
 │   │   ├── tokens.js           # Design system tokens
 │   │   ├── styles.js           # Global CSS string
 │   │   ├── math.js             # Pure vol / Kelly math
-│   │   ├── api.js              # Data fetchers + seed data
+│   │   ├── api.js              # Live and snapshot data fetchers
 │   │   ├── components/         # Shared UI primitives
 │   │   └── tabs/               # One file per tab
 │   └── index.html
-├── reports/                    # JSON outputs from adapters (gitignored)
+├── reports/                    # Published JSON outputs from adapters
 ├── tests/                      # pytest suite
 ├── .github/workflows/ci.yml    # CI: pytest + npm build
 ├── render.yaml                 # Render.com deploy config
@@ -87,7 +86,7 @@ API available at `http://localhost:8000` · Docs at `http://localhost:8000/docs`
 
 ### 3. Alpha signals (optional)
 
-The Alpha tab shows trade signals from the PolyTraders and HedgePoly projects.
+The Research page shows observations from the PolyTraders and HedgePoly projects.
 If you have those projects available, set their paths in `.env`:
 
 ```env
@@ -153,6 +152,8 @@ Set environment variable:
 VITE_API_BASE=https://your-backend.onrender.com
 ```
 
+The build packages the four validated report files into `/report-snapshots/latest.json` using a dashboard field allowlist. GitHub Actions `Refresh Reports` publishes the four source reports together. `Weekly Quant Report` reads the latest published snapshot and sends its existing Telegram digest. The mobile API continues to read the report JSON from FastAPI.
+
 ### Backend → Render / Railway
 
 Point the service to `backend/` with:
@@ -170,6 +171,7 @@ Start: uvicorn server:app --host 0.0.0.0 --port $PORT
 pip install -r backend/requirements.txt -r backend/requirements-dev.txt
 
 pytest tests/ -v
+cd frontend && npm test && npm run build
 ```
 
 ---

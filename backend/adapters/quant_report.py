@@ -5,7 +5,7 @@ Reads reports/polytraders.json + reports/poly2.json,
 scores every polytraders opportunity with the committed model,
 writes reports/quant_report.json.
 
-Usage (invoked by GitHub Actions every Sunday):
+Usage (invoked by the scheduled report publisher):
   python backend/adapters/quant_report.py
 """
 from __future__ import annotations
@@ -26,6 +26,7 @@ except ImportError:
 
 import json
 import logging
+from math import isfinite
 import time
 from datetime import datetime, timezone
 
@@ -106,15 +107,23 @@ _WIN_PROB_MODEL = _load_win_prob_model()
 GAMMA_URL = "https://gamma-api.polymarket.com/markets"
 
 
-def _days_left(end_date_str: str | None) -> float:
+ENRICHMENT_FIELDS = ("volume_24h", "volume_total", "liquidity", "days_left")
+
+
+def _days_left(end_date_str: str | None) -> float | None:
     if not end_date_str:
-        return 14.0
+        return None
     try:
         dt = datetime.fromisoformat(end_date_str.replace("Z", "+00:00"))
         delta = (dt - datetime.now(timezone.utc)).total_seconds()
         return max(round(delta / 86400, 1), 0.0)
-    except Exception:
-        return 14.0
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+def _complete_enrichment(market: dict) -> bool:
+    return all(isinstance(value, (float, int)) and isfinite(value) and value >= 0
+               for value in (market.get(key) for key in ENRICHMENT_FIELDS))
 
 
 def fetch_gamma_enrichment(slugs: list[str]) -> dict[str, dict]:
@@ -131,10 +140,13 @@ def fetch_gamma_enrichment(slugs: list[str]) -> dict[str, dict]:
             data = resp.json()
             if data:
                 m = data[0]
+                volume_total = m.get("volumeNum")
+                if volume_total is None:
+                    volume_total = m.get("volume")
+                values = (m.get("volume24hr"), volume_total, m.get("liquidity"))
                 enrichment[slug] = {
-                    "volume_24h":   float(m.get("volume24hr") or 0),
-                    "volume_total": float(m.get("volumeNum") or m.get("volume") or 0),
-                    "liquidity":    float(m.get("liquidity") or 0),
+                    **dict(zip(ENRICHMENT_FIELDS[:3], (float(x) if x not in (None, "") else None for x in values))),
+                    "conditionId":  m.get("conditionId"),
                     "days_left":    _days_left(m.get("endDate")),
                     "_category":    _infer_category_from_slug(slug, m),
                 }
@@ -143,6 +155,29 @@ def fetch_gamma_enrichment(slugs: list[str]) -> dict[str, dict]:
             logger.debug("Gamma enrichment failed for %s: %s", slug, exc)
     logger.info("Gamma enrichment: %d/%d slugs resolved", len(enrichment), len(slugs))
     return enrichment
+
+
+def _market_index(poly2: dict) -> tuple[dict, dict]:
+    slugs: dict = {}
+    identities: dict = {}
+    for category, data in poly2.get("categories", {}).items():
+        for market in data.get("markets", []):
+            if not _complete_enrichment(market):
+                continue
+            row = {**market, "_category": category}
+            if market.get("slug"):
+                slugs.setdefault(market["slug"], row)
+            if market.get("conditionId"):
+                identities.setdefault(market["conditionId"].lower(), row)
+    return slugs, identities
+
+
+def _compatible_market(opp: dict, row: dict | None) -> dict | None:
+    if row is None or not _complete_enrichment(row):
+        return None
+    expected = str(opp.get("conditionId") or "").lower()
+    actual = str(row.get("conditionId") or "").lower()
+    return None if expected and actual and expected != actual else row
 
 
 def score_opportunity(opp: dict, model, calibration: dict) -> dict:
@@ -287,30 +322,31 @@ def run_inference(
     for markets outside the poly2 macro universe (e.g., sports, crypto).
     """
     # Build poly2 lookup by slug across all categories
-    poly2_by_slug: dict = {}
-    for cat_name, cat_data in poly2.get("categories", {}).items():
-        for m in cat_data.get("markets", []):
-            slug = m.get("slug")
-            if slug:
-                poly2_by_slug[slug] = {**m, "_category": cat_name}
+    poly2_by_slug, poly2_by_id = _market_index(poly2)
 
     gamma_enrichment = gamma_enrichment or {}
 
     # Score each opportunity
     scored: list = []
+    missing_enrichment = 0
     for opp in polytraders.get("opportunities", []):
         if "curPrice" not in opp:
             logger.warning("Skipping opportunity missing curPrice: %s", opp.get("slug"))
             continue
         slug = opp.get("slug", "")
         # poly2 wins (macro/geopolitics/crypto already enriched); Gamma fills the gaps
-        enrich = poly2_by_slug.get(slug) or gamma_enrichment.get(slug) or {}
+        condition = str(opp.get("conditionId") or "").lower()
+        enrich = (poly2_by_id.get(condition) or _compatible_market(opp, poly2_by_slug.get(slug))
+                  or _compatible_market(opp, gamma_enrichment.get(slug)))
+        if enrich is None:
+            missing_enrichment += 1
+            continue
         enriched = {
             **opp,
-            "volume_24h":  enrich.get("volume_24h", 0),
-            "volumeTotal": enrich.get("volume_total", 0),
-            "liquidity":   enrich.get("liquidity", 0),
-            "days_left":   enrich.get("days_left", 14),
+            "volume_24h":  enrich["volume_24h"],
+            "volumeTotal": enrich["volume_total"],
+            "liquidity":   enrich["liquidity"],
+            "days_left":   enrich["days_left"],
             "category":    enrich.get("_category", _infer_category_from_slug(slug, title=opp.get("title", ""))),
         }
         opp_scored = score_opportunity(enriched, model, calibration)
@@ -369,11 +405,13 @@ def run_inference(
 
     return {
         "generatedAt":   datetime.now(timezone.utc).isoformat(),
+        "coverage": {"status": "partial" if missing_enrichment or poly2.get("coverage", {}).get("status") == "partial" else "complete"},
         "weekOf":        datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "modelVersion":  model_version,
         "modelAuc":      metrics.get("testAuc", 0),
         "summary": {
             "totalScored":         len(scored),
+            "skippedMissingEnrichment": missing_enrichment,
             "tierA":               tier_a,
             "tierB":               tier_b,
             "tierC":               tier_c,
@@ -404,15 +442,12 @@ def main() -> None:
     calibration = json.loads(calibration_path.read_text(encoding="utf-8"))
 
     # Build poly2 slug set to find uncovered opportunities
-    poly2_slugs: set[str] = set()
-    for cat_data in poly2.get("categories", {}).values():
-        for m in cat_data.get("markets", []):
-            if m.get("slug"):
-                poly2_slugs.add(m["slug"])
+    poly2_slugs, poly2_ids = _market_index(poly2)
 
     uncovered = [
         opp["slug"] for opp in polytraders.get("opportunities", [])
-        if opp.get("slug") and opp["slug"] not in poly2_slugs
+        if opp.get("slug") and str(opp.get("conditionId") or "").lower() not in poly2_ids
+        and not _compatible_market(opp, poly2_slugs.get(opp["slug"]))
     ]
     gamma_enrichment: dict = {}
     if uncovered:
