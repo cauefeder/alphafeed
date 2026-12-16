@@ -70,7 +70,7 @@ export function VolCurveTab({ hourlyVol, weekdayVol, histVol, nowUTC, dvol }) {
         </ResponsiveContainer>
       </Panel>}
 
-      {histVol.length > 0 && <Panel title="Historical Realized Volatility" sub="Daily series from Deribit" delay="d3">
+      {histVol.length > 0 && <Panel title="Historical Realized Volatility" sub="Deribit observations in UTC" delay="d3">
         <ResponsiveContainer width="100%" height={180}>
           <AreaChart data={histVol} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
             <defs>

@@ -49,14 +49,21 @@ export default function AlphaFeed() {
     requested.forEach(key => pending.current.add(key));
     setLoading([...pending.current]);
     for (const key of requested) {
-      Promise.resolve().then(providers[key]).catch(() => null).then(data => {
+      function update(data, provisional = false) {
         const finished = Date.now();
-        cache.current = { ...cache.current, [key]: acceptFeed(key, data, cache.current[key], finished) };
-        pending.current.delete(key);
-        setSnapshot(cache.current);
-        setLoading([...pending.current]);
-        setNow(finished);
-      });
+        const previous = cache.current[key];
+        if (!provisional || !previous?.asOf || Date.parse(data.asOf) >= Date.parse(previous.asOf)) {
+          cache.current = { ...cache.current, [key]: acceptFeed(key, data, previous, finished) };
+          setSnapshot(cache.current);
+          setNow(finished);
+        }
+        if (!provisional) {
+          pending.current.delete(key);
+          setLoading([...pending.current]);
+        }
+      }
+      Promise.resolve().then(() => providers[key](data => update(data, true)))
+        .catch(() => null).then(data => update(data));
     }
   }, []);
 

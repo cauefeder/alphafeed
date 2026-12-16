@@ -43,3 +43,21 @@ test('report replay and future timestamps do not replace a more recent accepted 
   }
   assert.equal(snapshots.feedState('alpha', first, now + 26 * 3600_000, false), 'stale');
 });
+
+test('a stale bundle is available immediately while the API refreshes it', async () => {
+  const displayed = [];
+  const stale = alpha(date(27));
+  const fresh = alpha(date(1));
+  const selected = await snapshots.resolveReport('alpha', stale, async () => fresh, item => displayed.push(item), now);
+  assert.equal(displayed[0].data, stale);
+  assert.equal(selected.data, fresh);
+  assert.equal(selected.source, 'AlphaFeed API');
+});
+
+test('a current bundle needs no API call and a failed fallback keeps the most recent usable report', async () => {
+  const fresh = alpha(date(1));
+  assert.equal((await snapshots.resolveReport('alpha', fresh, () => assert.fail('unexpected API call'), () => {}, now)).data, fresh);
+  const stale = alpha(date(27));
+  const older = alpha(date(30));
+  assert.equal((await snapshots.resolveReport('alpha', stale, async () => older, () => {}, now)).data, stale);
+});

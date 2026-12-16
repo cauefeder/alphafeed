@@ -122,7 +122,7 @@ def _days_left(end_date_str: str | None) -> float | None:
 
 
 def _complete_enrichment(market: dict) -> bool:
-    return all(isinstance(value, (float, int)) and isfinite(value) and value >= 0
+    return not market.get("missingEnrichment") and all(isinstance(value, (float, int)) and isfinite(value) and value >= 0
                for value in (market.get(key) for key in ENRICHMENT_FIELDS))
 
 

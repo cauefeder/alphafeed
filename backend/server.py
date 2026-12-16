@@ -169,6 +169,12 @@ def _fetch_polymarket() -> list[dict]:
                 continue
             yes = float(prices[0])
             no = float(prices[1]) if len(prices) > 1 else round(1 - yes, 2)
+            labels = m.get("outcomes")
+            if isinstance(labels, str):
+                try:
+                    labels = json.loads(labels)
+                except json.JSONDecodeError:
+                    labels = None
             spread = float(m.get("spread") or abs(1 - yes - no))
             liquidity = float(m.get("liquidity") or 0)
             vol24 = float(m.get("volume24hr") or 0)
@@ -182,6 +188,7 @@ def _fetch_polymarket() -> list[dict]:
                 "resolvesIn": _resolves_in(m.get("endDate")),
                 "yesPrice": yes,
                 "noPrice": no,
+                "outcomes": labels[:2] if isinstance(labels, list) else None,
                 "spread": round(spread, 4),
                 "volume24hr": vol24,
                 "liquidity": liquidity,

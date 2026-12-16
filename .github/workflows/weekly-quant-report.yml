@@ -1,9 +1,7 @@
 name: Weekly Quant Report
 
 on:
-  schedule:
-    - cron: "0 20 * * 0"   # Sunday 20:00 UTC
-  workflow_dispatch:         # allow manual trigger
+  workflow_dispatch:
 
 concurrency:
   group: alphafeed-weekly-digest

@@ -19,10 +19,11 @@ export function MacroReportTab({ macroReport }) {
     </div>}
     {markets.length ? <div className="table-scroll" tabIndex={0} role="region" aria-label="Categorized market table">
       <table className="simple-table">
-        <thead><tr>{['Market', 'YES price', '24h volume', 'Liquidity', 'Days left'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+        <thead><tr>{['Market', 'First outcome', '24h volume', 'Liquidity', 'Days left'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
         <tbody>{markets.map((market, i) => <tr key={market.slug || i}>
           <td>{market.slug ? <a className="text-link" href={`https://polymarket.com/market/${encodeURIComponent(market.slug)}`} target="_blank" rel="noreferrer">{market.question}</a> : market.question}</td>
-          <td>{cents(market.yes_price)}</td><td>{dollars(market.volume_24h)}</td><td>{dollars(market.liquidity)}</td>
+          <td>{typeof market.firstOutcome === 'string' && <div>{market.firstOutcome}</div>}{cents(market.yes_price)}</td>
+          <td>{dollars(market.volume_24h)}</td><td>{dollars(market.missingEnrichment?.includes('liquidity') ? null : market.liquidity)}</td>
           <td>{Number.isFinite(market.days_left) ? market.days_left.toFixed(1) : '—'}</td>
         </tr>)}</tbody>
       </table>

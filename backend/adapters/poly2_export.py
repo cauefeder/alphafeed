@@ -150,15 +150,25 @@ def _parse_market_info(
     liquidity = raw.get("liquidityClob")
     if liquidity is None:
         liquidity = raw.get("liquidity")
+    outcomes = raw.get("outcomes")
+    if isinstance(outcomes, str):
+        try:
+            outcomes = json.loads(outcomes)
+        except json.JSONDecodeError:
+            outcomes = None
+    first_outcome = outcomes[0] if isinstance(outcomes, list) and outcomes and isinstance(outcomes[0], str) else None
+    missing = [field for field, value in (("volume_total", volume_total), ("liquidity", liquidity)) if value in (None, "")]
     return {
         "question": raw.get("question", "Unknown"),
         "conditionId": raw.get("conditionId"),
         "slug": raw_slug,
         "url": f"https://polymarket.com/event/{raw_slug}" if raw_slug else "https://polymarket.com",
         "yes_price": round(yes_price, 4) if yes_price is not None else None,
+        "firstOutcome": first_outcome,
         "volume_24h": round(volume_24h, 0),
-        "volume_total": round(float(volume_total), 0) if volume_total not in (None, "") else None,
-        "liquidity": round(float(liquidity), 0) if liquidity not in (None, "") else None,
+        "volume_total": round(float(volume_total or 0), 0),
+        "liquidity": round(float(liquidity or 0), 0),
+        "missingEnrichment": missing,
         "days_left": round(days_left, 1) if days_left is not None else None,
     }
 

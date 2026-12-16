@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { REPORT_FILES, validateReport } from '../src/snapshot.mjs';
 
 const pick = (row, fields) => Object.fromEntries(fields.filter(key => Object.hasOwn(row, key)).map(key => [key, row[key]]));
-const marketFields = ['question', 'slug', 'url', 'yes_price', 'volume_24h', 'liquidity', 'days_left'];
+const marketFields = ['question', 'slug', 'url', 'yes_price', 'firstOutcome', 'volume_24h', 'liquidity', 'days_left'];
 
 export function publicReport(key, report) {
   if (!validateReport(key, report)) throw Error(`Invalid report: ${key}`);
@@ -18,7 +18,9 @@ export function publicReport(key, report) {
     case 'macro':
       return { ...base, totalMarkets: report.totalMarkets,
         categories: Object.fromEntries(Object.entries(report.categories).map(([name, cat]) => [name, {
-          ...pick(cat, ['name', 'count']), markets: cat.markets.map(row => pick(row, marketFields)),
+          ...pick(cat, ['name', 'count']), markets: cat.markets.map(row => ({ ...pick(row, marketFields),
+            ...(row.missingEnrichment?.includes('liquidity') ? { liquidity: null } : {}),
+          })),
         }])) };
     case 'quant':
       return { ...base, ...pick(report, ['weekOf', 'modelVersion', 'modelAuc']),

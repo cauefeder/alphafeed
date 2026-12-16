@@ -152,7 +152,7 @@ Set environment variable:
 VITE_API_BASE=https://your-backend.onrender.com
 ```
 
-The build packages the four validated report files into `/report-snapshots/latest.json` using a dashboard field allowlist. GitHub Actions `Refresh Reports` publishes the four source reports together. `Weekly Quant Report` reads the latest published snapshot and sends its existing Telegram digest. The mobile API continues to read the report JSON from FastAPI.
+The build packages the four validated report files into `/report-snapshots/latest.json` using a dashboard field allowlist. GitHub Actions `Refresh Reports` publishes the four source reports together and sends the Sunday Telegram digest from that published commit. `Weekly Quant Report` supports on-demand delivery from the latest published snapshot. The mobile API continues to read the report JSON from FastAPI.
 
 ### Backend → Render / Railway
 

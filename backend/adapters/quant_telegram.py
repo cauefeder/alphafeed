@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
+from html import escape
 from pathlib import Path
 
 _HERE = Path(__file__).resolve()
@@ -54,11 +55,12 @@ def format_message(report: dict) -> str:
             top = top_list[0] if top_list else None
             total = data.get("totalMarkets", 0)
             if top:
-                pct = round(top["yes_price"] * 100)
-                q = top["question"][:50]
-                url = top.get("url", "")
+                price = top.get("yes_price")
+                quote = f" ({round(price * 100)}¢)" if isinstance(price, (int, float)) else ""
+                q = escape(top["question"][:50])
+                url = escape(top.get("url") or "", quote=True)
                 link = f'<a href="{url}">{q}…</a>' if url else q
-                lines.append(f"• {cat.title()}: {total} mkts · top: {link} ({pct}%)")
+                lines.append(f"• {cat.title()}: {total} mkts · top: {link}{quote}")
             else:
                 lines.append(f"• {cat.title()}: {total} markets")
         lines.append("")
@@ -80,10 +82,10 @@ def format_message(report: dict) -> str:
     if tier_a_opps:
         lines.append(f"🟢 <b>Tier A signals ({len(tier_a_opps)})</b>")
         for opp in tier_a_opps[:4]:
-            title = opp.get("title", "?")[:45]
+            title = escape(opp.get("title", "?")[:45])
             score = opp.get("quantScore", 0)
             crowd = round((opp.get("curPrice") or 0) * 100)
-            url = opp.get("url", "")
+            url = escape(opp.get("url") or "", quote=True)
             link = f'<a href="{url}">{title}</a>' if url else title
             lines.append(f"• {link} — signal {score:.2f} | crowd {crowd}%")
         lines.append("")
@@ -93,9 +95,9 @@ def format_message(report: dict) -> str:
     if tier_b_opps:
         lines.append("🟡 <b>Tier B highlights</b>")
         for opp in tier_b_opps[:3]:
-            title = opp.get("title", "?")[:40]
+            title = escape(opp.get("title", "?")[:40])
             score = opp.get("quantScore", 0)
-            url = opp.get("url", "")
+            url = escape(opp.get("url") or "", quote=True)
             link = f'<a href="{url}">{title}</a>' if url else title
             lines.append(f"• {link} — signal {score:.2f}")
         lines.append("")
@@ -105,7 +107,7 @@ def format_message(report: dict) -> str:
     if insights:
         lines.append("💡 <b>Conclusions</b>")
         for s in insights[:3]:
-            lines.append(f"• {s}")
+            lines.append(f"• {escape(s)}")
         lines.append("")
 
     lines.append(f"{n_scored} markets scored · Model AUC {model_auc:.2f} · Not financial advice")

@@ -54,11 +54,11 @@ function TD({ children, right = false, mono = false, color, truncate = false }) 
 export function PolyTable({ markets, limit = 8, compact = false }) {
   return (
     <div className="table-scroll" tabIndex={0} role="region" aria-label="Polymarket market table">
-      <table style={{ width: "100%", minWidth: compact ? 460 : 690, fontSize: 12, tableLayout: "fixed" }}>
+      <table style={{ width: "100%", minWidth: compact ? 505 : 780, fontSize: 12, tableLayout: "fixed" }}>
         <colgroup>
-          <col style={{ width: compact ? "42%" : "36%" }} />
-          <col style={{ width: "7%" }} />
-          {!compact && <col style={{ width: "7%" }} />}
+          <col style={{ width: compact ? "34%" : "28%" }} />
+          <col style={{ width: compact ? "17%" : "12%" }} />
+          {!compact && <col style={{ width: "12%" }} />}
           {!compact && <col style={{ width: "7%" }} />}
           {!compact && <col style={{ width: "9%" }} />}
           <col style={{ width: "10%" }} />
@@ -69,8 +69,8 @@ export function PolyTable({ markets, limit = 8, compact = false }) {
         <thead>
           <tr style={{ borderBottom: `1px solid ${T.ln}` }}>
             <TH>Market</TH>
-            <TH right>Yes</TH>
-            {!compact && <TH right>No</TH>}
+            <TH right>First outcome</TH>
+            {!compact && <TH right>Second outcome</TH>}
             {!compact && <TH right>Spread</TH>}
             {!compact && <TH right title="Five dots represent a quoted price near 50¢">Uncertainty</TH>}
             <TH right>24h Vol</TH>
@@ -83,8 +83,12 @@ export function PolyTable({ markets, limit = 8, compact = false }) {
           {markets.slice(0, limit).map((m, i) => (
             <tr key={m.slug || i} style={{ borderBottom: `1px solid rgba(28,28,36,.5)` }}>
               <TD color={T.sub}>{m.slug ? <a className="text-link" href={`https://polymarket.com/market/${encodeURIComponent(m.slug)}`} target="_blank" rel="noreferrer">{m.question}</a> : m.question}</TD>
-              <TD right mono color={T.green}>{(m.yesPrice * 100).toFixed(0)}¢</TD>
-              {!compact && <TD right mono color={T.red}>{(m.noPrice * 100).toFixed(0)}¢</TD>}
+              <TD right mono color={T.green}>
+                <div>{typeof m.outcomes?.[0] === 'string' && m.outcomes[0]}</div>{Number.isFinite(m.yesPrice) ? `${(m.yesPrice * 100).toFixed(0)}¢` : '—'}
+              </TD>
+              {!compact && <TD right mono color={T.sub}>
+                <div>{typeof m.outcomes?.[1] === 'string' && m.outcomes[1]}</div>{Number.isFinite(m.noPrice) ? `${(m.noPrice * 100).toFixed(0)}¢` : '—'}
+              </TD>}
               {!compact && <TD right mono color={T.dim}>{Number.isFinite(m.spread) ? `${(m.spread * 100).toFixed(1)}¢` : '—'}</TD>}
               {!compact && (
                 <td style={{ padding: "10px 12px", textAlign: "right" }}>

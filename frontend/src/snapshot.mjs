@@ -14,6 +14,8 @@ const MAX_AGE = {
 
 const records = value => Array.isArray(value) && value.every(x => x && typeof x === 'object' && !Array.isArray(x));
 const finite = Number.isFinite;
+const record = value => value != null && typeof value === 'object' && !Array.isArray(value);
+const optionalNumbers = (row, fields) => fields.every(field => row[field] == null || finite(row[field]));
 
 export const REPORT_FILES = {
   alpha: 'polytraders', smart: 'hedgepoly', macro: 'poly2', quant: 'quant_report',
@@ -31,11 +33,28 @@ export function validateReport(key, report) {
       return report.categories != null && typeof report.categories === 'object' && !Array.isArray(report.categories) &&
         Object.values(report.categories).every(cat => records(cat?.markets));
     case 'quant':
-      return records(report.opportunities) && report.summary != null &&
-        typeof report.summary === 'object' && !Array.isArray(report.summary);
+      return optionalNumbers(report, ['modelAuc']) && record(report.summary) &&
+        optionalNumbers(report.summary, ['totalScored', 'tierA', 'tierB', 'tierC', 'skippedMissingEnrichment']) &&
+        records(report.opportunities) && report.opportunities.every(row => finite(row.quantScore) &&
+          finite(row.curPrice) && optionalNumbers(row, ['convergentScore', 'days_left', 'infoRatio'])) &&
+        (report.categoryReport == null || (record(report.categoryReport) &&
+          Object.values(report.categoryReport).every(row => record(row) && finite(row.avgQuantScore))));
     default:
       return false;
   }
+}
+
+export async function resolveReport(key, published, fetchLive, showCached, now = Date.now()) {
+  const usable = report => validateReport(key, report) && Date.parse(report.generatedAt) <= now + 300_000;
+  const wrap = (data, source) => ({ data, source, asOf: data.generatedAt, timeLabel: 'Generated' });
+  const cached = usable(published) ? wrap(published, 'AlphaFeed snapshot') : null;
+  if (cached && now - Date.parse(cached.asOf) <= MAX_AGE[key]) return cached;
+  if (cached) showCached(cached);
+  const live = await fetchLive();
+  if (usable(live) && (!cached || Date.parse(live.generatedAt) >= Date.parse(cached.asOf))) {
+    return wrap(live, 'AlphaFeed API');
+  }
+  return cached;
 }
 
 const series = (data, field) => records(data) && data.length > 0 && data.every(row => finite(row[field]));

@@ -326,3 +326,14 @@ def test_interrupted_page_scan_records_partial_coverage() -> None:
 
     assert len(rows) == 1
     assert coverage == {"status": "partial", "pagesRequested": 3, "pagesFetched": 1, "marketsFetched": 1}
+
+
+def test_numeric_compatibility_and_real_labels_for_non_yes_no_market() -> None:
+    market = _raw()
+    market.update(outcomes='["Sydney Thunder", "Adelaide Strikers"]')
+    market.pop("volume")
+    market.pop("liquidityClob")
+    row = _parse_market_info(market, now=NOW)
+    assert row["volume_total"] == row["liquidity"] == 0
+    assert row["missingEnrichment"] == ["volume_total", "liquidity"]
+    assert row["firstOutcome"] == "Sydney Thunder"

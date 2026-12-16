@@ -17,3 +17,8 @@ test('the deployment bundle validates all four committed reports', async () => {
   assert.ok(Array.isArray(bundle.reports.quant.opportunities));
   assert.doesNotMatch(JSON.stringify(bundle), /"(?:smartTraderNames|kellyBet|bankroll)"/);
 });
+
+test('non-numeric model metrics are rejected before the dashboard reads them', () => {
+  assert.throws(() => publicReport('quant', { generatedAt: '2026-12-16T09:00:00Z',
+    modelAuc: '0.60', opportunities: [], summary: {} }), /Invalid report/);
+});
