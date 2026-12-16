@@ -193,7 +193,7 @@ def score_opportunity(opp: dict, model, calibration: dict) -> dict:
     # quantScore, which the accuracy report found to be anti-predictive.
     category = opp.get("category", "other")
     point_market = _is_point_market(opp.get("slug", ""))
-    focus_eligible = is_focus_eligible(category, cur_price) and (
+    focus_eligible = opp.get("tradeEligible", True) is True and is_focus_eligible(category, cur_price) and (
         point_market or not FOCUS_REQUIRE_POINT_MARKET
     )
     focus_pts = focus_score(

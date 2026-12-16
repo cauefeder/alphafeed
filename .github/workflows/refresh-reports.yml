@@ -5,7 +5,16 @@ on:
     # Run daily at 08:00 UTC and 20:00 UTC
     - cron: "0 8 * * *"
     - cron: "0 20 * * *"
-  workflow_dispatch:   # allow manual trigger from GitHub Actions UI
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish reports from the default branch
+        type: boolean
+        default: false
+
+concurrency:
+  group: alphafeed-report-writer
+  cancel-in-progress: false
 
 permissions:
   contents: write   # required to push updated report JSONs back to the repo
@@ -18,11 +27,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Checkout quant-scheduler (PolyTraders source)
+      - name: Checkout quant-scheduler provider code
         uses: actions/checkout@v4
         with:
           repository: cauefeder/quant-scheduler
+          ref: 82e5f2de447e36c691eb2a97536298df4ca07281
           path: quant-scheduler
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -53,22 +64,42 @@ jobs:
         env:
           HEDGEPOLY_DIR: ${{ github.workspace }}/quant-scheduler/HedgePoly/prediction-market-analysis
 
-      - name: Refit win-probability model
-        run: python backend/adapters/fit_win_prob.py
-        timeout-minutes: 5
-
       - name: Run quant_report (scored opportunities)
         run: python backend/adapters/quant_report.py
         timeout-minutes: 8
         env:
           POLYTRADERS_BANKROLL: "100"
 
+      - name: Validate generated reports
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          now = datetime.now(timezone.utc)
+          for name, field in (
+              ("poly2", "categories"),
+              ("polytraders", "opportunities"),
+              ("hedgepoly", "signals"),
+              ("quant_report", "summary"),
+          ):
+              report = json.loads(Path(f"reports/{name}.json").read_text(encoding="utf-8"))
+              if report.get("error") or field not in report:
+                  raise SystemExit(f"{name}: report unavailable")
+              timestamp = datetime.fromisoformat(report["generatedAt"])
+              if not timedelta(0) <= now - timestamp <= timedelta(hours=1):
+                  raise SystemExit(f"{name}: generatedAt is outside this refresh window")
+              print(f"{name}: validated")
+          PY
+
       - name: Commit and push updated reports
         id: commit
+        if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || inputs.publish)
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f reports/poly2.json reports/polytraders.json reports/hedgepoly.json reports/quant_report.json models/win_prob_model.json 2>/dev/null || true
+          git add -f -- reports/poly2.json reports/polytraders.json reports/hedgepoly.json reports/quant_report.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -90,7 +121,7 @@ jobs:
             || echo "Render deploy hook returned non-zero (continuing)"
 
       - name: Notify on failure
-        if: failure()
+        if: failure() && github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || inputs.publish)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
