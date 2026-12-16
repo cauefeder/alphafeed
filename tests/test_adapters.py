@@ -101,6 +101,15 @@ class TestPolytradersExport:
             from backend.adapters import polytraders_export as mod
         return mod, mock_leaderboard, mock_positions, mock_kelly
 
+    def test_export_reports_only_the_wallets_it_scanned(self, monkeypatch):
+        traders = [_make_trader(proxy_wallet=f"wallet-{i}") for i in range(30)]
+        mod, _, positions, scoring = self._import_adapter(monkeypatch, traders, [], [_make_opportunity()])
+        payload = mod.run_export(top_n=5)
+        assert positions.fetch_all_positions.call_args.kwargs["max_traders"] == 5
+        assert scoring.score_opportunities.call_args.kwargs["total_traders_checked"] == 5
+        assert payload["tradersChecked"] == 5
+        assert payload["opportunities"][0]["tradeEligible"] is False
+
     def test_run_export_happy_path(self, monkeypatch, tmp_path):
         traders = [_make_trader()]
         positions = [_make_position()]

@@ -81,6 +81,18 @@ def test_score_opportunity_returns_quant_score():
     assert result["quantScore"] == pytest.approx(0.75, rel=1e-3)
 
 
+def test_research_only_candidates_cannot_be_promoted_by_focus_filter(monkeypatch):
+    import quant_report
+
+    monkeypatch.setattr(quant_report, "is_focus_eligible", lambda *args: True)
+    monkeypatch.setattr(quant_report, "FOCUS_REQUIRE_POINT_MARKET", False)
+    row = quant_report.score_opportunity(
+        _make_opp(curPrice=0.25, tradeEligible=False), _make_model(), _make_calibration(),
+    )
+    assert row["betEligible"] is False
+    assert row["kellyBet"] == 0
+
+
 def test_score_opportunity_tier_a(monkeypatch):
     """Tier A when the shrunk score is confidently away from 0.5.
 

@@ -5,6 +5,10 @@ on:
     - cron: "0 20 * * 0"   # Sunday 20:00 UTC
   workflow_dispatch:         # allow manual trigger
 
+concurrency:
+  group: alphafeed-report-writer
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
