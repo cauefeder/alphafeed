@@ -3,7 +3,7 @@ import { T } from "../tokens.js";
 import { Panel, Badge, Stat } from "../components/primitives.jsx";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  ScatterChart, Scatter, ReferenceLine, Cell,
+  ScatterChart, Scatter, Cell,
 } from "recharts";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -14,77 +14,24 @@ function tierColor(tier) {
   return T.dim;
 }
 
-function edgeColor(label) {
-  if (label === "Strong edge" || label === "Good edge") return T.green;
-  if (label === "Moderate edge") return T.amber;
-  return T.red ?? T.dim;
-}
-
 const CAT_EMOJIS = {
   macro: "📊", politics: "🏛️", geopolitics: "🌍", crypto: "🔷",
   stocks: "📈", ai_tech: "🤖", sports: "⚽", other: "◈",
 };
 
-const PROB_COLOR = (p) => p >= 0.70 ? T.green : p >= 0.30 ? T.amber : T.dim;
-
-// ── Section 1: Summary strip ──────────────────────────────────────────────────
-
 function SummaryStrip({ report }) {
   const s = report.summary ?? {};
   const contrary = (report.opportunities ?? []).filter(o => o.contraryFlag).length;
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 10, marginBottom: 12 }}>
+    <div className="metric-grid">
       <Stat label="Week of"           value={report.weekOf ?? "—"}                />
       <Stat label="Markets scored"    value={s.totalScored ?? 0}                  />
-      <Stat label="Tier A signals"    value={s.tierA ?? 0}           accent        />
-      <Stat label="Contrarian plays"  value={contrary}                             />
-      <Stat label="Model AUC"         value={report.modelAuc?.toFixed(3) ?? "—"}  />
+      <Stat label="Tier A classifications"    value={s.tierA ?? 0}           accent        />
+      <Stat label="Crowd disagreements"  value={contrary}                             />
+      <Stat label="Archived test AUC"         value={report.modelAuc?.toFixed(3) ?? "—"}  />
     </div>
   );
 }
-
-// ── Section 2: Macro Pulse ────────────────────────────────────────────────────
-
-function MacroPulse({ categoryTrends }) {
-  const entries = Object.entries(categoryTrends ?? {});
-  if (!entries.length) return null;
-  return (
-    <Panel title="Market Pulse — Top Markets by Category" delay="d1">
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 10 }}>
-        {entries.map(([cat, data]) => (
-          <div key={cat} style={{ background: T.s2, border: `1px solid ${T.ln}`, borderRadius: 12, padding: 14 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
-              <span>{CAT_EMOJIS[cat] ?? "◈"}</span>
-              <span style={{ fontSize: 11, fontWeight: 700, color: T.text, textTransform: "capitalize" }}>{cat}</span>
-              <span style={{ fontSize: 10, color: T.dim, marginLeft: "auto" }}>{data.totalMarkets} markets</span>
-            </div>
-            {(data.top3Markets ?? []).map((m, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 7 }}>
-                <span style={{
-                  flexShrink: 0, minWidth: 36, padding: "2px 5px", borderRadius: 99, fontSize: 9,
-                  fontFamily: T.mono, textAlign: "center",
-                  color: PROB_COLOR(m.yes_price),
-                  background: `${PROB_COLOR(m.yes_price)}15`,
-                  border: `1px solid ${PROB_COLOR(m.yes_price)}30`,
-                }}>
-                  {(m.yes_price * 100).toFixed(0)}%
-                </span>
-                <a href={m.url} target="_blank" rel="noreferrer" style={{
-                  fontSize: 10, color: T.sub, textDecoration: "none", lineHeight: 1.4,
-                  display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
-                }}>
-                  {m.question}
-                </a>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-    </Panel>
-  );
-}
-
-// ── Section 3: Signal vs Crowd Scatter ────────────────────────────────────────
 
 function SignalScatter({ opportunities }) {
   if (!opportunities?.length) return null;
@@ -97,15 +44,15 @@ function SignalScatter({ opportunities }) {
     title: o.title,
   }));
   return (
-    <Panel title="Signal vs Crowd — Model Score vs Crowd Probability"
-           sub="Dots above 0.65 line are Tier A. Dot size reflects convergent score (quant × smart-money count). Stars are contrarian plays."
+    <Panel title="Model score vs quoted price"
+           sub="Each marker is a scored market. Red marks a disagreement with tracked wallets."
            delay="d2">
       <ResponsiveContainer width="100%" height={260}>
         <ScatterChart margin={{ top: 8, right: 24, bottom: 20, left: 0 }}>
           <CartesianGrid stroke={T.ln} strokeDasharray="3 3" />
           <XAxis dataKey="x" type="number" domain={[0, 1]} tickCount={6}
                  tickFormatter={v => `${(v * 100).toFixed(0)}%`}
-                 label={{ value: "Crowd Prob", position: "insideBottom", offset: -10, fontSize: 10, fill: T.dim }} />
+                 label={{ value: "Quoted price", position: "insideBottom", offset: -10, fontSize: 10, fill: T.dim }} />
           <YAxis dataKey="y" type="number" domain={[0, 1]} tickCount={6}
                  tickFormatter={v => v.toFixed(2)}
                  label={{ value: "Signal", angle: -90, position: "insideLeft", fontSize: 10, fill: T.dim }} />
@@ -127,8 +74,6 @@ function SignalScatter({ opportunities }) {
               );
             }}
           />
-          <ReferenceLine y={0.65} stroke={T.green} strokeDasharray="4 4"
-                         label={{ value: "Tier A ≥ 0.65", position: "right", fontSize: 9, fill: T.green }} />
           <Scatter data={dots} fill={T.amber}>
             {dots.map((d, i) => (
               <Cell key={i}
@@ -152,18 +97,18 @@ function CategoryComparison({ categoryReport }) {
     .sort((a, b) => b[1].avgQuantScore - a[1].avgQuantScore)
     .map(([cat, d]) => ({
       name: `${CAT_EMOJIS[cat] ?? "◈"} ${cat}`,
-      "Model Signal": +(d.avgQuantScore * 100).toFixed(1),
+      "Model Signal": +d.avgQuantScore.toFixed(3),
       "Tier A": d.tierACount,
     }));
   return (
-    <Panel title="Category Signal Strength" sub="Avg model signal per category — scored opportunities only" delay="d3">
+    <Panel title="Model score by category" sub="Average experimental model score across scored markets" delay="d3">
       <ResponsiveContainer width="100%" height={Math.max(160, data.length * 36)}>
         <BarChart data={data} layout="vertical" margin={{ left: 80, right: 16 }}>
           <CartesianGrid stroke={T.ln} strokeDasharray="3 3" horizontal={false} />
-          <XAxis type="number" domain={[0, 100]} tickFormatter={v => `${v}%`}
+          <XAxis type="number" domain={[0, 1]}
                  tick={{ fontSize: 10, fill: T.dim }} />
           <YAxis type="category" dataKey="name" tick={{ fontSize: 10, fill: T.sub }} width={80} />
-          <Tooltip formatter={(v, name) => [name === "Model Signal" ? `${v}%` : v, name]}
+          <Tooltip formatter={(v, name) => [v, name]}
                    contentStyle={{ background: "#06060a", border: `1px solid ${T.ln}`, borderRadius: 10, fontSize: 10 }} />
           <Bar dataKey="Model Signal" fill={T.green} radius={[0, 4, 4, 0]} />
         </BarChart>
@@ -172,121 +117,18 @@ function CategoryComparison({ categoryReport }) {
   );
 }
 
-// ── Section 5: Edge ranking + insights ────────────────────────────────────────
-
-function EdgeRankingAndInsights({ edgeRanking, insights }) {
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
-      <div className="card" style={{ padding: 20 }}>
-        <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, color: T.text }}>
-          Edge Ranking — Where to Focus
-        </h3>
-        {(edgeRanking ?? []).map((r, i) => (
-          <div key={r.category} style={{
-            display: "flex", alignItems: "center", gap: 8, padding: "8px 0",
-            borderBottom: i < edgeRanking.length - 1 ? `1px solid ${T.ln}` : "none",
-          }}>
-            <span style={{ fontFamily: T.mono, fontSize: 10, color: T.dim, width: 14 }}>{i + 1}</span>
-            <span style={{
-              padding: "2px 7px", borderRadius: 99, fontSize: 9, fontFamily: T.mono,
-              color: edgeColor(r.label), background: `${edgeColor(r.label)}12`,
-              border: `1px solid ${edgeColor(r.label)}25`,
-            }}>{r.label}</span>
-            <span style={{ fontSize: 11, color: T.text, textTransform: "capitalize", flex: 1 }}>
-              {CAT_EMOJIS[r.category] ?? ""} {r.category}
-            </span>
-            <span style={{ fontFamily: T.mono, fontSize: 11, color: T.green }}>{(r.edgeScore * 100).toFixed(0)}%</span>
-            <span style={{ fontFamily: T.mono, fontSize: 10, color: T.dim }}>{r.tierACount}A/{r.count}</span>
-          </div>
-        ))}
-        {!edgeRanking?.length && (
-          <div style={{ fontSize: 11, color: T.dim, padding: "16px 0" }}>No scored opportunities</div>
-        )}
-      </div>
-      <div className="card" style={{ padding: 20 }}>
-        <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, color: T.text }}>
-          Weekly Conclusions
-        </h3>
-        {(insights ?? []).length ? (
-          <ol style={{ margin: 0, padding: "0 0 0 16px" }}>
-            {insights.map((s, i) => (
-              <li key={i} style={{ fontSize: 11, color: T.sub, lineHeight: 1.6, marginBottom: 8 }}>{s}</li>
-            ))}
-          </ol>
-        ) : (
-          <div style={{ fontSize: 11, color: T.dim }}>No insights generated.</div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ── Section 6: Contrarian plays callout ───────────────────────────────────────
-
-function ContrarianPlays({ opportunities }) {
-  const plays = (opportunities ?? [])
-    .filter(o => o.contraryFlag)
-    .sort((a, b) => b.countSignal - a.countSignal);
-  if (!plays.length) return null;
-  return (
-    <Panel
-      title="Contrarian Plays — Crowd Certain, Smart Money Disagrees"
-      sub="Crowd confidence is high (low quantScore) but >10% of tracked traders are positioned against it"
-      delay="d4"
-    >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 8 }}>
-        {plays.map((opp, i) => (
-          <div key={i} style={{
-            background: T.s2, border: `1px solid ${(T.red ?? T.dim)}30`,
-            borderRadius: 10, padding: "12px 14px",
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
-              <span style={{ fontSize: 11, color: T.red ?? T.dim }}>⚡</span>
-              <span style={{ fontFamily: T.mono, fontSize: 10, color: T.red ?? T.dim }}>
-                {(opp.countSignal * 100).toFixed(0)}% of traders
-              </span>
-              <span style={{ marginLeft: "auto", fontFamily: T.mono, fontSize: 10, color: T.dim }}>
-                crowd {(opp.curPrice * 100).toFixed(0)}%
-              </span>
-            </div>
-            {opp.url
-              ? <a href={opp.url} target="_blank" rel="noreferrer"
-                   style={{ fontSize: 11, color: T.sub, textDecoration: "none", lineHeight: 1.5, display: "block" }}>
-                  {opp.title?.slice(0, 70)}
-                </a>
-              : <span style={{ fontSize: 11, color: T.sub }}>{opp.title?.slice(0, 70)}</span>
-            }
-            <div style={{ marginTop: 6, display: "flex", gap: 10 }}>
-              <span style={{ fontSize: 10, color: T.dim }}>
-                kelly ${opp.kellyBet?.toFixed(1)}
-              </span>
-              <span style={{ fontSize: 10, color: T.dim, textTransform: "capitalize" }}>
-                {CAT_EMOJIS[opp.category] ?? ""} {opp.category}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </Panel>
-  );
-}
-
-// ── Section 7: Opportunities table ───────────────────────────────────────────
-
 const COLS = [
   { label: "Tier",       key: null },
   { label: "Market",     key: null },
-  { label: "Exp. ROI",   key: "expectedValue" },
   { label: "Signal",     key: "quantScore" },
   { label: "Convergent", key: "convergentScore" },
   { label: "Crowd",      key: "curPrice" },
   { label: "Resolves",   key: "days_left" },
   { label: "Info Ratio", key: "infoRatio" },
-  { label: "Kelly Bet",  key: "kellyBet" },
 ];
 
 function OpportunitiesTable({ opportunities }) {
-  const [sortKey, setSortKey] = useState("expectedValue");
+  const [sortKey, setSortKey] = useState("quantScore");
   const [sortAsc, setSortAsc] = useState(false);
 
   const sorted = [...(opportunities ?? [])].sort((a, b) => {
@@ -301,26 +143,21 @@ function OpportunitiesTable({ opportunities }) {
   };
 
   return (
-    <Panel title="Scored Opportunities"
-           sub={`${Math.min(sorted.length, 20)} shown · sorted by expected ROI · click column to sort`}
+    <Panel title="Scored markets"
+           sub={`${Math.min(sorted.length, 20)} shown · select a column to sort`}
            delay="d5">
       {sorted.length ? (
-        <div style={{ overflowX: "auto" }}>
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Scored markets table">
           <table style={{ width: "100%", fontSize: 11, borderCollapse: "collapse" }}>
             <thead>
               <tr style={{ borderBottom: `1px solid ${T.ln}`, color: T.dim }}>
                 {COLS.map((col, i) => (
-                  <th key={col.label}
-                    style={{
-                      padding: "9px 10px", fontWeight: 600,
-                      textAlign: i <= 1 ? "left" : "right",
-                      cursor: col.key ? "pointer" : "default",
-                      color: col.key && sortKey === col.key ? T.text : T.dim,
-                    }}
-                    onClick={() => handleHeaderClick(col.key)}
-                  >
-                    {col.label}
-                    {col.key && (sortKey === col.key ? (sortAsc ? " ▲" : " ▼") : " ·")}
+                  <th key={col.label} scope="col"
+                    style={{ padding: "8px 10px", textAlign: i <= 1 ? "left" : "right" }}
+                    aria-sort={sortKey === col.key ? (sortAsc ? "ascending" : "descending") : undefined}>
+                    {col.key ? <button className="sort-button" type="button" onClick={() => handleHeaderClick(col.key)}>
+                      {col.label}{sortKey === col.key && (sortAsc ? " ▲" : " ▼")}
+                    </button> : col.label}
                   </th>
                 ))}
               </tr>
@@ -350,11 +187,6 @@ function OpportunitiesTable({ opportunities }) {
                       }
                     </div>
                   </td>
-                  <td title={opp.winProbEst ? `est. win prob ${(opp.winProbEst * 100).toFixed(0)}% @ ${(opp.curPrice * 100).toFixed(0)}¢ · source: ${opp.qSource ?? "—"}` : "not in the focus book"}
-                    style={{ padding: "9px 10px", textAlign: "right", fontFamily: T.mono, fontWeight: 700,
-                    color: opp.expectedValue > 0 ? T.green : T.dim }}>
-                    {opp.expectedValue ? `${opp.expectedValue > 0 ? "+" : ""}${(opp.expectedValue * 100).toFixed(0)}%` : "—"}
-                  </td>
                   <td style={{ padding: "9px 10px", textAlign: "right", fontFamily: T.mono, color: tierColor(opp.signalTier) }}>
                     {opp.quantScore?.toFixed(3) ?? "—"}
                   </td>
@@ -371,9 +203,6 @@ function OpportunitiesTable({ opportunities }) {
                   <td style={{ padding: "9px 10px", textAlign: "right", fontFamily: T.mono, color: T.dim }}>
                     {opp.infoRatio?.toFixed(3) ?? "—"}
                   </td>
-                  <td style={{ padding: "9px 10px", textAlign: "right", fontFamily: T.mono, color: T.amber }}>
-                    {opp.kellyBet != null ? `$${opp.kellyBet.toFixed(2)}` : "—"}
-                  </td>
                 </tr>
               ))}
             </tbody>
@@ -381,8 +210,7 @@ function OpportunitiesTable({ opportunities }) {
         </div>
       ) : (
         <div style={{ padding: "32px 0", textAlign: "center", fontSize: 11, color: T.dim }}>
-          No scored opportunities — run{" "}
-          <code style={{ color: T.green }}>python backend/adapters/quant_report.py</code>
+          The published report scored zero markets.
         </div>
       )}
     </Panel>
@@ -391,28 +219,20 @@ function OpportunitiesTable({ opportunities }) {
 
 // ── Main export ───────────────────────────────────────────────────────────────
 
-export function QuantReportTab({ quantReport, srcQuant }) {
+export function QuantReportTab({ quantReport }) {
   return (
     <div>
+      <h2 className="section-title">Model experiment</h2>
+      <p className="empty-copy">The classifier ranks markets for possible crowd mispricing. Archived test AUC measures how well it ranked resolved cases. The score has no validated win-probability or return interpretation here.
+        {quantReport.modelVersion && ` Model trained ${quantReport.modelVersion}.`}</p>
+      {quantReport.summary.skippedMissingEnrichment > 0 && <p className="empty-copy">
+        {quantReport.summary.skippedMissingEnrichment} candidates excluded because market data was missing.
+      </p>}
       <SummaryStrip report={quantReport} />
-      <MacroPulse categoryTrends={quantReport?.categoryTrends} />
       <SignalScatter opportunities={quantReport?.opportunities} />
       <CategoryComparison categoryReport={quantReport?.categoryReport} />
-      <EdgeRankingAndInsights edgeRanking={quantReport?.edgeRanking} insights={quantReport?.insights} />
-      <ContrarianPlays opportunities={quantReport?.opportunities} />
       <OpportunitiesTable opportunities={quantReport?.opportunities} />
 
-      <div className="fade-up d5" style={{ borderRadius: 14, padding: 16, background: "rgba(52,211,153,.02)", border: "1px solid rgba(52,211,153,.08)" }}>
-        <p style={{ fontSize: 11, lineHeight: 1.6, color: T.sub, margin: 0 }}>
-          <span style={{ color: T.green, fontWeight: 700 }}>How this works: </span>
-          XGBoost classifier trained on 5,000+ resolved Polymarket markets scores each market for crowd mispricing using price, volume, and liquidity signals.{" "}
-          <strong style={{ color: T.text }}>Signal (AUC)</strong> = raw model score — AUC (Area Under the ROC Curve) measures overall model accuracy: 1.0 is perfect, 0.5 is a coin flip
-          {quantReport?.modelAuc && `, currently ${quantReport.modelAuc.toFixed(3)}`}.{" "}
-          <strong style={{ color: T.text }}>Convergent score</strong> = model signal &times; fraction of smart traders positioned there — the strongest combined signal: model sees edge AND smart money agrees.{" "}
-          <strong style={{ color: T.red ?? T.dim }}>Contrarian plays ⚡</strong> = crowd is very confident (low model score) but multiple smart traders are positioned against it — potential contrarian opportunity.
-          {quantReport?.modelVersion && ` Model trained ${quantReport.modelVersion}.`}
-        </p>
-      </div>
     </div>
   );
 }

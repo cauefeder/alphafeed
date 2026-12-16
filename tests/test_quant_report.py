@@ -70,6 +70,11 @@ SAMPLE_POLY2 = {
 SAMPLE_METRICS = {"modelVersion": "2026-03-30", "testAuc": 0.628}
 
 
+def _observed_enrichment(polytraders):
+    return {row["slug"]: {"volume_24h": 1000, "volume_total": 10_000, "liquidity": 5000, "days_left": 2}
+            for row in polytraders["opportunities"]}
+
+
 # ── score_opportunity — base behaviour ────────────────────────────────────────
 
 def test_score_opportunity_returns_quant_score():
@@ -352,6 +357,31 @@ def test_gamma_enrichment_used_when_poly2_misses():
     assert opp["category"] == "sports"
 
 
+def test_missing_market_enrichment_is_excluded_from_inference():
+    from quant_report import run_inference
+    model = _make_model(0.7)
+    polytraders = {"opportunities": [_make_opp(slug="missing-data", curPrice=0.55)]}
+    result = run_inference(polytraders, {"categories": {}}, model, _make_calibration(), SAMPLE_METRICS)
+
+    model.predict_proba.assert_not_called()
+    assert result["opportunities"] == []
+    assert result["summary"]["skippedMissingEnrichment"] == 1
+    assert result["coverage"]["status"] == "partial"
+
+
+def test_market_identity_survives_a_slug_change_and_refuses_a_conflicting_id():
+    from quant_report import run_inference
+    candidates = {"opportunities": [
+        _make_opp(title="Same market", slug="new-slug", conditionId="0xABC"),
+        _make_opp(title="Different market", slug="old-slug", conditionId="0xDEF"),
+    ]}
+    market = {**SAMPLE_POLY2["categories"]["crypto"]["markets"][0], "slug": "old-slug", "conditionId": "0xabc"}
+    report = run_inference(candidates, {"categories": {"crypto": {"markets": [market]}}},
+                           _make_model(), _make_calibration(), SAMPLE_METRICS)
+    assert [row["title"] for row in report["opportunities"]] == ["Same market"]
+    assert report["summary"]["skippedMissingEnrichment"] == 1
+
+
 def test_poly2_takes_priority_over_gamma_enrichment():
     """When both poly2 and gamma have data for a slug, poly2 wins."""
     from quant_report import run_inference
@@ -514,7 +544,7 @@ def test_run_inference_ranks_focus_bets_first():
                   curPrice=0.30, countSignal=0.05),
     ]}
     result = run_inference(polytraders, {"categories": {}}, _make_model(0.7),
-                           _make_calibration(), SAMPLE_METRICS)
+                           _make_calibration(), SAMPLE_METRICS, _observed_enrichment(polytraders))
     ops = result["opportunities"]
     assert ops[0]["slug"] == "nba-lal-bos-2026-08-05-total-8pt5"
     assert ops[-1]["slug"] == "presidential-election-winner-2026"
@@ -582,7 +612,7 @@ def test_run_inference_ranks_focus_book_by_expected_value():
                   curPrice=0.17, countSignal=0.05),
     ]}
     result = run_inference(polytraders, {"categories": {}}, _make_model(0.7),
-                           _make_calibration(), SAMPLE_METRICS)
+                           _make_calibration(), SAMPLE_METRICS, _observed_enrichment(polytraders))
     ops = result["opportunities"]
     assert ops[0]["curPrice"] == 0.17
     assert ops[0]["expectedValue"] > ops[1]["expectedValue"]
@@ -631,7 +661,8 @@ def test_run_inference_ranks_eligible_bets_above_higher_ev_ineligible(monkeypatc
         _make_opp(title="pol", slug="presidential-election-2026", curPrice=0.10, countSignal=0.05),
         _make_opp(title="mlb", slug="mlb-a-b-2026-08-06-total-8pt5", curPrice=0.40, countSignal=0.05),
     ]}
-    r = run_inference(polytraders, {"categories": {}}, _make_model(0.7), _make_calibration(), SAMPLE_METRICS)
+    r = run_inference(polytraders, {"categories": {}}, _make_model(0.7), _make_calibration(), SAMPLE_METRICS,
+                      _observed_enrichment(polytraders))
     ops = r["opportunities"]
     assert ops[0]["betEligible"] is True and ops[0]["slug"] == "mlb-a-b-2026-08-06-total-8pt5"
     assert ops[-1]["betEligible"] is False

@@ -45,13 +45,13 @@ export function Badge({ children, color = "zinc" }) {
 export function Panel({ title, sub, live, children, delay = "", accent = false }) {
   return (
     <div className={`card fade-up ${delay}`} style={{
-      marginBottom: 12, padding: 24,
+      marginBottom: 12, padding: "clamp(12px, 3vw, 22px)",
       ...(accent ? { borderColor: "rgba(52,211,153,.2)", background: `linear-gradient(160deg,rgba(52,211,153,.04),${T.s1} 60%)` } : {}),
     }}>
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 18, gap: 12 }}>
         <div style={{ minWidth: 0 }}>
-          <h3 style={{ margin: 0, fontSize: 13, fontWeight: 700, color: T.text, letterSpacing: "-.01em" }}>{title}</h3>
-          {sub && <p style={{ margin: "5px 0 0", fontSize: 10, color: T.dim, lineHeight: 1.5 }}>{sub}</p>}
+          <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: T.text, letterSpacing: "-.01em" }}>{title}</h2>
+          {sub && <p style={{ margin: "5px 0 0", fontSize: 12, color: T.sub, lineHeight: 1.5 }}>{sub}</p>}
         </div>
         {live !== undefined && (
           <div style={{ flexShrink: 0, paddingTop: 2 }}>{live ? <LiveBadge /> : <SeedBadge />}</div>

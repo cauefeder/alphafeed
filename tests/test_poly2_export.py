@@ -307,8 +307,8 @@ def test_run_export_end_to_end(monkeypatch: pytest.MonkeyPatch) -> None:
     raws = [_raw(question="will fed cut rates in 2026?", slug="fed-2026", volume_24h=2000.0)]
     sess = _StubSession([raws, []])
 
-    def fake_fetch(pages: int = 8) -> list[dict[str, Any]]:
-        return _fetch_markets(pages=pages, session=sess, sleep_s=0.0)
+    def fake_fetch(pages: int = 8, coverage=None) -> list[dict[str, Any]]:
+        return _fetch_markets(pages=pages, session=sess, sleep_s=0.0, coverage=coverage)
 
     monkeypatch.setattr(poly2_export, "_fetch_markets", fake_fetch)
 
@@ -316,3 +316,24 @@ def test_run_export_end_to_end(monkeypatch: pytest.MonkeyPatch) -> None:
     assert result["totalMarkets"] == 1
     assert result["categories"]["macro"]["count"] == 1
     assert result["topVolume"][0]["slug"] == "fed-2026"
+    assert result["coverage"]["status"] == "complete"
+
+
+def test_interrupted_page_scan_records_partial_coverage() -> None:
+    coverage = {}
+    session = _StubSession([[_raw()], requests.HTTPError("provider failure")])
+    rows = _fetch_markets(pages=3, session=session, sleep_s=0.0, coverage=coverage)
+
+    assert len(rows) == 1
+    assert coverage == {"status": "partial", "pagesRequested": 3, "pagesFetched": 1, "marketsFetched": 1}
+
+
+def test_numeric_compatibility_and_real_labels_for_non_yes_no_market() -> None:
+    market = _raw()
+    market.update(outcomes='["Sydney Thunder", "Adelaide Strikers"]')
+    market.pop("volume")
+    market.pop("liquidityClob")
+    row = _parse_market_info(market, now=NOW)
+    assert row["volume_total"] == row["liquidity"] == 0
+    assert row["missingEnrichment"] == ["volume_total", "liquidity"]
+    assert row["firstOutcome"] == "Sydney Thunder"

@@ -111,6 +111,8 @@ def run_export(
             "title": opp.title,
             "outcome": opp.outcome,
             "slug": opp.slug,
+            "conditionId": getattr(opp, "condition_id", None),
+            "tokenId": getattr(opp, "outcome_id", None),
             "url": opp.url,
             "curPrice": round(opp.cur_price, 4),
             "estimatedEdge": round(opp.estimated_edge, 4),

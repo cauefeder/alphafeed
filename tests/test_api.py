@@ -262,7 +262,7 @@ def test_health_flags_stale_report(client, tmp_reports):
     """A report with generatedAt > 26h ago is flagged stale."""
     from datetime import datetime, timedelta, timezone
     old = (datetime.now(timezone.utc) - timedelta(hours=30)).isoformat()
-    (tmp_reports / "poly2.json").write_text(json.dumps({"generatedAt": old}))
+    (tmp_reports / "poly2.json").write_text(json.dumps({"generatedAt": old, "categories": {}}))
 
     r = client.get("/api/health")
     body = r.json()
@@ -276,6 +276,24 @@ def test_health_flags_unparseable_report(client, tmp_reports):
     (tmp_reports / "polytraders.json").write_text("{{{invalid")
     r = client.get("/api/health")
     assert r.json()["reports"]["polytraders"]["status"] == "error"
+
+
+def test_health_distinguishes_provider_error_partial_and_valid_empty(client, tmp_reports):
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc).isoformat()
+    for name, payload in {
+        "poly2": {"categories": {}, "coverage": {"status": "partial"}},
+        "polytraders": {"opportunities": [], "error": "provider unavailable"},
+        "hedgepoly": {"signals": []},
+        "quant_report": {"summary": {}, "opportunities": None},
+    }.items():
+        (tmp_reports / f"{name}.json").write_text(json.dumps({"generatedAt": now, **payload}))
+    response = client.get("/api/health").json()
+    assert response["status"] == "degraded"
+    assert {key: item["status"] for key, item in response["reports"].items()} == {
+        "poly2": "partial", "polytraders": "error", "hedgepoly": "ok", "quant_report": "error",
+    }
 
 
 # ── Macro report ─────────────────────────────────────────────────────────────

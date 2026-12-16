@@ -22,6 +22,7 @@ def _make_opportunity(**kw):
     opp = MagicMock()
     defaults = dict(
         title="Will BTC hit $100K?", outcome="Yes", slug="btc-100k",
+        condition_id="test-condition", outcome_id="test-token",
         cur_price=0.62, estimated_edge=0.048, kelly_bet=2.10, kelly_full=0.084,
         n_smart_traders=4, total_traders_checked=25,
         smart_trader_names=["trader_a", "trader_b"],

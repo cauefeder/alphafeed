@@ -1,28 +1,26 @@
-import { T } from "../tokens.js";
-import { Panel } from "../components/primitives.jsx";
-import { PolyTable } from "../components/PolyTable.jsx";
+import { useState } from 'react';
+import { Panel } from '../components/primitives.jsx';
+import { PolyTable } from '../components/PolyTable.jsx';
 
-export function PolymarketTab({ polyAnalysis, srcPoly }) {
-  return (
-    <div>
-      <Panel
-        title="Active Prediction Markets"
-        sub={`${polyAnalysis.length} markets · sorted by edge score · Resolves = days until resolution`}
-        live={srcPoly === "live"}
-        delay="d1"
-      >
-        <PolyTable markets={polyAnalysis} limit={16} compact={false} />
-      </Panel>
+const SORTS = { edgeScore: 'Market attention', volume24hr: '24h volume', liquidity: 'Liquidity' };
 
-      <div className="fade-up d2" style={{ borderRadius: 14, padding: 16, background: "rgba(52,211,153,.02)", border: `1px solid rgba(52,211,153,.08)` }}>
-        <p style={{ fontSize: 11, lineHeight: 1.6, color: T.sub, margin: 0 }}>
-          <span style={{ color: T.green, fontWeight: 700 }}>How to read this: </span>
-          <strong style={{ color: T.text }}>Edge</strong> = how mispriced the market appears based on volume, liquidity, and price extremity — higher is better.{" "}
-          <strong style={{ color: T.text }}>Unc. (Uncertainty)</strong> = how far the crowd is from a consensus: 5 green dots means the market is near 50/50 and maximally uncertain, 1 red dot means the crowd is very confident.{" "}
-          <strong style={{ color: T.text }}>Resolves</strong> = days until the market settles — prefer &gt;7d for time to execute.
-          Markets are sorted by edge score; data refreshes twice daily.
-        </p>
+export function PolymarketTab({ polyAnalysis, note }) {
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('edgeScore');
+  const markets = (polyAnalysis ?? []).filter(row => row.question.toLowerCase().includes(query.trim().toLowerCase()))
+    .sort((a, b) => (b[sort] ?? 0) - (a[sort] ?? 0));
+  return <Panel title="Active prediction markets" sub="Market attention combines liquidity, volume and how close prices are to 50¢.">
+    {note}
+    {polyAnalysis && <>
+      <div className="market-controls">
+        <label>Find a market <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search by title" /></label>
+        <label>Sort by <select value={sort} onChange={event => setSort(event.target.value)}>
+          {Object.entries(SORTS).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
+        </select></label>
       </div>
-    </div>
-  );
+      <p className="empty-copy" role="status">{markets.length ? `${markets.length} of ${polyAnalysis.length} markets` :
+        polyAnalysis.length ? 'No markets match this search.' : 'The source returned zero markets.'}</p>
+      {markets.length > 0 && <PolyTable markets={markets} limit={markets.length} />}
+    </>}
+  </Panel>;
 }

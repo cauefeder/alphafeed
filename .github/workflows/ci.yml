@@ -45,5 +45,8 @@ jobs:
       - name: Security audit
         run: npm audit --production --audit-level=high
 
+      - name: Test snapshot and market-data contracts
+        run: npm test
+
       - name: Build
         run: npm run build

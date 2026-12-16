@@ -11,8 +11,8 @@ export const T = {
   ln:     "#1c1c24",   // default border
   ln2:    "#252530",   // strong border
   text:   "#dcdce4",
-  sub:    "#7a7a8a",
-  dim:    "#3c3c48",
+  sub:    "#a6a6b3",
+  dim:    "#8b8b9b",
   green:  "#34d399",   // brand, positive
   blue:   "#5ac8fa",   // secondary accent
   amber:  "#fbbf24",   // BTC, warnings
