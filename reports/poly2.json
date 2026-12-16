@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:21:15.933095+00:00",
+  "generatedAt": "2026-12-16T09:38:49.377750+00:00",
   "totalMarkets": 90,
   "categories": {
     "macro": {
@@ -8,23 +8,23 @@
       "count": 15,
       "markets": [
         {
-          "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-          "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-          "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-          "yes_price": 0.215,
-          "volume_24h": 556901.0,
-          "volume_total": 4154658.0,
-          "liquidity": 644374.0,
-          "days_left": 42.8
-        },
-        {
           "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
           "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
           "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
           "yes_price": 0.765,
-          "volume_24h": 341731.0,
-          "volume_total": 4649303.0,
-          "liquidity": 482139.0,
+          "volume_24h": 292239.0,
+          "volume_total": 4651314.0,
+          "liquidity": 524441.0,
+          "days_left": 42.8
+        },
+        {
+          "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+          "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
+          "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
+          "yes_price": 0.215,
+          "volume_24h": 279316.0,
+          "volume_total": 4154928.0,
+          "liquidity": 639345.0,
           "days_left": 42.8
         },
         {
@@ -32,9 +32,9 @@
           "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504",
           "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504",
           "yes_price": 0.0045,
-          "volume_24h": 282401.0,
+          "volume_24h": 246420.0,
           "volume_total": 3244234.0,
-          "liquidity": 598890.0,
+          "liquidity": 613224.0,
           "days_left": 42.8
         },
         {
@@ -42,9 +42,9 @@
           "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503",
           "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503",
           "yes_price": 0.0065,
-          "volume_24h": 259938.0,
-          "volume_total": 3425767.0,
-          "liquidity": 168428.0,
+          "volume_24h": 224623.0,
+          "volume_total": 3425879.0,
+          "liquidity": 182885.0,
           "days_left": 42.8
         },
         {
@@ -52,9 +52,9 @@
           "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507",
           "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507",
           "yes_price": 0.0135,
-          "volume_24h": 241546.0,
+          "volume_24h": 206697.0,
           "volume_total": 2621917.0,
-          "liquidity": 246752.0,
+          "liquidity": 257619.0,
           "days_left": 42.8
         },
         {
@@ -64,37 +64,27 @@
           "yes_price": 0.625,
           "volume_24h": 55997.0,
           "volume_total": 65398.0,
-          "liquidity": 64284.0,
+          "liquidity": 71063.0,
           "days_left": 380.8
         },
         {
           "question": "Bank of England increases interest rates by 25 bps after December 2026 meeting?",
           "slug": "bank-of-england-increases-interest-rates-by-25-bps-after-december-2026-meeting",
           "url": "https://polymarket.com/event/bank-of-england-increases-interest-rates-by-25-bps-after-december-2026-meeting",
-          "yes_price": 0.78,
-          "volume_24h": 55876.0,
-          "volume_total": 353050.0,
-          "liquidity": 6470.0,
-          "days_left": 1.6
-        },
-        {
-          "question": "Bank of Japan increases interest rates by 50+ bps after the December 2026 meeting?",
-          "slug": "bank-of-japan-increases-interest-rates-by-50-bps-after-the-december-2026-meeting-20260918",
-          "url": "https://polymarket.com/event/bank-of-japan-increases-interest-rates-by-50-bps-after-the-december-2026-meeting-20260918",
-          "yes_price": 0.0015,
-          "volume_24h": 45940.0,
-          "volume_total": 245989.0,
-          "liquidity": 92883.0,
+          "yes_price": 0.785,
+          "volume_24h": 55173.0,
+          "volume_total": 353128.0,
+          "liquidity": 7591.0,
           "days_left": 1.6
         },
         {
           "question": "No change in Bank of England’s interest rates after December 2026 meeting?",
           "slug": "no-change-in-bank-of-england-interest-rates-after-december-2026-meeting",
           "url": "https://polymarket.com/event/no-change-in-bank-of-england-interest-rates-after-december-2026-meeting",
-          "yes_price": 0.205,
-          "volume_24h": 40824.0,
-          "volume_total": 283323.0,
-          "liquidity": 15295.0,
+          "yes_price": 0.2125,
+          "volume_24h": 40748.0,
+          "volume_total": 283450.0,
+          "liquidity": 17402.0,
           "days_left": 1.6
         },
         {
@@ -102,9 +92,19 @@
           "slug": "bank-of-japan-increases-interest-rates-by-25-bps-after-the-december-2026-meeting-20260918",
           "url": "https://polymarket.com/event/bank-of-japan-increases-interest-rates-by-25-bps-after-the-december-2026-meeting-20260918",
           "yes_price": 0.9975,
-          "volume_24h": 32474.0,
+          "volume_24h": 31473.0,
           "volume_total": 285743.0,
-          "liquidity": 83086.0,
+          "liquidity": 82938.0,
+          "days_left": 1.6
+        },
+        {
+          "question": "Bank of Japan increases interest rates by 50+ bps after the December 2026 meeting?",
+          "slug": "bank-of-japan-increases-interest-rates-by-50-bps-after-the-december-2026-meeting-20260918",
+          "url": "https://polymarket.com/event/bank-of-japan-increases-interest-rates-by-50-bps-after-the-december-2026-meeting-20260918",
+          "yes_price": 0.0015,
+          "volume_24h": 31107.0,
+          "volume_total": 252369.0,
+          "liquidity": 87022.0,
           "days_left": 1.6
         },
         {
@@ -114,7 +114,7 @@
           "yes_price": 0.001,
           "volume_24h": 25801.0,
           "volume_total": 92230.0,
-          "liquidity": 11687.0,
+          "liquidity": 11747.0,
           "days_left": 1.1
         },
         {
@@ -124,7 +124,7 @@
           "yes_price": 0.0025,
           "volume_24h": 18093.0,
           "volume_total": 192444.0,
-          "liquidity": 47805.0,
+          "liquidity": 46537.0,
           "days_left": 1.1
         },
         {
@@ -134,17 +134,7 @@
           "yes_price": 0.0005,
           "volume_24h": 16501.0,
           "volume_total": 57976.0,
-          "liquidity": 8956.0,
-          "days_left": 1.6
-        },
-        {
-          "question": "No change in Bank of Japan’s interest rates after the December 2026 meeting?",
-          "slug": "no-change-in-bank-of-japans-interest-rates-after-the-december-2026-meeting-20260918",
-          "url": "https://polymarket.com/event/no-change-in-bank-of-japans-interest-rates-after-the-december-2026-meeting-20260918",
-          "yes_price": 0.0025,
-          "volume_24h": 13946.0,
-          "volume_total": 190023.0,
-          "liquidity": 89535.0,
+          "liquidity": 8808.0,
           "days_left": 1.6
         },
         {
@@ -154,8 +144,18 @@
           "yes_price": 0.535,
           "volume_24h": 13014.0,
           "volume_total": 419040.0,
-          "liquidity": 24411.0,
+          "liquidity": 26159.0,
           "days_left": 379.8
+        },
+        {
+          "question": "Will the ECB announce a 25 bps increase at the December 2026 meeting?",
+          "slug": "will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting",
+          "url": "https://polymarket.com/event/will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting",
+          "yes_price": 0.9975,
+          "volume_24h": 12148.0,
+          "volume_total": 122994.0,
+          "liquidity": 38271.0,
+          "days_left": 1.1
         }
       ]
     },
@@ -168,20 +168,20 @@
           "question": "Big Bash League: Sydney Thunder vs Adelaide Strikers",
           "slug": "cricbbl-sth-ads-2026-12-16",
           "url": "https://polymarket.com/event/cricbbl-sth-ads-2026-12-16",
-          "yes_price": 0.255,
-          "volume_24h": 153424.0,
-          "volume_total": 153796.0,
-          "liquidity": 23485.0,
-          "days_left": 7.0
+          "yes_price": 0.175,
+          "volume_24h": 180076.0,
+          "volume_total": 180448.0,
+          "liquidity": 82957.0,
+          "days_left": 6.9
         },
         {
           "question": "Will the Iranian regime fall before 2027?",
           "slug": "will-the-iranian-regime-fall-by-the-end-of-2026",
           "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026",
           "yes_price": 0.0065,
-          "volume_24h": 109361.0,
-          "volume_total": 33712167.0,
-          "liquidity": 509365.0,
+          "volume_24h": 113871.0,
+          "volume_total": 33716677.0,
+          "liquidity": 509312.0,
           "days_left": 15.8
         },
         {
@@ -189,29 +189,29 @@
           "slug": "cs2-hero-pure-2026-12-16",
           "url": "https://polymarket.com/event/cs2-hero-pure-2026-12-16",
           "yes_price": 0.845,
-          "volume_24h": 83255.0,
-          "volume_total": 84008.0,
-          "liquidity": 63658.0,
-          "days_left": 0.4
+          "volume_24h": 83283.0,
+          "volume_total": 84035.0,
+          "liquidity": 54418.0,
+          "days_left": 0.3
         },
         {
           "question": "Counter-Strike: HOTU vs 9INE (BO3) - DraculaN Group C",
           "slug": "cs2-hotu-9ine-2026-12-16",
           "url": "https://polymarket.com/event/cs2-hotu-9ine-2026-12-16",
-          "yes_price": 0.695,
-          "volume_24h": 77378.0,
-          "volume_total": 79290.0,
-          "liquidity": 34908.0,
-          "days_left": 0.4
+          "yes_price": 0.705,
+          "volume_24h": 78987.0,
+          "volume_total": 80899.0,
+          "liquidity": 33422.0,
+          "days_left": 0.3
         },
         {
           "question": "Will the Iranian regime fall before 2028?",
           "slug": "will-the-iranian-regime-fall-by-the-end-of-2027",
           "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2027",
           "yes_price": 0.205,
-          "volume_24h": 69277.0,
+          "volume_24h": 69268.0,
           "volume_total": 400791.0,
-          "liquidity": 195489.0,
+          "liquidity": 196221.0,
           "days_left": 380.8
         },
         {
@@ -219,9 +219,9 @@
           "slug": "putin-out-before-2027-346",
           "url": "https://polymarket.com/event/putin-out-before-2027-346",
           "yes_price": 0.0035,
-          "volume_24h": 57418.0,
-          "volume_total": 29950838.0,
-          "liquidity": 245208.0,
+          "volume_24h": 57422.0,
+          "volume_total": 29950841.0,
+          "liquidity": 237221.0,
           "days_left": 15.8
         },
         {
@@ -229,9 +229,9 @@
           "slug": "cs2-wbta-ast-2026-12-16",
           "url": "https://polymarket.com/event/cs2-wbta-ast-2026-12-16",
           "yes_price": 0.545,
-          "volume_24h": 53406.0,
-          "volume_total": 53561.0,
-          "liquidity": 49889.0,
+          "volume_24h": 53434.0,
+          "volume_total": 53589.0,
+          "liquidity": 54882.0,
           "days_left": 0.3
         },
         {
@@ -241,7 +241,7 @@
           "yes_price": 0.9795,
           "volume_24h": 52372.0,
           "volume_total": 226280.0,
-          "liquidity": 66079.0,
+          "liquidity": 65464.0,
           "days_left": 2.8
         },
         {
@@ -249,19 +249,19 @@
           "slug": "cuban-regime-falls-in-2026",
           "url": "https://polymarket.com/event/cuban-regime-falls-in-2026",
           "yes_price": 0.024,
-          "volume_24h": 50893.0,
-          "volume_total": 1989332.0,
-          "liquidity": 182640.0,
+          "volume_24h": 50976.0,
+          "volume_total": 1989415.0,
+          "liquidity": 192396.0,
           "days_left": 15.8
         },
         {
           "question": "US announces end of Iranian blockade by December 31, 2026?",
           "slug": "us-announces-end-of-iranian-blockade-by-december-31-2026-20260727171803489-375-949-645-919-269-157-255-857",
           "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-by-december-31-2026-20260727171803489-375-949-645-919-269-157-255-857",
-          "yes_price": 0.0435,
+          "yes_price": 0.043,
           "volume_24h": 46781.0,
           "volume_total": 8469033.0,
-          "liquidity": 130413.0,
+          "liquidity": 129835.0,
           "days_left": 15.8
         },
         {
@@ -271,7 +271,7 @@
           "yes_price": 0.008,
           "volume_24h": 46728.0,
           "volume_total": 4315930.0,
-          "liquidity": 121770.0,
+          "liquidity": 120581.0,
           "days_left": 15.8
         },
         {
@@ -281,7 +281,7 @@
           "yes_price": 0.041,
           "volume_24h": 43227.0,
           "volume_total": 2665628.0,
-          "liquidity": 179987.0,
+          "liquidity": 180028.0,
           "days_left": 15.8
         },
         {
@@ -291,27 +291,27 @@
           "yes_price": 0.415,
           "volume_24h": 43139.0,
           "volume_total": 384012.0,
-          "liquidity": 61153.0,
+          "liquidity": 54269.0,
           "days_left": 196.8
+        },
+        {
+          "question": "Sri Lanka Tour of India ODIs: India vs Sri Lanka",
+          "slug": "crint-ind-lka-2026-12-16",
+          "url": "https://polymarket.com/event/crint-ind-lka-2026-12-16",
+          "yes_price": 0.83,
+          "volume_24h": 41825.0,
+          "volume_total": 44093.0,
+          "liquidity": 21913.0,
+          "days_left": 7.0
         },
         {
           "question": "Will the U.S. invade Iran before 2027?",
           "slug": "will-the-us-invade-iran-before-2027",
           "url": "https://polymarket.com/event/will-the-us-invade-iran-before-2027",
           "yes_price": 0.017,
-          "volume_24h": 41148.0,
-          "volume_total": 83665879.0,
-          "liquidity": 247880.0,
-          "days_left": 15.8
-        },
-        {
-          "question": "Israel x Iran ceasefire continues through December 31?",
-          "slug": "israel-x-iran-ceasefire-continues-through-december-31-415",
-          "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-31-415",
-          "yes_price": 0.905,
-          "volume_24h": 40053.0,
-          "volume_total": 5376682.0,
-          "liquidity": 50784.0,
+          "volume_24h": 41368.0,
+          "volume_total": 83666099.0,
+          "liquidity": 247962.0,
           "days_left": 15.8
         }
       ]
@@ -325,151 +325,151 @@
           "question": "Will Anthropic announce a Millennium Prize solution by December 31, 2026?",
           "slug": "will-anthropic-announce-a-millennium-prize-solution-by-december-31-2026",
           "url": "https://polymarket.com/event/will-anthropic-announce-a-millennium-prize-solution-by-december-31-2026",
-          "yes_price": 0.9985,
-          "volume_24h": 434678.0,
-          "volume_total": 647983.0,
-          "liquidity": 125747.0,
+          "yes_price": 0.9995,
+          "volume_24h": 435603.0,
+          "volume_total": 648908.0,
+          "liquidity": 125864.0,
           "days_left": 15.8
         },
         {
           "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
           "slug": "will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
           "url": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
-          "yes_price": 0.498,
-          "volume_24h": 315218.0,
-          "volume_total": 7565994.0,
-          "liquidity": 100284.0,
+          "yes_price": 0.537,
+          "volume_24h": 317538.0,
+          "volume_total": 7568765.0,
+          "liquidity": 110378.0,
           "days_left": 15.8
         },
         {
           "question": "Will Satoshi move any Bitcoin in 2026?",
           "slug": "will-satoshi-move-any-bitcoin-in-2026",
           "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026",
-          "yes_price": 0.014,
-          "volume_24h": 226662.0,
-          "volume_total": 22242515.0,
-          "liquidity": 249643.0,
+          "yes_price": 0.0145,
+          "volume_24h": 226346.0,
+          "volume_total": 22242648.0,
+          "liquidity": 250072.0,
           "days_left": 15.8
         },
         {
           "question": "Will Variational launch a token by December 31, 2026?",
           "slug": "will-variational-launch-a-token-by-december-31-2026-577-621",
           "url": "https://polymarket.com/event/will-variational-launch-a-token-by-december-31-2026-577-621",
-          "yes_price": 0.487,
-          "volume_24h": 114218.0,
-          "volume_total": 1049444.0,
-          "liquidity": 63940.0,
+          "yes_price": 0.4845,
+          "volume_24h": 114287.0,
+          "volume_total": 1049524.0,
+          "liquidity": 61998.0,
           "days_left": 15.8
         },
         {
           "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
           "slug": "will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643",
           "url": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643",
-          "yes_price": 0.1925,
-          "volume_24h": 104702.0,
-          "volume_total": 7271444.0,
-          "liquidity": 161039.0,
+          "yes_price": 0.2095,
+          "volume_24h": 106452.0,
+          "volume_total": 7273217.0,
+          "liquidity": 162249.0,
+          "days_left": 15.8
+        },
+        {
+          "question": "Will Bitcoin dip to $42,500 in December?",
+          "slug": "will-bitcoin-dip-to-42pt5k-in-december-2026-from-december-5",
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-42pt5k-in-december-2026-from-december-5",
+          "yes_price": 0.833,
+          "volume_24h": 85005.0,
+          "volume_total": 363137.0,
+          "liquidity": 64406.0,
+          "days_left": 15.8
+        },
+        {
+          "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
+          "slug": "will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237",
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237",
+          "yes_price": 0.077,
+          "volume_24h": 82034.0,
+          "volume_total": 2771869.0,
+          "liquidity": 189528.0,
           "days_left": 15.8
         },
         {
           "question": "Will Bitcoin dip to $25,000 by December 31, 2026?",
           "slug": "will-bitcoin-dip-to-25000-by-december-31-2026-948-243-253-666-115-787-981-282-573-719-186-417-762-754-486-851-278-145-417-178-244",
           "url": "https://polymarket.com/event/will-bitcoin-dip-to-25000-by-december-31-2026-948-243-253-666-115-787-981-282-573-719-186-417-762-754-486-851-278-145-417-178-244",
-          "yes_price": 0.0355,
-          "volume_24h": 102582.0,
+          "yes_price": 0.0345,
+          "volume_24h": 75931.0,
           "volume_total": 2870631.0,
-          "liquidity": 198285.0,
+          "liquidity": 216529.0,
           "days_left": 15.8
         },
         {
           "question": "Will Bitcoin dip to $35,000 in December?",
           "slug": "will-bitcoin-dip-to-35k-in-december-2026",
           "url": "https://polymarket.com/event/will-bitcoin-dip-to-35k-in-december-2026",
-          "yes_price": 0.195,
-          "volume_24h": 75651.0,
-          "volume_total": 577846.0,
-          "liquidity": 88860.0,
+          "yes_price": 0.205,
+          "volume_24h": 75818.0,
+          "volume_total": 578545.0,
+          "liquidity": 84769.0,
           "days_left": 15.8
-        },
-        {
-          "question": "Will Bitcoin dip to $38,000 December 14-20?",
-          "slug": "will-bitcoin-dip-to-38k-december-14-20-2026",
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-38k-december-14-20-2026",
-          "yes_price": 0.135,
-          "volume_24h": 70870.0,
-          "volume_total": 142629.0,
-          "liquidity": 40824.0,
-          "days_left": 4.8
         },
         {
           "question": "Will Bitcoin dip to $40,000 December 14-20?",
           "slug": "will-bitcoin-dip-to-40k-december-14-20-2026",
           "url": "https://polymarket.com/event/will-bitcoin-dip-to-40k-december-14-20-2026",
-          "yes_price": 0.265,
-          "volume_24h": 70718.0,
-          "volume_total": 131223.0,
-          "liquidity": 38755.0,
+          "yes_price": 0.315,
+          "volume_24h": 71758.0,
+          "volume_total": 132263.0,
+          "liquidity": 34812.0,
+          "days_left": 4.8
+        },
+        {
+          "question": "Will Bitcoin dip to $38,000 December 14-20?",
+          "slug": "will-bitcoin-dip-to-38k-december-14-20-2026",
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-38k-december-14-20-2026",
+          "yes_price": 0.175,
+          "volume_24h": 70651.0,
+          "volume_total": 142680.0,
+          "liquidity": 27505.0,
           "days_left": 4.8
         },
         {
           "question": "Will the price of Bitcoin be above $50,000 on December 16?",
           "slug": "bitcoin-above-50k-on-december-16-2026",
           "url": "https://polymarket.com/event/bitcoin-above-50k-on-december-16-2026",
-          "yes_price": 0.002,
-          "volume_24h": 70136.0,
-          "volume_total": 87165.0,
-          "liquidity": 37058.0,
+          "yes_price": 0.0015,
+          "volume_24h": 70386.0,
+          "volume_total": 87415.0,
+          "liquidity": 37018.0,
           "days_left": 0.3
-        },
-        {
-          "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
-          "slug": "will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237",
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237",
-          "yes_price": 0.0695,
-          "volume_24h": 67973.0,
-          "volume_total": 2757799.0,
-          "liquidity": 186577.0,
-          "days_left": 15.8
         },
         {
           "question": "Will the price of Bitcoin be above $48,000 on December 16?",
           "slug": "bitcoin-above-48k-on-december-16-2026",
           "url": "https://polymarket.com/event/bitcoin-above-48k-on-december-16-2026",
-          "yes_price": 0.007,
-          "volume_24h": 65480.0,
-          "volume_total": 95309.0,
-          "liquidity": 43197.0,
+          "yes_price": 0.0075,
+          "volume_24h": 66288.0,
+          "volume_total": 96314.0,
+          "liquidity": 41016.0,
           "days_left": 0.3
-        },
-        {
-          "question": "Will Bitcoin dip to $42,500 in December?",
-          "slug": "will-bitcoin-dip-to-42pt5k-in-december-2026-from-december-5",
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-42pt5k-in-december-2026-from-december-5",
-          "yes_price": 0.8095,
-          "volume_24h": 62922.0,
-          "volume_total": 339058.0,
-          "liquidity": 64235.0,
-          "days_left": 15.8
-        },
-        {
-          "question": "Will Bitcoin dip to $42,000 December 14-20?",
-          "slug": "will-bitcoin-dip-to-42k-december-14-20-2026",
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-42k-december-14-20-2026",
-          "yes_price": 0.555,
-          "volume_24h": 61436.0,
-          "volume_total": 92545.0,
-          "liquidity": 29721.0,
-          "days_left": 4.8
         },
         {
           "question": "Will the price of Bitcoin be above $42,000 on December 16?",
           "slug": "bitcoin-above-42k-on-december-16-2026",
           "url": "https://polymarket.com/event/bitcoin-above-42k-on-december-16-2026",
-          "yes_price": 0.925,
-          "volume_24h": 59392.0,
-          "volume_total": 121894.0,
-          "liquidity": 33530.0,
+          "yes_price": 0.889,
+          "volume_24h": 65262.0,
+          "volume_total": 127764.0,
+          "liquidity": 34507.0,
           "days_left": 0.3
+        },
+        {
+          "question": "Will Bitcoin dip to $42,000 December 14-20?",
+          "slug": "will-bitcoin-dip-to-42k-december-14-20-2026",
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-42k-december-14-20-2026",
+          "yes_price": 0.605,
+          "volume_24h": 61376.0,
+          "volume_total": 92840.0,
+          "liquidity": 26501.0,
+          "days_left": 4.8
         }
       ]
     },
@@ -483,9 +483,9 @@
           "slug": "will-google-have-the-best-ai-model-at-the-end-of-december-2026",
           "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026",
           "yes_price": 0.13,
-          "volume_24h": 166123.0,
-          "volume_total": 1166285.0,
-          "liquidity": 44447.0,
+          "volume_24h": 167298.0,
+          "volume_total": 1167460.0,
+          "liquidity": 44345.0,
           "days_left": 15.8
         },
         {
@@ -493,9 +493,9 @@
           "slug": "will-meta-have-the-best-ai-model-at-the-end-of-december-2026",
           "url": "https://polymarket.com/event/will-meta-have-the-best-ai-model-at-the-end-of-december-2026",
           "yes_price": 0.0225,
-          "volume_24h": 36868.0,
-          "volume_total": 529982.0,
-          "liquidity": 52047.0,
+          "volume_24h": 36874.0,
+          "volume_total": 529988.0,
+          "liquidity": 51667.0,
           "days_left": 15.8
         },
         {
@@ -505,17 +505,17 @@
           "yes_price": 0.0045,
           "volume_24h": 35167.0,
           "volume_total": 617925.0,
-          "liquidity": 45278.0,
+          "liquidity": 45312.0,
           "days_left": 14.6
         },
         {
           "question": "Will NVIDIA be the largest company in the world by market cap on December 31?",
           "slug": "will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244",
           "url": "https://polymarket.com/event/will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244",
-          "yes_price": 0.0095,
+          "yes_price": 0.009,
           "volume_24h": 27779.0,
           "volume_total": 2741176.0,
-          "liquidity": 133766.0,
+          "liquidity": 135256.0,
           "days_left": 15.8
         },
         {
@@ -525,17 +525,17 @@
           "yes_price": 0.0005,
           "volume_24h": 25960.0,
           "volume_total": 152665.0,
-          "liquidity": 188255.0,
+          "liquidity": 188550.0,
           "days_left": 15.8
         },
         {
           "question": "Will OpenAI's IPO valuation be between $1.0T and $1.25T?",
           "slug": "will-openais-ipo-valuation-be-between-1pt0t-and-1pt25t",
           "url": "https://polymarket.com/event/will-openais-ipo-valuation-be-between-1pt0t-and-1pt25t",
-          "yes_price": 0.148,
-          "volume_24h": 20403.0,
+          "yes_price": 0.1485,
+          "volume_24h": 20357.0,
           "volume_total": 297450.0,
-          "liquidity": 6236.0,
+          "liquidity": 6502.0,
           "days_left": 196.6
         },
         {
@@ -545,7 +545,7 @@
           "yes_price": 0.075,
           "volume_24h": 20079.0,
           "volume_total": 350636.0,
-          "liquidity": 83574.0,
+          "liquidity": 100255.0,
           "days_left": 15.8
         },
         {
@@ -553,9 +553,9 @@
           "slug": "will-openais-ipo-valuation-be-between-1pt25t-and-1pt5t",
           "url": "https://polymarket.com/event/will-openais-ipo-valuation-be-between-1pt25t-and-1pt5t",
           "yes_price": 0.207,
-          "volume_24h": 19424.0,
+          "volume_24h": 19408.0,
           "volume_total": 315510.0,
-          "liquidity": 7609.0,
+          "liquidity": 7857.0,
           "days_left": 380.8
         },
         {
@@ -565,7 +565,7 @@
           "yes_price": 0.018,
           "volume_24h": 15913.0,
           "volume_total": 16752.0,
-          "liquidity": 24994.0,
+          "liquidity": 24354.0,
           "days_left": 15.8
         },
         {
@@ -573,9 +573,9 @@
           "slug": "will-crude-oil-reach-a-new-all-time-high-by-december-31",
           "url": "https://polymarket.com/event/will-crude-oil-reach-a-new-all-time-high-by-december-31",
           "yes_price": 0.0045,
-          "volume_24h": 13408.0,
-          "volume_total": 3728500.0,
-          "liquidity": 135080.0,
+          "volume_24h": 13423.0,
+          "volume_total": 3728514.0,
+          "liquidity": 135102.0,
           "days_left": 15.8
         },
         {
@@ -585,7 +585,7 @@
           "yes_price": 0.003,
           "volume_24h": 9655.0,
           "volume_total": 98345.0,
-          "liquidity": 52612.0,
+          "liquidity": 56623.0,
           "days_left": 15.6
         },
         {
@@ -595,7 +595,7 @@
           "yes_price": 0.3175,
           "volume_24h": 9417.0,
           "volume_total": 192592.0,
-          "liquidity": 17600.0,
+          "liquidity": 18129.0,
           "days_left": 380.8
         },
         {
@@ -605,7 +605,7 @@
           "yes_price": 0.945,
           "volume_24h": 8759.0,
           "volume_total": 25477.0,
-          "liquidity": 29016.0,
+          "liquidity": 29022.0,
           "days_left": 46.8
         },
         {
@@ -613,9 +613,9 @@
           "slug": "tesla-and-spacex-merger-officially-announced-by-december-31",
           "url": "https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-december-31",
           "yes_price": 0.0095,
-          "volume_24h": 8325.0,
+          "volume_24h": 8305.0,
           "volume_total": 930835.0,
-          "liquidity": 55894.0,
+          "liquidity": 55969.0,
           "days_left": 15.8
         },
         {
@@ -625,7 +625,7 @@
           "yes_price": 0.0095,
           "volume_24h": 8194.0,
           "volume_total": 128919.0,
-          "liquidity": 4872.0,
+          "liquidity": 4919.0,
           "days_left": 15.5
         }
       ]
@@ -639,10 +639,10 @@
           "question": "Will OpenAI have the best AI model at the end of December 2026?",
           "slug": "will-openai-have-the-best-ai-model-at-the-end-of-december-2026",
           "url": "https://polymarket.com/event/will-openai-have-the-best-ai-model-at-the-end-of-december-2026",
-          "yes_price": 0.676,
-          "volume_24h": 224376.0,
-          "volume_total": 852000.0,
-          "liquidity": 24580.0,
+          "yes_price": 0.6615,
+          "volume_24h": 225168.0,
+          "volume_total": 852791.0,
+          "liquidity": 22482.0,
           "days_left": 15.8
         },
         {
@@ -650,29 +650,29 @@
           "slug": "will-xai-have-the-best-ai-model-at-the-end-of-december-2026",
           "url": "https://polymarket.com/event/will-xai-have-the-best-ai-model-at-the-end-of-december-2026",
           "yes_price": 0.0025,
-          "volume_24h": 64460.0,
-          "volume_total": 503984.0,
-          "liquidity": 126463.0,
+          "volume_24h": 66133.0,
+          "volume_total": 505657.0,
+          "liquidity": 124822.0,
           "days_left": 15.8
         },
         {
           "question": "Will Anthropic have the best AI model at the end of December 2026?",
           "slug": "will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026",
           "url": "https://polymarket.com/event/will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026",
-          "yes_price": 0.11,
-          "volume_24h": 57419.0,
-          "volume_total": 1010339.0,
-          "liquidity": 34148.0,
+          "yes_price": 0.115,
+          "volume_24h": 57468.0,
+          "volume_total": 1010388.0,
+          "liquidity": 33405.0,
           "days_left": 15.8
         },
         {
           "question": "Will LD Alajuelense vs. CS Cartaginés end in a draw?",
           "slug": "fpd-ala-car-2026-12-16-draw",
           "url": "https://polymarket.com/event/fpd-ala-car-2026-12-16-draw",
-          "yes_price": 0.9895,
+          "yes_price": 0.9915,
           "volume_24h": 39344.0,
           "volume_total": 39347.0,
-          "liquidity": 11128.0,
+          "liquidity": 12169.0,
           "days_left": 0.7
         },
         {
@@ -680,29 +680,9 @@
           "slug": "will-zai-have-the-best-ai-model-at-the-end-of-december-2026",
           "url": "https://polymarket.com/event/will-zai-have-the-best-ai-model-at-the-end-of-december-2026",
           "yes_price": 0.0005,
-          "volume_24h": 24227.0,
-          "volume_total": 383215.0,
-          "liquidity": 119727.0,
-          "days_left": 15.8
-        },
-        {
-          "question": "Will ByteDance have the best AI model at the end of December 2026?",
-          "slug": "will-bytedance-have-the-best-ai-model-at-the-end-of-december-2026",
-          "url": "https://polymarket.com/event/will-bytedance-have-the-best-ai-model-at-the-end-of-december-2026",
-          "yes_price": 0.0005,
-          "volume_24h": 23711.0,
-          "volume_total": 221828.0,
-          "liquidity": 148067.0,
-          "days_left": 15.8
-        },
-        {
-          "question": "Will ByteDance have the best AI model at the end of December 2026?",
-          "slug": "will-bytedance-have-the-best-ai-model-at-the-end-of-december-2026",
-          "url": "https://polymarket.com/event/will-bytedance-have-the-best-ai-model-at-the-end-of-december-2026",
-          "yes_price": 0.0005,
-          "volume_24h": 23711.0,
-          "volume_total": 221828.0,
-          "liquidity": 148067.0,
+          "volume_24h": 24233.0,
+          "volume_total": 383221.0,
+          "liquidity": 119740.0,
           "days_left": 15.8
         },
         {
@@ -712,7 +692,7 @@
           "yes_price": 0.495,
           "volume_24h": 17259.0,
           "volume_total": 17259.0,
-          "liquidity": 6959.0,
+          "liquidity": 7335.0,
           "days_left": 0.7
         },
         {
@@ -720,9 +700,9 @@
           "slug": "will-alibaba-have-the-best-ai-model-at-the-end-of-december-2026",
           "url": "https://polymarket.com/event/will-alibaba-have-the-best-ai-model-at-the-end-of-december-2026",
           "yes_price": 0.0025,
-          "volume_24h": 16008.0,
-          "volume_total": 477369.0,
-          "liquidity": 63578.0,
+          "volume_24h": 16347.0,
+          "volume_total": 477708.0,
+          "liquidity": 62249.0,
           "days_left": 15.8
         },
         {
@@ -732,7 +712,7 @@
           "yes_price": 0.0215,
           "volume_24h": 15719.0,
           "volume_total": 786030.0,
-          "liquidity": 20015.0,
+          "liquidity": 24140.0,
           "days_left": 19.8
         },
         {
@@ -742,7 +722,7 @@
           "yes_price": 0.0025,
           "volume_24h": 13761.0,
           "volume_total": 1059505.0,
-          "liquidity": 42232.0,
+          "liquidity": 44386.0,
           "days_left": 19.8
         },
         {
@@ -752,7 +732,7 @@
           "yes_price": 0.0115,
           "volume_24h": 13370.0,
           "volume_total": 1859155.0,
-          "liquidity": 385435.0,
+          "liquidity": 386566.0,
           "days_left": 196.8
         },
         {
@@ -762,17 +742,17 @@
           "yes_price": 0.505,
           "volume_24h": 13027.0,
           "volume_total": 13027.0,
-          "liquidity": 7595.0,
+          "liquidity": 7583.0,
           "days_left": 0.7
         },
         {
           "question": "Will CS Cartaginés win on 2026-12-16?",
           "slug": "fpd-ala-car-2026-12-16-car",
           "url": "https://polymarket.com/event/fpd-ala-car-2026-12-16-car",
-          "yes_price": 0.008,
+          "yes_price": 0.009,
           "volume_24h": 12890.0,
           "volume_total": 12890.0,
-          "liquidity": 24424.0,
+          "liquidity": 23333.0,
           "days_left": 0.7
         },
         {
@@ -780,10 +760,30 @@
           "slug": "nba-cle-orl-2026-12-16",
           "url": "https://polymarket.com/event/nba-cle-orl-2026-12-16",
           "yes_price": 0.405,
-          "volume_24h": 11952.0,
-          "volume_total": 12344.0,
-          "liquidity": 94549.0,
+          "volume_24h": 12024.0,
+          "volume_total": 12416.0,
+          "liquidity": 93893.0,
           "days_left": 0.6
+        },
+        {
+          "question": "Will Anthropic's valuation hit (HIGH) $2.25T by December 31?",
+          "slug": "will-anthropics-valuation-hit-high-2pt25t-by-december-31",
+          "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt25t-by-december-31",
+          "yes_price": 0.081,
+          "volume_24h": 11412.0,
+          "volume_total": 234183.0,
+          "liquidity": 35844.0,
+          "days_left": 19.8
+        },
+        {
+          "question": "Will Anthropic's valuation hit (HIGH) $2.0T by December 31?",
+          "slug": "will-anthropics-valuation-hit-high-2pt0t-by-december-31-922",
+          "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt0t-by-december-31-922",
+          "yes_price": 0.405,
+          "volume_24h": 11196.0,
+          "volume_total": 1648898.0,
+          "liquidity": 14189.0,
+          "days_left": 19.8
         }
       ]
     },
@@ -797,9 +797,9 @@
           "slug": "will-david-lisnard-win-the-2027-french-presidential-election",
           "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election",
           "yes_price": 0.3595,
-          "volume_24h": 361174.0,
+          "volume_24h": 361001.0,
           "volume_total": 12493031.0,
-          "liquidity": 695067.0,
+          "liquidity": 707749.0,
           "days_left": 123.8
         },
         {
@@ -807,9 +807,9 @@
           "slug": "will-jean-luc-mlenchon-win-the-2027-french-presidential-election",
           "url": "https://polymarket.com/event/will-jean-luc-mlenchon-win-the-2027-french-presidential-election",
           "yes_price": 0.105,
-          "volume_24h": 335086.0,
-          "volume_total": 5831830.0,
-          "liquidity": 1031994.0,
+          "volume_24h": 331196.0,
+          "volume_total": 5831930.0,
+          "liquidity": 1029450.0,
           "days_left": 123.8
         },
         {
@@ -817,9 +817,9 @@
           "slug": "will-marine-le-pen-win-the-2027-french-presidential-election",
           "url": "https://polymarket.com/event/will-marine-le-pen-win-the-2027-french-presidential-election",
           "yes_price": 0.4325,
-          "volume_24h": 228280.0,
-          "volume_total": 8144879.0,
-          "liquidity": 861039.0,
+          "volume_24h": 196761.0,
+          "volume_total": 8144892.0,
+          "liquidity": 816478.0,
           "days_left": 123.8
         },
         {
@@ -827,9 +827,9 @@
           "slug": "elon-musk-of-tweets-december-14-december-16-2026-40-64",
           "url": "https://polymarket.com/event/elon-musk-of-tweets-december-14-december-16-2026-40-64",
           "yes_price": 0.0005,
-          "volume_24h": 171912.0,
-          "volume_total": 185137.0,
-          "liquidity": 64926.0,
+          "volume_24h": 171880.0,
+          "volume_total": 185279.0,
+          "liquidity": 64093.0,
           "days_left": 0.3
         },
         {
@@ -839,7 +839,7 @@
           "yes_price": 0.0195,
           "volume_24h": 128961.0,
           "volume_total": 5556822.0,
-          "liquidity": 379031.0,
+          "liquidity": 374424.0,
           "days_left": 123.8
         },
         {
@@ -847,9 +847,9 @@
           "slug": "will-emmanuel-macron-win-the-2027-french-presidential-election",
           "url": "https://polymarket.com/event/will-emmanuel-macron-win-the-2027-french-presidential-election",
           "yes_price": 0.0045,
-          "volume_24h": 94531.0,
-          "volume_total": 1370912.0,
-          "liquidity": 125940.0,
+          "volume_24h": 80758.0,
+          "volume_total": 1371042.0,
+          "liquidity": 124915.0,
           "days_left": 123.8
         },
         {
@@ -859,28 +859,28 @@
           "yes_price": 0.0305,
           "volume_24h": 75765.0,
           "volume_total": 5183828.0,
-          "liquidity": 266722.0,
-          "days_left": 123.8
-        },
-        {
-          "question": "Will Christine Lagarde win the 2027 French presidential election?",
-          "slug": "will-christine-lagarde-win-the-2027-french-presidential-election",
-          "url": "https://polymarket.com/event/will-christine-lagarde-win-the-2027-french-presidential-election",
-          "yes_price": 0.0025,
-          "volume_24h": 75611.0,
-          "volume_total": 5002679.0,
-          "liquidity": 258919.0,
+          "liquidity": 262375.0,
           "days_left": 123.8
         },
         {
           "question": "Will Elon Musk post 115-139 tweets from December 14 to December 16, 2026?",
           "slug": "elon-musk-of-tweets-december-14-december-16-2026-115-139",
           "url": "https://polymarket.com/event/elon-musk-of-tweets-december-14-december-16-2026-115-139",
-          "yes_price": 0.0035,
-          "volume_24h": 68154.0,
-          "volume_total": 76075.0,
-          "liquidity": 14963.0,
+          "yes_price": 0.004,
+          "volume_24h": 71814.0,
+          "volume_total": 79735.0,
+          "liquidity": 12471.0,
           "days_left": 0.3
+        },
+        {
+          "question": "Will Christine Lagarde win the 2027 French presidential election?",
+          "slug": "will-christine-lagarde-win-the-2027-french-presidential-election",
+          "url": "https://polymarket.com/event/will-christine-lagarde-win-the-2027-french-presidential-election",
+          "yes_price": 0.0025,
+          "volume_24h": 67558.0,
+          "volume_total": 5002679.0,
+          "liquidity": 260694.0,
+          "days_left": 123.8
         },
         {
           "question": "Will Stephen Miller win the 2028 Republican presidential nomination?",
@@ -889,7 +889,7 @@
           "yes_price": 0.0015,
           "volume_24h": 58467.0,
           "volume_total": 477852.0,
-          "liquidity": 919589.0,
+          "liquidity": 908510.0,
           "days_left": 691.6
         },
         {
@@ -899,7 +899,7 @@
           "yes_price": 0.0045,
           "volume_24h": 51300.0,
           "volume_total": 16949500.0,
-          "liquidity": 556768.0,
+          "liquidity": 556801.0,
           "days_left": 15.8
         },
         {
@@ -909,18 +909,8 @@
           "yes_price": 0.0005,
           "volume_24h": 50798.0,
           "volume_total": 21441702.0,
-          "liquidity": 830029.0,
+          "liquidity": 834340.0,
           "days_left": 692.8
-        },
-        {
-          "question": "Will François Hollande win the 2027 French presidential election?",
-          "slug": "will-franois-hollande-win-the-2027-french-presidential-election",
-          "url": "https://polymarket.com/event/will-franois-hollande-win-the-2027-french-presidential-election",
-          "yes_price": 0.0345,
-          "volume_24h": 47081.0,
-          "volume_total": 5262290.0,
-          "liquidity": 418045.0,
-          "days_left": 123.8
         },
         {
           "question": "Will David Lisnard advance to the second round of the next French presidential election?",
@@ -929,41 +919,41 @@
           "yes_price": 0.4415,
           "volume_24h": 46280.0,
           "volume_total": 419126.0,
-          "liquidity": 88835.0,
+          "liquidity": 90383.0,
           "days_left": 123.8
         },
         {
           "question": "Will Elon Musk post 220-239 tweets from December 11 to December 18, 2026?",
           "slug": "elon-musk-of-tweets-december-11-december-18-2026-220-239",
           "url": "https://polymarket.com/event/elon-musk-of-tweets-december-11-december-18-2026-220-239",
-          "yes_price": 0.0025,
+          "yes_price": 0.001,
           "volume_24h": 45752.0,
           "volume_total": 68990.0,
-          "liquidity": 41039.0,
+          "liquidity": 33414.0,
           "days_left": 2.3
+        },
+        {
+          "question": "Will Dominique de Villepin win the 2027 French presidential election?",
+          "slug": "will-dominique-de-villepin-win-the-2027-french-presidential-election",
+          "url": "https://polymarket.com/event/will-dominique-de-villepin-win-the-2027-french-presidential-election",
+          "yes_price": 0.0165,
+          "volume_24h": 43126.0,
+          "volume_total": 5798559.0,
+          "liquidity": 284375.0,
+          "days_left": 123.8
         }
       ]
     }
   },
   "topVolume": [
     {
-      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-      "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-      "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-      "yes_price": 0.215,
-      "volume_24h": 556901.0,
-      "volume_total": 4154658.0,
-      "liquidity": 644374.0,
-      "days_left": 42.8
-    },
-    {
       "question": "Will Anthropic announce a Millennium Prize solution by December 31, 2026?",
       "slug": "will-anthropic-announce-a-millennium-prize-solution-by-december-31-2026",
       "url": "https://polymarket.com/event/will-anthropic-announce-a-millennium-prize-solution-by-december-31-2026",
-      "yes_price": 0.9985,
-      "volume_24h": 434678.0,
-      "volume_total": 647983.0,
-      "liquidity": 125747.0,
+      "yes_price": 0.9995,
+      "volume_24h": 435603.0,
+      "volume_total": 648908.0,
+      "liquidity": 125864.0,
       "days_left": 15.8
     },
     {
@@ -971,59 +961,89 @@
       "slug": "will-david-lisnard-win-the-2027-french-presidential-election",
       "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election",
       "yes_price": 0.3595,
-      "volume_24h": 361174.0,
+      "volume_24h": 361001.0,
       "volume_total": 12493031.0,
-      "liquidity": 695067.0,
+      "liquidity": 707749.0,
       "days_left": 123.8
-    },
-    {
-      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-      "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
-      "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
-      "yes_price": 0.765,
-      "volume_24h": 341731.0,
-      "volume_total": 4649303.0,
-      "liquidity": 482139.0,
-      "days_left": 42.8
     },
     {
       "question": "Will Jean-Luc Mélenchon win the 2027 French presidential election?",
       "slug": "will-jean-luc-mlenchon-win-the-2027-french-presidential-election",
       "url": "https://polymarket.com/event/will-jean-luc-mlenchon-win-the-2027-french-presidential-election",
       "yes_price": 0.105,
-      "volume_24h": 335086.0,
-      "volume_total": 5831830.0,
-      "liquidity": 1031994.0,
+      "volume_24h": 331196.0,
+      "volume_total": 5831930.0,
+      "liquidity": 1029450.0,
       "days_left": 123.8
     },
     {
       "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
       "slug": "will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
       "url": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
-      "yes_price": 0.498,
-      "volume_24h": 315218.0,
-      "volume_total": 7565994.0,
-      "liquidity": 100284.0,
+      "yes_price": 0.537,
+      "volume_24h": 317538.0,
+      "volume_total": 7568765.0,
+      "liquidity": 110378.0,
       "days_left": 15.8
+    },
+    {
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
+      "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
+      "yes_price": 0.765,
+      "volume_24h": 292239.0,
+      "volume_total": 4651314.0,
+      "liquidity": 524441.0,
+      "days_left": 42.8
+    },
+    {
+      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+      "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
+      "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
+      "yes_price": 0.215,
+      "volume_24h": 279316.0,
+      "volume_total": 4154928.0,
+      "liquidity": 639345.0,
+      "days_left": 42.8
     },
     {
       "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
       "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504",
       "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504",
       "yes_price": 0.0045,
-      "volume_24h": 282401.0,
+      "volume_24h": 246420.0,
       "volume_total": 3244234.0,
-      "liquidity": 598890.0,
+      "liquidity": 613224.0,
       "days_left": 42.8
+    },
+    {
+      "question": "Will Satoshi move any Bitcoin in 2026?",
+      "slug": "will-satoshi-move-any-bitcoin-in-2026",
+      "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026",
+      "yes_price": 0.0145,
+      "volume_24h": 226346.0,
+      "volume_total": 22242648.0,
+      "liquidity": 250072.0,
+      "days_left": 15.8
+    },
+    {
+      "question": "Will OpenAI have the best AI model at the end of December 2026?",
+      "slug": "will-openai-have-the-best-ai-model-at-the-end-of-december-2026",
+      "url": "https://polymarket.com/event/will-openai-have-the-best-ai-model-at-the-end-of-december-2026",
+      "yes_price": 0.6615,
+      "volume_24h": 225168.0,
+      "volume_total": 852791.0,
+      "liquidity": 22482.0,
+      "days_left": 15.8
     },
     {
       "question": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
       "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503",
       "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503",
       "yes_price": 0.0065,
-      "volume_24h": 259938.0,
-      "volume_total": 3425767.0,
-      "liquidity": 168428.0,
+      "volume_24h": 224623.0,
+      "volume_total": 3425879.0,
+      "liquidity": 182885.0,
       "days_left": 42.8
     },
     {
@@ -1031,9 +1051,9 @@
       "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507",
       "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507",
       "yes_price": 0.0135,
-      "volume_24h": 241546.0,
+      "volume_24h": 206697.0,
       "volume_total": 2621917.0,
-      "liquidity": 246752.0,
+      "liquidity": 257619.0,
       "days_left": 42.8
     },
     {
@@ -1041,39 +1061,29 @@
       "slug": "will-marine-le-pen-win-the-2027-french-presidential-election",
       "url": "https://polymarket.com/event/will-marine-le-pen-win-the-2027-french-presidential-election",
       "yes_price": 0.4325,
-      "volume_24h": 228280.0,
-      "volume_total": 8144879.0,
-      "liquidity": 861039.0,
+      "volume_24h": 196761.0,
+      "volume_total": 8144892.0,
+      "liquidity": 816478.0,
       "days_left": 123.8
     },
     {
-      "question": "Will Satoshi move any Bitcoin in 2026?",
-      "slug": "will-satoshi-move-any-bitcoin-in-2026",
-      "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026",
-      "yes_price": 0.014,
-      "volume_24h": 226662.0,
-      "volume_total": 22242515.0,
-      "liquidity": 249643.0,
-      "days_left": 15.8
-    },
-    {
-      "question": "Will OpenAI have the best AI model at the end of December 2026?",
-      "slug": "will-openai-have-the-best-ai-model-at-the-end-of-december-2026",
-      "url": "https://polymarket.com/event/will-openai-have-the-best-ai-model-at-the-end-of-december-2026",
-      "yes_price": 0.676,
-      "volume_24h": 224376.0,
-      "volume_total": 852000.0,
-      "liquidity": 24580.0,
-      "days_left": 15.8
+      "question": "Big Bash League: Sydney Thunder vs Adelaide Strikers",
+      "slug": "cricbbl-sth-ads-2026-12-16",
+      "url": "https://polymarket.com/event/cricbbl-sth-ads-2026-12-16",
+      "yes_price": 0.175,
+      "volume_24h": 180076.0,
+      "volume_total": 180448.0,
+      "liquidity": 82957.0,
+      "days_left": 6.9
     },
     {
       "question": "Will Elon Musk post 40-64 tweets from December 14 to December 16, 2026?",
       "slug": "elon-musk-of-tweets-december-14-december-16-2026-40-64",
       "url": "https://polymarket.com/event/elon-musk-of-tweets-december-14-december-16-2026-40-64",
       "yes_price": 0.0005,
-      "volume_24h": 171912.0,
-      "volume_total": 185137.0,
-      "liquidity": 64926.0,
+      "volume_24h": 171880.0,
+      "volume_total": 185279.0,
+      "liquidity": 64093.0,
       "days_left": 0.3
     },
     {
@@ -1081,20 +1091,10 @@
       "slug": "will-google-have-the-best-ai-model-at-the-end-of-december-2026",
       "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026",
       "yes_price": 0.13,
-      "volume_24h": 166123.0,
-      "volume_total": 1166285.0,
-      "liquidity": 44447.0,
+      "volume_24h": 167298.0,
+      "volume_total": 1167460.0,
+      "liquidity": 44345.0,
       "days_left": 15.8
-    },
-    {
-      "question": "Big Bash League: Sydney Thunder vs Adelaide Strikers",
-      "slug": "cricbbl-sth-ads-2026-12-16",
-      "url": "https://polymarket.com/event/cricbbl-sth-ads-2026-12-16",
-      "yes_price": 0.255,
-      "volume_24h": 153424.0,
-      "volume_total": 153796.0,
-      "liquidity": 23485.0,
-      "days_left": 7.0
     },
     {
       "question": "Will Raphaël Glucksmann win the 2027 French presidential election?",
@@ -1103,17 +1103,17 @@
       "yes_price": 0.0195,
       "volume_24h": 128961.0,
       "volume_total": 5556822.0,
-      "liquidity": 379031.0,
+      "liquidity": 374424.0,
       "days_left": 123.8
     },
     {
       "question": "Will Variational launch a token by December 31, 2026?",
       "slug": "will-variational-launch-a-token-by-december-31-2026-577-621",
       "url": "https://polymarket.com/event/will-variational-launch-a-token-by-december-31-2026-577-621",
-      "yes_price": 0.487,
-      "volume_24h": 114218.0,
-      "volume_total": 1049444.0,
-      "liquidity": 63940.0,
+      "yes_price": 0.4845,
+      "volume_24h": 114287.0,
+      "volume_total": 1049524.0,
+      "liquidity": 61998.0,
       "days_left": 15.8
     },
     {
@@ -1121,29 +1121,29 @@
       "slug": "will-the-iranian-regime-fall-by-the-end-of-2026",
       "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026",
       "yes_price": 0.0065,
-      "volume_24h": 109361.0,
-      "volume_total": 33712167.0,
-      "liquidity": 509365.0,
+      "volume_24h": 113871.0,
+      "volume_total": 33716677.0,
+      "liquidity": 509312.0,
       "days_left": 15.8
     },
     {
       "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
       "slug": "will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643",
       "url": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643",
-      "yes_price": 0.1925,
-      "volume_24h": 104702.0,
-      "volume_total": 7271444.0,
-      "liquidity": 161039.0,
+      "yes_price": 0.2095,
+      "volume_24h": 106452.0,
+      "volume_total": 7273217.0,
+      "liquidity": 162249.0,
       "days_left": 15.8
     },
     {
-      "question": "Will Bitcoin dip to $25,000 by December 31, 2026?",
-      "slug": "will-bitcoin-dip-to-25000-by-december-31-2026-948-243-253-666-115-787-981-282-573-719-186-417-762-754-486-851-278-145-417-178-244",
-      "url": "https://polymarket.com/event/will-bitcoin-dip-to-25000-by-december-31-2026-948-243-253-666-115-787-981-282-573-719-186-417-762-754-486-851-278-145-417-178-244",
-      "yes_price": 0.0355,
-      "volume_24h": 102582.0,
-      "volume_total": 2870631.0,
-      "liquidity": 198285.0,
+      "question": "Will Bitcoin dip to $42,500 in December?",
+      "slug": "will-bitcoin-dip-to-42pt5k-in-december-2026-from-december-5",
+      "url": "https://polymarket.com/event/will-bitcoin-dip-to-42pt5k-in-december-2026-from-december-5",
+      "yes_price": 0.833,
+      "volume_24h": 85005.0,
+      "volume_total": 363137.0,
+      "liquidity": 64406.0,
       "days_left": 15.8
     }
   ]
