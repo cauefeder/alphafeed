@@ -1,5 +1,9 @@
 from datetime import datetime, timezone
+from email.utils import format_datetime
+from http.client import IncompleteRead
+import json
 
+from api import briefing
 from api.briefing import Feed, market_rows, parse_headlines, rank_headlines
 
 
@@ -43,3 +47,27 @@ def test_quotes_keep_real_zero_distinct_from_missing_and_label_nonbinary_sides()
     assert rows[0]["outcome"] == "Team A"
     assert rows[0]["change24h"] == 0
     assert rows[1]["change24h"] is None
+
+
+def test_broken_transport_and_unknown_rss_encoding_leave_healthy_sources(monkeypatch):
+    feeds = (Feed("Truncated", "https://example.com/truncated"),
+             Feed("Unknown encoding", "https://example.com/unknown"),
+             Feed("Healthy", "https://example.com/healthy"))
+    date = format_datetime(datetime.now(timezone.utc))
+
+    def fetch(url):
+        if url == briefing.GAMMA_URL:
+            return json.dumps([{"question": "Rate cut?", "slug": "rates", "volume24hr": 25000}]).encode()
+        if url == feeds[0].url:
+            raise IncompleteRead(b"<rss>")
+        if url == feeds[1].url:
+            return b'<?xml version="1.0" encoding="unknown-test-codec"?><rss><channel/></rss>'
+        return (f"<rss><channel><item><title>Fed monetary policy</title>"
+                f"<link>https://example.com/rates</link><pubDate>{date}</pubDate></item></channel></rss>").encode()
+
+    monkeypatch.setattr(briefing, "SOURCES", feeds)
+    monkeypatch.setattr(briefing, "_read", fetch)
+    result = briefing.collect()
+    assert result["coverage"]["status"] == "partial"
+    assert [item["available"] for item in result["newsSources"]] == [False, False, True]
+    assert len(result["headlines"]) == len(result["markets"]) == 1

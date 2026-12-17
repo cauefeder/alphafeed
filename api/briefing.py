@@ -5,6 +5,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from http.client import HTTPException
 from http.server import BaseHTTPRequestHandler
 from math import isfinite
 from typing import NamedTuple
@@ -187,11 +188,11 @@ def collect() -> dict:
             try:
                 items.extend(parse_headlines(future.result(), feed, now))
                 sources.append({"name": feed.name, "available": True})
-            except (OSError, ValueError, ElementTree.ParseError):
+            except (OSError, HTTPException, LookupError, ValueError, ElementTree.ParseError):
                 sources.append({"name": feed.name, "available": False})
         try:
             markets = market_rows(json.loads(market.result()))
-        except (OSError, ValueError):
+        except (OSError, HTTPException, ValueError):
             markets = None
     online = sum(source["available"] for source in sources)
     state = ("unavailable" if online == 0 and markets is None else

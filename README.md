@@ -140,12 +140,9 @@ Added to every Polymarket market object:
 
 ## Deployment
 
-### Frontend → Vercel / Netlify
+### Dashboard → Vercel
 
-```bash
-cd frontend && npm run build
-# Deploy the dist/ folder
-```
+Connect the repository root to Vercel. The settings in `vercel.json` build `frontend/dist` and Vercel also discovers the briefing function under `api/`.
 
 Set environment variable:
 ```
