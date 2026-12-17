@@ -1,5 +1,6 @@
 import { optionTerm } from './options.mjs';
 import { REPORT_FILES, resolveReport } from './snapshot.mjs';
+import { normalizeBtcTicker } from './briefing.mjs';
 
 const API_BASE = (import.meta.env.VITE_API_BASE || (window.location.hostname === 'localhost'
   ? 'http://localhost:8000' : 'https://alphafeed-api.onrender.com')).replace(/\/$/, '');
@@ -21,9 +22,17 @@ export async function tryFetch(url, timeoutMs = 8000) {
 }
 
 async function fetchBtcPrice() {
+  const ticker = await tryFetch(`${BINANCE}/ticker/24hr?symbol=BTCUSDT`, 5000);
+  const quote = normalizeBtcTicker(ticker);
+  if (quote) return quote;
   const trades = await tryFetch(`${BINANCE}/trades?symbol=BTCUSDT&limit=1`);
   const last = trades?.[0];
   return { data: Number(last?.price), asOf: iso(last?.time), source: 'Binance spot' };
+}
+
+async function fetchBriefing() {
+  const data = await tryFetch('/api/briefing', 10_000);
+  return { data, asOf: data?.generatedAt, source: 'AlphaFeed briefing', timeLabel: 'Checked' };
 }
 
 async function fetchKlines() {
@@ -106,6 +115,6 @@ export function feedRequests() {
     const published = snapshot?.version === 1 ? snapshot.reports?.[key] : null;
     return resolveReport(key, published, () => tryFetch(`${API_BASE}/api/${REPORT_ENDPOINTS[key]}`, 35_000), showCached);
   }]);
-  return { price: fetchBtcPrice, klines: fetchKlines, dvol: fetchDvol, histVol: fetchHistVol,
+  return { price: fetchBtcPrice, briefing: fetchBriefing, klines: fetchKlines, dvol: fetchDvol, histVol: fetchHistVol,
     book: fetchOptionsBook, poly: fetchPolymarket, ...Object.fromEntries(reports) };
 }

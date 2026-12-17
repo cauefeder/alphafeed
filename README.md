@@ -10,7 +10,7 @@ A quant dashboard integrating BTC volatility analysis, Polymarket prediction mar
 
 | Tab | Data |
 |-----|------|
-| **Overview** | BTC/USDT spot, Deribit DVOL, and Polymarket activity |
+| **Overview** | BTC/USDT price, 24h move and volume, Deribit DVOL, recent primary-source news, and Polymarket volumes and movers |
 | **Markets** | Searchable attention-ranked catalogue and macro categories |
 | **BTC Volatility** | DVOL history, realized volatility, and near-ATM IV by expiry |
 | **Research** | PolyTraders observations, HedgePoly consensus, and model diagnostics |
@@ -151,6 +151,8 @@ Set environment variable:
 ```
 VITE_API_BASE=https://your-backend.onrender.com
 ```
+
+Vercel's `/api/briefing` route combines attributed primary-source announcements and the most active Polymarket markets. Headlines use a rolling 72-hour window. The activity list shows trailing 24-hour volume and first-outcome price changes, with a $25,000 volume floor for movers. The Overview refreshes every five minutes while visible.
 
 The build packages the four validated report files into `/report-snapshots/latest.json` using a dashboard field allowlist. GitHub Actions `Refresh Reports` publishes the four source reports together and sends the Sunday Telegram digest from that published commit. `Weekly Quant Report` supports on-demand delivery from the latest published snapshot. The mobile API continues to read the report JSON from FastAPI.
 

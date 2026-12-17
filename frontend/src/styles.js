@@ -31,6 +31,21 @@ export const globalCss = `
   .metric-card h2 { font-size: 15px; margin: 0; }
   .metric-card h2 span { color: ${T.sub}; font-size: 12px; margin-left: 4px; }
   .metric-card strong { display: block; color: ${T.green}; font: 650 clamp(22px, 4vw, 32px)/1.35 ${T.mono}; margin-block: 9px; }
+  .briefing-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .briefing-stats { display: flex; gap: 8px 18px; flex-wrap: wrap; margin: 8px 0; color: ${T.text}; font: 500 12px/1.5 ${T.mono}; }
+  .briefing-list { list-style: none; margin: 0; padding: 0; }
+  .briefing-list li { border-bottom: 1px solid ${T.ln}; padding: 10px 0; overflow-wrap: anywhere; }
+  .briefing-list li:first-child { padding-top: 0; }
+  .briefing-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .briefing-link { color: ${T.text}; font-size: 14px; font-weight: 650; line-height: 1.45; text-decoration: none; }
+  .briefing-link:hover { color: ${T.green}; text-decoration: underline; }
+  .briefing-meta { display: flex; gap: 3px 10px; flex-wrap: wrap; margin: 0 0 3px; color: ${T.sub}; font-size: 11px; line-height: 1.45; }
+  .briefing-why { margin: 4px 0 0; color: ${T.sub}; font-size: 12px; line-height: 1.45; }
+  .briefing-gain { color: ${T.green}; }
+  .briefing-loss { color: ${T.red}; }
+  .briefing-subtitle { font-size: 13px; margin: 0 0 8px; }
+  .briefing-section + .briefing-section { border-top: 1px solid ${T.ln2}; margin-top: 15px; padding-top: 12px; }
+  @media (max-width: 740px) { .briefing-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } }
   .feed-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; min-width: 0; margin-block: 5px 10px; color: ${T.sub}; font-size: 12px; line-height: 1.55; }
   .feed-state { font-weight: 650; }
   .feed-state.current { color: ${T.green}; }
