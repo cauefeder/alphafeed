@@ -31,6 +31,13 @@ LABEL_EMOJI = {
 }
 
 
+def _market_title(title: str, url: str | None, limit: int, suffix: str = "") -> str:
+    text = escape(title[:limit]) + suffix
+    if isinstance(url, str) and len(url) <= 512 and url.startswith(("https://", "http://")):
+        return f'<a href="{escape(url, quote=True)}">{text}</a>'
+    return text
+
+
 def format_message(report: dict) -> str:
     """Format report dict as Telegram HTML message (≤ 4096 chars)."""
     week = report.get("weekOf", "?")
@@ -57,9 +64,8 @@ def format_message(report: dict) -> str:
             if top:
                 price = top.get("yes_price")
                 quote = f" ({round(price * 100)}¢)" if isinstance(price, (int, float)) else ""
-                q = escape(top["question"][:50])
-                url = escape(top.get("url") or "", quote=True)
-                link = f'<a href="{url}">{q}…</a>' if url else q
+                title = top["question"]
+                link = _market_title(title, top.get("url"), 50, "…" if len(title) > 50 else "")
                 lines.append(f"• {cat.title()}: {total} mkts · top: {link}{quote}")
             else:
                 lines.append(f"• {cat.title()}: {total} markets")
@@ -82,11 +88,9 @@ def format_message(report: dict) -> str:
     if tier_a_opps:
         lines.append(f"🟢 <b>Tier A signals ({len(tier_a_opps)})</b>")
         for opp in tier_a_opps[:4]:
-            title = escape(opp.get("title", "?")[:45])
             score = opp.get("quantScore", 0)
             crowd = round((opp.get("curPrice") or 0) * 100)
-            url = escape(opp.get("url") or "", quote=True)
-            link = f'<a href="{url}">{title}</a>' if url else title
+            link = _market_title(opp.get("title", "?"), opp.get("url"), 45)
             lines.append(f"• {link} — signal {score:.2f} | crowd {crowd}%")
         lines.append("")
 
@@ -95,10 +99,8 @@ def format_message(report: dict) -> str:
     if tier_b_opps:
         lines.append("🟡 <b>Tier B highlights</b>")
         for opp in tier_b_opps[:3]:
-            title = escape(opp.get("title", "?")[:40])
             score = opp.get("quantScore", 0)
-            url = escape(opp.get("url") or "", quote=True)
-            link = f'<a href="{url}">{title}</a>' if url else title
+            link = _market_title(opp.get("title", "?"), opp.get("url"), 40)
             lines.append(f"• {link} — signal {score:.2f}")
         lines.append("")
 
@@ -110,12 +112,21 @@ def format_message(report: dict) -> str:
             lines.append(f"• {escape(s)}")
         lines.append("")
 
-    lines.append(f"{n_scored} markets scored · Model AUC {model_auc:.2f} · Not financial advice")
+    footer = f"{n_scored} markets scored · Model AUC {model_auc:.2f} · Not financial advice"
+    message = "\n".join([*lines, footer])
+    if len(message.encode("utf-16-le")) <= 8192:
+        return message
 
-    msg = "\n".join(lines)
-    if len(msg) > 4096:
-        msg = msg[:4090] + "\n…"
-    return msg
+    ending = f"…\n\n{footer}"
+    budget = 8192 - len(ending.encode("utf-16-le"))
+    kept = []
+    for line in lines:
+        length = len(line.encode("utf-16-le")) + 2  # the trailing newline
+        if length > budget:
+            break
+        kept.append(line)
+        budget -= length
+    return "\n".join([*kept, ending])
 
 
 def send_message(token: str, chat_id: str, text: str) -> None:
@@ -133,14 +144,20 @@ def send_message(token: str, chat_id: str, text: str) -> None:
         status = resp.getcode()
         if status != 200:
             raise RuntimeError(f"Telegram API returned {status}")
+        try:
+            reply = json.loads(resp.read(128_000))
+        except ValueError:
+            raise RuntimeError("Telegram delivery acknowledgement was not valid JSON") from None
+    result = reply.get("result") if isinstance(reply, dict) and reply.get("ok") is True else None
+    if not isinstance(result, dict) or type(result.get("message_id")) is not int or result["message_id"] <= 0:
+        raise RuntimeError("Telegram API returned no delivery acknowledgement")
 
 
 def main() -> None:
-    token   = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
+    token   = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
-        print("[quant_telegram] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set — skipping")
-        return
+        raise SystemExit("[quant_telegram] Configure TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID to deliver this digest.")
 
     report = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
     msg = format_message(report)

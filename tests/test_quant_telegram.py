@@ -62,13 +62,29 @@ def test_format_message_truncates_at_4096() -> None:
     assert len(msg) <= 4096
 
 
+def test_oversized_market_link_preserves_html_and_footer() -> None:
+    report = _report(categoryTrends={"macro": {"totalMarkets": 1, "top3Markets": [{
+        "question": "Oversized link", "yes_price": 0.5,
+        "url": "https://polymarket.com/event/" + "x" * 5000,
+    }]}}, opportunities=[{
+        "title": "Example market", "signalTier": "A", "quantScore": 0.8,
+        "curPrice": 0.5, "url": "https://polymarket.com/event/example",
+    }])
+    msg = format_message(report)
+    assert msg.count("<a ") == msg.count("</a>")
+    assert "12 markets scored" in msg
+    assert "Oversized link" in msg and "Example market" in msg
+    assert len(msg.encode("utf-16-le")) // 2 <= 4096
+
+
 # ---------- send_message ----------
 
 
-def _make_response(status: int = 200):
+def _make_response(status: int = 200, body: bytes = b'{"ok":true,"result":{"message_id":37}}'):
     """Fake urlopen return — supports `with resp as r: r.getcode()`."""
     resp = MagicMock()
     resp.getcode.return_value = status
+    resp.read.return_value = body
     cm = MagicMock()
     cm.__enter__.return_value = resp
     cm.__exit__.return_value = False
@@ -92,17 +108,21 @@ def test_send_message_raises_on_non_200() -> None:
             send_message("BOTTOK", "12345", "hi")
 
 
+@pytest.mark.parametrize("body", [b'{"ok":false}', b'not json', b'{"ok":true,"result":{}}'])
+def test_send_message_requires_a_delivery_acknowledgement(body: bytes) -> None:
+    with patch("quant_telegram.urllib.request.urlopen", return_value=_make_response(body=body)):
+        with pytest.raises(RuntimeError, match="acknowledgement"):
+            send_message("BOTTOK", "12345", "hi")
+
+
 # ---------- main ----------
 
 
-def test_main_no_credentials_returns_silently(
-    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_main_no_credentials_reports_a_configuration_failure(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
-    main()
-    out = capsys.readouterr().out
-    assert "skipping" in out
+    with pytest.raises(SystemExit, match="TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID"):
+        main()
 
 
 def test_main_happy_path_reads_report_and_sends(
