@@ -110,12 +110,21 @@ def format_message(report: dict) -> str:
             lines.append(f"• {escape(s)}")
         lines.append("")
 
-    lines.append(f"{n_scored} markets scored · Model AUC {model_auc:.2f} · Not financial advice")
+    footer = f"{n_scored} markets scored · Model AUC {model_auc:.2f} · Not financial advice"
+    message = "\n".join([*lines, footer])
+    if len(message.encode("utf-16-le")) <= 8192:
+        return message
 
-    msg = "\n".join(lines)
-    if len(msg) > 4096:
-        msg = msg[:4090] + "\n…"
-    return msg
+    ending = f"…\n\n{footer}"
+    budget = 8192 - len(ending.encode("utf-16-le"))
+    kept = []
+    for line in lines:
+        length = len(line.encode("utf-16-le")) + 2  # the trailing newline
+        if length > budget:
+            break
+        kept.append(line)
+        budget -= length
+    return "\n".join([*kept, ending])
 
 
 def send_message(token: str, chat_id: str, text: str) -> None:
@@ -133,14 +142,20 @@ def send_message(token: str, chat_id: str, text: str) -> None:
         status = resp.getcode()
         if status != 200:
             raise RuntimeError(f"Telegram API returned {status}")
+        try:
+            reply = json.loads(resp.read(128_000))
+        except ValueError:
+            raise RuntimeError("Telegram delivery acknowledgement was not valid JSON") from None
+    result = reply.get("result") if isinstance(reply, dict) and reply.get("ok") is True else None
+    if not isinstance(result, dict) or type(result.get("message_id")) is not int or result["message_id"] <= 0:
+        raise RuntimeError("Telegram API returned no delivery acknowledgement")
 
 
 def main() -> None:
-    token   = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
+    token   = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
-        print("[quant_telegram] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set — skipping")
-        return
+        raise SystemExit("[quant_telegram] Configure TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID to deliver this digest.")
 
     report = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
     msg = format_message(report)
