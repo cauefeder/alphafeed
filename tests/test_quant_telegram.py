@@ -63,13 +63,17 @@ def test_format_message_truncates_at_4096() -> None:
 
 
 def test_oversized_market_link_preserves_html_and_footer() -> None:
-    report = _report(opportunities=[{
+    report = _report(categoryTrends={"macro": {"totalMarkets": 1, "top3Markets": [{
+        "question": "Oversized link", "yes_price": 0.5,
+        "url": "https://polymarket.com/event/" + "x" * 5000,
+    }]}}, opportunities=[{
         "title": "Example market", "signalTier": "A", "quantScore": 0.8,
-        "curPrice": 0.5, "url": "https://polymarket.com/event/" + "x" * 5000,
+        "curPrice": 0.5, "url": "https://polymarket.com/event/example",
     }])
     msg = format_message(report)
     assert msg.count("<a ") == msg.count("</a>")
     assert "12 markets scored" in msg
+    assert "Oversized link" in msg and "Example market" in msg
     assert len(msg.encode("utf-16-le")) // 2 <= 4096
 
 

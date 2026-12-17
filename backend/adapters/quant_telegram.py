@@ -31,6 +31,13 @@ LABEL_EMOJI = {
 }
 
 
+def _market_title(title: str, url: str | None, limit: int, suffix: str = "") -> str:
+    text = escape(title[:limit]) + suffix
+    if isinstance(url, str) and len(url) <= 512 and url.startswith(("https://", "http://")):
+        return f'<a href="{escape(url, quote=True)}">{text}</a>'
+    return text
+
+
 def format_message(report: dict) -> str:
     """Format report dict as Telegram HTML message (≤ 4096 chars)."""
     week = report.get("weekOf", "?")
@@ -57,9 +64,8 @@ def format_message(report: dict) -> str:
             if top:
                 price = top.get("yes_price")
                 quote = f" ({round(price * 100)}¢)" if isinstance(price, (int, float)) else ""
-                q = escape(top["question"][:50])
-                url = escape(top.get("url") or "", quote=True)
-                link = f'<a href="{url}">{q}…</a>' if url else q
+                title = top["question"]
+                link = _market_title(title, top.get("url"), 50, "…" if len(title) > 50 else "")
                 lines.append(f"• {cat.title()}: {total} mkts · top: {link}{quote}")
             else:
                 lines.append(f"• {cat.title()}: {total} markets")
@@ -82,11 +88,9 @@ def format_message(report: dict) -> str:
     if tier_a_opps:
         lines.append(f"🟢 <b>Tier A signals ({len(tier_a_opps)})</b>")
         for opp in tier_a_opps[:4]:
-            title = escape(opp.get("title", "?")[:45])
             score = opp.get("quantScore", 0)
             crowd = round((opp.get("curPrice") or 0) * 100)
-            url = escape(opp.get("url") or "", quote=True)
-            link = f'<a href="{url}">{title}</a>' if url else title
+            link = _market_title(opp.get("title", "?"), opp.get("url"), 45)
             lines.append(f"• {link} — signal {score:.2f} | crowd {crowd}%")
         lines.append("")
 
@@ -95,10 +99,8 @@ def format_message(report: dict) -> str:
     if tier_b_opps:
         lines.append("🟡 <b>Tier B highlights</b>")
         for opp in tier_b_opps[:3]:
-            title = escape(opp.get("title", "?")[:40])
             score = opp.get("quantScore", 0)
-            url = escape(opp.get("url") or "", quote=True)
-            link = f'<a href="{url}">{title}</a>' if url else title
+            link = _market_title(opp.get("title", "?"), opp.get("url"), 40)
             lines.append(f"• {link} — signal {score:.2f}")
         lines.append("")
 
