@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T18:40:25.338601+00:00",
+  "generatedAt": "2026-12-17T01:22:31.084362+00:00",
   "coverage": {
     "status": "complete"
   },
-  "weekOf": "2026-12-16",
+  "weekOf": "2026-12-17",
   "modelVersion": "2026-06-16",
   "modelAuc": 0.6742,
   "summary": {
@@ -19,7 +19,7 @@
   "categoryReport": {},
   "edgeRanking": [],
   "insights": [
-    "Model is 183 days old (trained 2026-06-16). Consider retraining with fresh historical data."
+    "Model is 184 days old (trained 2026-06-16). Consider retraining with fresh historical data."
   ],
   "categoryTrends": {
     "macro": {
@@ -28,20 +28,20 @@
         {
           "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
           "yes_price": 0.205,
-          "volume_24h": 362410.0,
+          "volume_24h": 260966.0,
           "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
+        },
+        {
+          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+          "yes_price": 0.785,
+          "volume_24h": 239108.0,
+          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
         },
         {
           "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
           "yes_price": 0.0045,
-          "volume_24h": 354985.0,
+          "volume_24h": 197769.0,
           "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
-        },
-        {
-          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-          "yes_price": 0.775,
-          "volume_24h": 275256.0,
-          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
         }
       ]
     },
@@ -49,22 +49,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Counter-Strike: Monte vs Infinite (BO3) - DraculaN Group H",
-          "yes_price": 0.9895,
-          "volume_24h": 375651.0,
-          "url": "https://polymarket.com/event/cs2-mnte-inf6-2026-12-16"
+          "question": "Will the Iranian regime fall before 2027?",
+          "yes_price": 0.0055,
+          "volume_24h": 154347.0,
+          "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026"
         },
         {
-          "question": "Warriors vs. Pacers",
-          "yes_price": 0.395,
-          "volume_24h": 306382.0,
-          "url": "https://polymarket.com/event/nba-gsw-ind-2026-12-16"
+          "question": "Zelenskyy out as Ukraine president by end of 2026?",
+          "yes_price": 0.0115,
+          "volume_24h": 105471.0,
+          "url": "https://polymarket.com/event/zelenskyy-out-as-ukraine-president-before-2027"
         },
         {
-          "question": "Counter-Strike: Eternal Fire vs STATE - Map 2 Winner",
-          "yes_price": 0.0005,
-          "volume_24h": 151550.0,
-          "url": "https://polymarket.com/event/cs2-ef1-sta6-2026-12-16-game2"
+          "question": "Will China invade Taiwan by end of 2026?",
+          "yes_price": 0.0035,
+          "volume_24h": 94139.0,
+          "url": "https://polymarket.com/event/will-china-invade-taiwan-before-2027"
         }
       ]
     },
@@ -72,22 +72,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
+          "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
+          "yes_price": 0.057,
+          "volume_24h": 248847.0,
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237"
+        },
+        {
           "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-          "yes_price": 0.6625,
-          "volume_24h": 336486.0,
+          "yes_price": 0.446,
+          "volume_24h": 155983.0,
           "url": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
         },
         {
-          "question": "Will Anthropic announce a Millennium Prize solution by December 31, 2026?",
-          "yes_price": 0.9995,
-          "volume_24h": 222283.0,
-          "url": "https://polymarket.com/event/will-anthropic-announce-a-millennium-prize-solution-by-december-31-2026"
-        },
-        {
-          "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
-          "yes_price": 0.086,
-          "volume_24h": 219112.0,
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237"
+          "question": "Will Bitcoin dip to $42,500 in December?",
+          "yes_price": 0.719,
+          "volume_24h": 145470.0,
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-42pt5k-in-december-2026-from-december-5"
         }
       ]
     },
@@ -95,22 +95,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
+          "question": "Will Crude Oil reach a new all-time high by March 31, 2027?",
+          "yes_price": 0.045,
+          "volume_24h": 140554.0,
+          "url": "https://polymarket.com/event/will-crude-oil-reach-a-new-all-time-high-by-march-31-2027"
+        },
+        {
           "question": "Will Google have the best AI model at the end of December 2026?",
-          "yes_price": 0.16,
-          "volume_24h": 220930.0,
+          "yes_price": 0.155,
+          "volume_24h": 119666.0,
           "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Will NVIDIA be the largest company in the world by market cap on December 31?",
-          "yes_price": 0.004,
-          "volume_24h": 44021.0,
-          "url": "https://polymarket.com/event/will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244"
-        },
-        {
-          "question": "Will Meta have the best AI model at the end of December 2026?",
-          "yes_price": 0.02,
-          "volume_24h": 41848.0,
-          "url": "https://polymarket.com/event/will-meta-have-the-best-ai-model-at-the-end-of-december-2026"
+          "question": "Will Alphabet be the largest company in the world by market cap on December 31?",
+          "yes_price": 0.0055,
+          "volume_24h": 65983.0,
+          "url": "https://polymarket.com/event/will-alphabet-be-the-largest-company-in-the-world-by-market-cap-on-december-31-872"
         }
       ]
     },
@@ -119,21 +119,21 @@
       "top3Markets": [
         {
           "question": "Will OpenAI have the best AI model at the end of December 2026?",
-          "yes_price": 0.6145,
-          "volume_24h": 257897.0,
+          "yes_price": 0.6355,
+          "volume_24h": 114653.0,
           "url": "https://polymarket.com/event/will-openai-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Spread: Magic (-5.5)",
-          "yes_price": 0.415,
-          "volume_24h": 77441.0,
-          "url": "https://polymarket.com/event/nba-cle-orl-2026-12-16-spread-home-5pt5"
+          "question": "Will xAI have the best AI model at the end of December 2026?",
+          "yes_price": 0.003,
+          "volume_24h": 61370.0,
+          "url": "https://polymarket.com/event/will-xai-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Will xAI have the best AI model at the end of December 2026?",
-          "yes_price": 0.0035,
-          "volume_24h": 76562.0,
-          "url": "https://polymarket.com/event/will-xai-have-the-best-ai-model-at-the-end-of-december-2026"
+          "question": "Will Anthropic have the best AI model at the end of December 2026?",
+          "yes_price": 0.175,
+          "volume_24h": 57081.0,
+          "url": "https://polymarket.com/event/will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026"
         }
       ]
     },
@@ -141,22 +141,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will David Lisnard win the 2027 French presidential election?",
-          "yes_price": 0.3535,
-          "volume_24h": 411328.0,
-          "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election"
-        },
-        {
-          "question": "La Paz 2: Lucas Da Silva vs Luciano Emanuel Ambrogi",
-          "yes_price": 0.0005,
-          "volume_24h": 272310.0,
-          "url": "https://polymarket.com/event/atp-si-ambrogi-2026-12-16"
+          "question": "Will François Hollande win the 2027 French presidential election?",
+          "yes_price": 0.0285,
+          "volume_24h": 233823.0,
+          "url": "https://polymarket.com/event/will-franois-hollande-win-the-2027-french-presidential-election"
         },
         {
           "question": "Will Raphaël Glucksmann win the 2027 French presidential election?",
-          "yes_price": 0.0305,
-          "volume_24h": 183932.0,
+          "yes_price": 0.034,
+          "volume_24h": 197913.0,
           "url": "https://polymarket.com/event/will-raphal-glucksmann-win-the-2027-french-presidential-election"
+        },
+        {
+          "question": "Will Marine Le Pen win the 2027 French presidential election?",
+          "yes_price": 0.4465,
+          "volume_24h": 150947.0,
+          "url": "https://polymarket.com/event/will-marine-le-pen-win-the-2027-french-presidential-election"
         }
       ]
     }
