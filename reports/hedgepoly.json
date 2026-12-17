@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-17T14:53:38.272366+00:00",
+  "generatedAt": "2026-12-17T23:29:18.718458+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 4,
+  "signalCount": 3,
   "signals": [
     {
       "marketSlug": "will-the-chicago-bears-win-the-2027-nfl-league-championship",
@@ -17,37 +17,26 @@
       "url": "https://polymarket.com/event/will-the-chicago-bears-win-the-2027-nfl-league-championship"
     },
     {
-      "marketSlug": "will-luigi-mangione-be-sentenced-to-less-than-25-years-in-federal-prison",
-      "question": "Will Luigi Mangione be sentenced to less than 25 years in federal prison?",
+      "marketSlug": "will-anthropics-valuation-hit-high-2pt0t-by-december-31-922",
+      "question": "Will Anthropic's valuation hit (HIGH) $2.0T by December 31?",
       "side": "NO",
       "yesValue": 0.0,
-      "noValue": 4824.88,
-      "totalValue": 4824.88,
+      "noValue": 8284.1,
+      "totalValue": 8284.1,
       "traderCount": 2,
       "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-luigi-mangione-be-sentenced-to-less-than-25-years-in-federal-prison"
+      "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt0t-by-december-31-922"
     },
     {
       "marketSlug": "will-the-seattle-seahawks-win-the-2027-nfl-league-championship",
       "question": "Will the Seattle Seahawks win the 2027 NFL league championship?",
       "side": "YES",
-      "yesValue": 922.85,
+      "yesValue": 964.8,
       "noValue": 0.0,
-      "totalValue": 922.85,
+      "totalValue": 964.8,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-the-seattle-seahawks-win-the-2027-nfl-league-championship"
-    },
-    {
-      "marketSlug": "will-the-san-francisco-49ers-win-the-2027-nfl-league-championship",
-      "question": "Will the San Francisco 49ers win the 2027 NFL league championship?",
-      "side": "YES",
-      "yesValue": 545.64,
-      "noValue": 204.12,
-      "totalValue": 749.76,
-      "traderCount": 2,
-      "confidence": 0.728,
-      "url": "https://polymarket.com/event/will-the-san-francisco-49ers-win-the-2027-nfl-league-championship"
     }
   ]
 }
