@@ -1,4 +1,5 @@
 export const FEED_NAMES = {
+  briefing: 'News and market activity',
   price: 'BTC / USDT', dvol: 'BTC DVOL', klines: 'Hourly BTC candles', histVol: 'Historical volatility',
   book: 'BTC options', poly: 'Polymarket catalogue', macro: 'Macro categories', alpha: 'PolyTraders scan',
   smart: 'HedgePoly consensus', quant: 'Quant research report',

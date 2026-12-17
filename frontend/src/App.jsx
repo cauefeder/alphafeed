@@ -15,7 +15,7 @@ const TermStructure = lazy(() => import('./tabs/TermStructure.jsx').then(module 
 const QuantReport = lazy(() => import('./tabs/QuantReport.jsx').then(module => ({ default: module.QuantReportTab })));
 
 const PAGES = {
-  overview: { label: 'Overview', feeds: ['price', 'dvol', 'poly'] },
+  overview: { label: 'Overview', feeds: ['price', 'dvol', 'briefing'] },
   markets: { label: 'Markets', feeds: ['poly', 'macro'] },
   volatility: { label: 'BTC Volatility', feeds: ['dvol', 'klines', 'histVol', 'book'] },
   research: { label: 'Research', feeds: ['alpha', 'smart', 'quant'] },
@@ -68,6 +68,13 @@ export default function AlphaFeed() {
   }, []);
 
   useEffect(() => { load(PAGES[page].feeds); }, [load, page]);
+  useEffect(() => {
+    if (page !== 'overview') return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') load(PAGES.overview.feeds, true);
+    }, 300_000);
+    return () => window.clearInterval(timer);
+  }, [load, page]);
   useEffect(() => {
     const onHistory = () => setPage(activePage());
     const clock = window.setInterval(() => setNow(Date.now()), 30_000);
@@ -127,8 +134,8 @@ export default function AlphaFeed() {
     <main id="main-content" className="main-view" tabIndex={-1}>
       <h1>{PAGES[page].label}</h1>
       <ErrorBoundary key={page}>
-        {page === 'overview' && <OverviewTab price={get('price')} dvol={dvol.at(-1)?.close}
-          markets={get('poly')} notes={{ price: note('price'), dvol: note('dvol'), poly: note('poly') }} />}
+        {page === 'overview' && <OverviewTab quote={snapshot.price} dvol={dvol.at(-1)?.close}
+          briefing={get('briefing')} notes={{ price: note('price'), dvol: note('dvol'), briefing: note('briefing') }} />}
         {page === 'markets' && <>
           <PolymarketTab polyAnalysis={get('poly')} note={note('poly')} />
           {note('macro')}

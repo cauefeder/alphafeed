@@ -1,6 +1,7 @@
 const HOUR = 3600_000;
 const MAX_AGE = {
   price: 5 * 60_000,
+  briefing: 20 * 60_000,
   klines: 3 * HOUR,
   dvol: 3 * HOUR,
   histVol: 72 * HOUR,
@@ -60,6 +61,9 @@ export async function resolveReport(key, published, fetchLive, showCached, now =
 const series = (data, field) => records(data) && data.length > 0 && data.every(row => finite(row[field]));
 const validators = {
   price: value => finite(value) && value > 0,
+  briefing: value => records(value?.headlines) && records(value?.newsSources) &&
+    (value.markets === null || records(value.markets)) &&
+    ['complete', 'partial'].includes(value.coverage?.status) && finite(Date.parse(value.generatedAt)),
   klines: rows => series(rows, 'openTime') && rows.length >= 2 && rows.every((row, i) =>
     finite(row.close) && row.close > 0 && (!i || row.openTime > rows[i - 1].openTime)),
   dvol: rows => series(rows, 'close'),
