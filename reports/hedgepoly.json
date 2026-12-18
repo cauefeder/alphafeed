@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-17T23:29:18.718458+00:00",
+  "generatedAt": "2026-12-18T14:43:19.968767+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 3,
+  "signalCount": 4,
   "signals": [
     {
       "marketSlug": "will-the-chicago-bears-win-the-2027-nfl-league-championship",
       "question": "Will the Chicago Bears win the 2027 NFL league championship?",
       "side": "NO",
-      "yesValue": 294.83,
-      "noValue": 15291.89,
-      "totalValue": 15586.71,
+      "yesValue": 288.9,
+      "noValue": 15325.85,
+      "totalValue": 15614.75,
       "traderCount": 2,
       "confidence": 0.981,
       "url": "https://polymarket.com/event/will-the-chicago-bears-win-the-2027-nfl-league-championship"
@@ -21,19 +21,30 @@
       "question": "Will Anthropic's valuation hit (HIGH) $2.0T by December 31?",
       "side": "NO",
       "yesValue": 0.0,
-      "noValue": 8284.1,
-      "totalValue": 8284.1,
+      "noValue": 8201.85,
+      "totalValue": 8201.85,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt0t-by-december-31-922"
     },
     {
+      "marketSlug": "david-lisnard-french-presidential-odds-leader-on-december-31",
+      "question": "David Lisnard French presidential odds leader on December 31?",
+      "side": "YES",
+      "yesValue": 4864.24,
+      "noValue": 703.0,
+      "totalValue": 5567.24,
+      "traderCount": 2,
+      "confidence": 0.874,
+      "url": "https://polymarket.com/event/david-lisnard-french-presidential-odds-leader-on-december-31"
+    },
+    {
       "marketSlug": "will-the-seattle-seahawks-win-the-2027-nfl-league-championship",
       "question": "Will the Seattle Seahawks win the 2027 NFL league championship?",
       "side": "YES",
-      "yesValue": 964.8,
+      "yesValue": 1107.42,
       "noValue": 0.0,
-      "totalValue": 964.8,
+      "totalValue": 1107.42,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-the-seattle-seahawks-win-the-2027-nfl-league-championship"
