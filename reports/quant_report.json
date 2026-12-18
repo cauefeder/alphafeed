@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:43:21.570670+00:00",
+  "generatedAt": "2026-12-18T23:29:40.609542+00:00",
   "coverage": {
     "status": "complete"
   },
@@ -28,20 +28,20 @@
         {
           "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
           "yes_price": 0.825,
-          "volume_24h": 489681.0,
+          "volume_24h": 522794.0,
           "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+        },
+        {
+          "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
+          "yes_price": 0.0035,
+          "volume_24h": 423457.0,
+          "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
         },
         {
           "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
           "yes_price": 0.0115,
-          "volume_24h": 348424.0,
+          "volume_24h": 193196.0,
           "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
-        },
-        {
-          "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-          "yes_price": 0.155,
-          "volume_24h": 181175.0,
-          "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
         }
       ]
     },
@@ -49,22 +49,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Counter-Strike: Lazer Cats vs BIG Academy (BO3) - Roman Imperium Cup Playoffs",
-          "yes_price": 0.39,
-          "volume_24h": 467255.0,
-          "url": "https://polymarket.com/event/cs2-lc-biga-2026-12-18"
-        },
-        {
-          "question": "Counter-Strike: ex-Alter Ego vs TYLOO (BO5) - ESL Challenger League Asia-Pacific Finals Playoffs",
-          "yes_price": 0.265,
-          "volume_24h": 434373.0,
-          "url": "https://polymarket.com/event/cs2-altere-tyloo-2026-12-18"
-        },
-        {
-          "question": "Counter-Strike: Luminosity vs HOTU (BO3) - DraculaN Playoffs",
+          "question": "Counter-Strike: magic vs fnatic (BO5) - ESL Challenger League Europe Finals Playoffs",
           "yes_price": 0.0005,
-          "volume_24h": 354808.0,
-          "url": "https://polymarket.com/event/cs2-lg6-hotu-2026-12-18"
+          "volume_24h": 620477.0,
+          "url": "https://polymarket.com/event/cs2-mgc-fnc-2026-12-18"
+        },
+        {
+          "question": "Indiana vs. BYU",
+          "yes_price": 0.475,
+          "volume_24h": 347568.0,
+          "url": "https://polymarket.com/event/cfb-ind-byu-2026-12-18"
+        },
+        {
+          "question": "Counter-Strike: HOTU vs BBL (BO3) - DraculaN Playoffs",
+          "yes_price": 0.9995,
+          "volume_24h": 336749.0,
+          "url": "https://polymarket.com/event/cs2-hotu-bbl1-2026-12-18"
         }
       ]
     },
@@ -72,22 +72,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will the price of Bitcoin be above $48,000 on December 18?",
-          "yes_price": 0.004,
-          "volume_24h": 131372.0,
-          "url": "https://polymarket.com/event/bitcoin-above-48k-on-december-18-2026"
+          "question": "Will Bitcoin reach $90,000 by December 31, 2026?",
+          "yes_price": 0.0025,
+          "volume_24h": 137473.0,
+          "url": "https://polymarket.com/event/will-bitcoin-reach-90000-by-december-31-2026-113-862-581-343"
+        },
+        {
+          "question": "Will Bitcoin dip to $43,000 on December 18?",
+          "yes_price": 0.0295,
+          "volume_24h": 107847.0,
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-43k-on-december-18-2026"
         },
         {
           "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
-          "yes_price": 0.0505,
-          "volume_24h": 120563.0,
+          "yes_price": 0.025,
+          "volume_24h": 104510.0,
           "url": "https://polymarket.com/event/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237"
-        },
-        {
-          "question": "Will Bitcoin dip to $40,000 in December?",
-          "yes_price": 0.4185,
-          "volume_24h": 113946.0,
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-40k-in-december-2026"
         }
       ]
     },
@@ -95,22 +95,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will Crude Oil reach a new all-time high by March 31, 2027?",
-          "yes_price": 0.045,
-          "volume_24h": 81663.0,
-          "url": "https://polymarket.com/event/will-crude-oil-reach-a-new-all-time-high-by-march-31-2027"
+          "question": "Will SpaceX have the highest IPO Market Cap 2026?",
+          "yes_price": 0.9965,
+          "volume_24h": 67565.0,
+          "url": "https://polymarket.com/event/will-spacex-have-the-highest-ipo-market-cap-2026-516"
+        },
+        {
+          "question": "Islanders vs. Golden Knights",
+          "yes_price": 0.395,
+          "volume_24h": 50450.0,
+          "url": "https://polymarket.com/event/nhl-nyi-las-2026-12-18"
         },
         {
           "question": "Will Google have the best AI model at the end of December 2026?",
-          "yes_price": 0.105,
-          "volume_24h": 56489.0,
+          "yes_price": 0.05,
+          "volume_24h": 47248.0,
           "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026"
-        },
-        {
-          "question": "Will NVIDIA be the largest company in the world by market cap on December 31?",
-          "yes_price": 0.0105,
-          "volume_24h": 30837.0,
-          "url": "https://polymarket.com/event/will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244"
         }
       ]
     },
@@ -118,22 +118,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will Anthropic's valuation hit (HIGH) $2.25T by December 31?",
-          "yes_price": 0.161,
-          "volume_24h": 54350.0,
-          "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt25t-by-december-31"
+          "question": "Will Anthropic's valuation hit (HIGH) $2.0T by December 31?",
+          "yes_price": 0.9995,
+          "volume_24h": 136683.0,
+          "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt0t-by-december-31-922"
         },
         {
-          "question": "Will Mistral have the best AI model at the end of December 2026?",
-          "yes_price": 0.0005,
-          "volume_24h": 51234.0,
-          "url": "https://polymarket.com/event/will-mistral-have-the-best-ai-model-at-the-end-of-december-2026"
+          "question": "Magic vs. Nets",
+          "yes_price": 0.585,
+          "volume_24h": 74476.0,
+          "url": "https://polymarket.com/event/nba-orl-bkn-2026-12-18"
         },
         {
-          "question": "Will Anthropic have the best AI model at the end of December 2026?",
-          "yes_price": 0.19,
-          "volume_24h": 44717.0,
-          "url": "https://polymarket.com/event/will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026"
+          "question": "Map Handicap: FNC (-1.5) vs magic (+1.5)",
+          "yes_price": 0.9995,
+          "volume_24h": 59641.0,
+          "url": "https://polymarket.com/event/cs2-mgc-fnc-2026-12-18-map-handicap-home-1pt5"
         }
       ]
     },
@@ -141,22 +141,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
+          "question": "Trump out as President before 2027?",
+          "yes_price": 0.0035,
+          "volume_24h": 312760.0,
+          "url": "https://polymarket.com/event/trump-out-as-president-before-2027"
+        },
+        {
           "question": "Will John McEntee win the 2028 US Presidential Election?",
-          "yes_price": 0.004,
-          "volume_24h": 202886.0,
+          "yes_price": 0.0075,
+          "volume_24h": 247761.0,
           "url": "https://polymarket.com/event/will-john-mcentee-win-the-2028-us-presidential-election"
         },
         {
-          "question": "Will Kamala Harris win the 2028 Democratic presidential nomination?",
-          "yes_price": 0.0475,
-          "volume_24h": 202331.0,
-          "url": "https://polymarket.com/event/will-kamala-harris-win-the-2028-democratic-presidential-nomination-641"
-        },
-        {
-          "question": "Trump out as President before 2027?",
-          "yes_price": 0.0045,
-          "volume_24h": 187537.0,
-          "url": "https://polymarket.com/event/trump-out-as-president-before-2027"
+          "question": "Will Mike Johnson win the 2028 Republican presidential nomination?",
+          "yes_price": 0.0005,
+          "volume_24h": 209795.0,
+          "url": "https://polymarket.com/event/will-mike-johnson-win-the-2028-republican-presidential-nomination"
         }
       ]
     }

@@ -1,50 +1,28 @@
 {
-  "generatedAt": "2026-12-18T14:43:19.968767+00:00",
+  "generatedAt": "2026-12-18T23:29:38.864247+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 4,
+  "signalCount": 2,
   "signals": [
     {
       "marketSlug": "will-the-chicago-bears-win-the-2027-nfl-league-championship",
       "question": "Will the Chicago Bears win the 2027 NFL league championship?",
       "side": "NO",
-      "yesValue": 288.9,
-      "noValue": 15325.85,
-      "totalValue": 15614.75,
+      "yesValue": 281.49,
+      "noValue": 15368.3,
+      "totalValue": 15649.8,
       "traderCount": 2,
-      "confidence": 0.981,
+      "confidence": 0.982,
       "url": "https://polymarket.com/event/will-the-chicago-bears-win-the-2027-nfl-league-championship"
-    },
-    {
-      "marketSlug": "will-anthropics-valuation-hit-high-2pt0t-by-december-31-922",
-      "question": "Will Anthropic's valuation hit (HIGH) $2.0T by December 31?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 8201.85,
-      "totalValue": 8201.85,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt0t-by-december-31-922"
-    },
-    {
-      "marketSlug": "david-lisnard-french-presidential-odds-leader-on-december-31",
-      "question": "David Lisnard French presidential odds leader on December 31?",
-      "side": "YES",
-      "yesValue": 4864.24,
-      "noValue": 703.0,
-      "totalValue": 5567.24,
-      "traderCount": 2,
-      "confidence": 0.874,
-      "url": "https://polymarket.com/event/david-lisnard-french-presidential-odds-leader-on-december-31"
     },
     {
       "marketSlug": "will-the-seattle-seahawks-win-the-2027-nfl-league-championship",
       "question": "Will the Seattle Seahawks win the 2027 NFL league championship?",
       "side": "YES",
-      "yesValue": 1107.42,
+      "yesValue": 1006.75,
       "noValue": 0.0,
-      "totalValue": 1107.42,
+      "totalValue": 1006.75,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-the-seattle-seahawks-win-the-2027-nfl-league-championship"
