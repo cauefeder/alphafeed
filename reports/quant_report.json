@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-18T23:29:40.609542+00:00",
+  "generatedAt": "2026-12-19T13:52:39.981427+00:00",
   "coverage": {
     "status": "complete"
   },
-  "weekOf": "2026-12-18",
+  "weekOf": "2026-12-19",
   "modelVersion": "2026-06-16",
   "modelAuc": 0.6742,
   "summary": {
@@ -19,29 +19,29 @@
   "categoryReport": {},
   "edgeRanking": [],
   "insights": [
-    "Model is 185 days old (trained 2026-06-16). Consider retraining with fresh historical data."
+    "Model is 186 days old (trained 2026-06-16). Consider retraining with fresh historical data."
   ],
   "categoryTrends": {
     "macro": {
-      "totalMarkets": 15,
+      "totalMarkets": 9,
       "top3Markets": [
-        {
-          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-          "yes_price": 0.825,
-          "volume_24h": 522794.0,
-          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
-        },
         {
           "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
           "yes_price": 0.0035,
-          "volume_24h": 423457.0,
+          "volume_24h": 434776.0,
           "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
         },
         {
-          "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
-          "yes_price": 0.0115,
-          "volume_24h": 193196.0,
-          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
+          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+          "yes_price": 0.825,
+          "volume_24h": 432949.0,
+          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+        },
+        {
+          "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+          "yes_price": 0.155,
+          "volume_24h": 163244.0,
+          "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
         }
       ]
     },
@@ -49,22 +49,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Counter-Strike: magic vs fnatic (BO5) - ESL Challenger League Europe Finals Playoffs",
-          "yes_price": 0.0005,
-          "volume_24h": 620477.0,
-          "url": "https://polymarket.com/event/cs2-mgc-fnc-2026-12-18"
+          "question": "Counter-Strike: B8 vs HOTU (BO3) - DraculaN Playoffs",
+          "yes_price": 0.255,
+          "volume_24h": 795964.0,
+          "url": "https://polymarket.com/event/cs2-b8-hotu-2026-12-19"
         },
         {
-          "question": "Indiana vs. BYU",
-          "yes_price": 0.475,
-          "volume_24h": 347568.0,
-          "url": "https://polymarket.com/event/cfb-ind-byu-2026-12-18"
+          "question": "Russia x Ukraine ceasefire by December 31, 2026?",
+          "yes_price": 0.0565,
+          "volume_24h": 266354.0,
+          "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by-december-31-2026"
         },
         {
-          "question": "Counter-Strike: HOTU vs BBL (BO3) - DraculaN Playoffs",
-          "yes_price": 0.9995,
-          "volume_24h": 336749.0,
-          "url": "https://polymarket.com/event/cs2-hotu-bbl1-2026-12-18"
+          "question": "Will Russia announce a new forced mobilization by December 31, 2026?",
+          "yes_price": 0.145,
+          "volume_24h": 235538.0,
+          "url": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-by-december-31-2026"
         }
       ]
     },
@@ -72,22 +72,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will Bitcoin reach $90,000 by December 31, 2026?",
+          "question": "Will Bitcoin dip to $20,000 by December 31, 2026?",
           "yes_price": 0.0025,
-          "volume_24h": 137473.0,
-          "url": "https://polymarket.com/event/will-bitcoin-reach-90000-by-december-31-2026-113-862-581-343"
+          "volume_24h": 188323.0,
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-20000-by-december-31-2026-121-885-178-397-354-236-731-159-857"
         },
         {
-          "question": "Will Bitcoin dip to $43,000 on December 18?",
-          "yes_price": 0.0295,
-          "volume_24h": 107847.0,
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-43k-on-december-18-2026"
+          "question": "Will the price of Bitcoin be above $46,000 on December 19?",
+          "yes_price": 0.983,
+          "volume_24h": 145869.0,
+          "url": "https://polymarket.com/event/bitcoin-above-46k-on-december-19-2026"
         },
         {
-          "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
-          "yes_price": 0.025,
-          "volume_24h": 104510.0,
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237"
+          "question": "Will the price of Bitcoin be above $48,000 on December 19?",
+          "yes_price": 0.0805,
+          "volume_24h": 133126.0,
+          "url": "https://polymarket.com/event/bitcoin-above-48k-on-december-19-2026"
         }
       ]
     },
@@ -96,21 +96,21 @@
       "top3Markets": [
         {
           "question": "Will SpaceX have the highest IPO Market Cap 2026?",
-          "yes_price": 0.9965,
-          "volume_24h": 67565.0,
+          "yes_price": 0.9975,
+          "volume_24h": 76530.0,
           "url": "https://polymarket.com/event/will-spacex-have-the-highest-ipo-market-cap-2026-516"
         },
         {
-          "question": "Islanders vs. Golden Knights",
-          "yes_price": 0.395,
-          "volume_24h": 50450.0,
-          "url": "https://polymarket.com/event/nhl-nyi-las-2026-12-18"
+          "question": "Will Google have the best AI model at the end of December 2026?",
+          "yes_price": 0.047,
+          "volume_24h": 56835.0,
+          "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Will Google have the best AI model at the end of December 2026?",
-          "yes_price": 0.05,
-          "volume_24h": 47248.0,
-          "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026"
+          "question": "Will Brentford win the 2026-27 English Premier League (EPL) Championship?",
+          "yes_price": 0.007,
+          "volume_24h": 51432.0,
+          "url": "https://polymarket.com/event/will-brentford-win-the-2026-27-english-premier-league-epl-championship-20260701200428753"
         }
       ]
     },
@@ -118,22 +118,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will Anthropic's valuation hit (HIGH) $2.0T by December 31?",
-          "yes_price": 0.9995,
-          "volume_24h": 136683.0,
-          "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt0t-by-december-31-922"
+          "question": "Will OpenAI have the best AI model at the end of December 2026?",
+          "yes_price": 0.7655,
+          "volume_24h": 49408.0,
+          "url": "https://polymarket.com/event/will-openai-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Magic vs. Nets",
-          "yes_price": 0.585,
-          "volume_24h": 74476.0,
-          "url": "https://polymarket.com/event/nba-orl-bkn-2026-12-18"
+          "question": "Will Anthropic's valuation hit (HIGH) $2.25T by December 31?",
+          "yes_price": 0.496,
+          "volume_24h": 44003.0,
+          "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt25t-by-december-31"
         },
         {
-          "question": "Map Handicap: FNC (-1.5) vs magic (+1.5)",
-          "yes_price": 0.9995,
-          "volume_24h": 59641.0,
-          "url": "https://polymarket.com/event/cs2-mgc-fnc-2026-12-18-map-handicap-home-1pt5"
+          "question": "Will Anthropic have the best AI model at the end of December 2026?",
+          "yes_price": 0.165,
+          "volume_24h": 39139.0,
+          "url": "https://polymarket.com/event/will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026"
         }
       ]
     },
@@ -143,14 +143,14 @@
         {
           "question": "Trump out as President before 2027?",
           "yes_price": 0.0035,
-          "volume_24h": 312760.0,
+          "volume_24h": 351763.0,
           "url": "https://polymarket.com/event/trump-out-as-president-before-2027"
         },
         {
-          "question": "Will John McEntee win the 2028 US Presidential Election?",
-          "yes_price": 0.0075,
-          "volume_24h": 247761.0,
-          "url": "https://polymarket.com/event/will-john-mcentee-win-the-2028-us-presidential-election"
+          "question": "Will Stephen Miller win the 2028 US Presidential Election?",
+          "yes_price": 0.0005,
+          "volume_24h": 333170.0,
+          "url": "https://polymarket.com/event/will-stephen-miller-win-the-2028-us-presidential-election"
         },
         {
           "question": "Will Mike Johnson win the 2028 Republican presidential nomination?",
