@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-19T22:54:20.705955+00:00",
+  "generatedAt": "2026-12-20T14:06:01.640405+00:00",
   "coverage": {
     "status": "complete"
   },
-  "weekOf": "2026-12-19",
+  "weekOf": "2026-12-20",
   "modelVersion": "2026-06-16",
   "modelAuc": 0.6742,
   "summary": {
@@ -19,28 +19,28 @@
   "categoryReport": {},
   "edgeRanking": [],
   "insights": [
-    "Model is 186 days old (trained 2026-06-16). Consider retraining with fresh historical data."
+    "Model is 187 days old (trained 2026-06-16). Consider retraining with fresh historical data."
   ],
   "categoryTrends": {
     "macro": {
-      "totalMarkets": 10,
+      "totalMarkets": 7,
       "top3Markets": [
+        {
+          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+          "yes_price": 0.845,
+          "volume_24h": 141678.0,
+          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+        },
         {
           "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
           "yes_price": 0.0045,
-          "volume_24h": 155282.0,
+          "volume_24h": 137430.0,
           "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
-        },
-        {
-          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-          "yes_price": 0.825,
-          "volume_24h": 103942.0,
-          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
         },
         {
           "question": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
           "yes_price": 0.0055,
-          "volume_24h": 61225.0,
+          "volume_24h": 34077.0,
           "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
         }
       ]
@@ -50,21 +50,21 @@
       "top3Markets": [
         {
           "question": "Will the U.S. invade Iran before 2027?",
-          "yes_price": 0.0095,
-          "volume_24h": 517450.0,
+          "yes_price": 0.0105,
+          "volume_24h": 498826.0,
           "url": "https://polymarket.com/event/will-the-us-invade-iran-before-2027"
         },
         {
           "question": "Will Russia announce a new forced mobilization by December 31, 2026?",
-          "yes_price": 0.1565,
-          "volume_24h": 281146.0,
+          "yes_price": 0.1645,
+          "volume_24h": 273011.0,
           "url": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-by-december-31-2026"
         },
         {
-          "question": "Will China invade Taiwan by end of 2026?",
-          "yes_price": 0.0035,
-          "volume_24h": 90848.0,
-          "url": "https://polymarket.com/event/will-china-invade-taiwan-before-2027"
+          "question": "Counter-Strike: NAVI Junior vs QUAZAR (BO3) - European Pro League Playoffs",
+          "yes_price": 0.585,
+          "volume_24h": 181232.0,
+          "url": "https://polymarket.com/event/cs2-navij1-qua1-2026-12-20"
         }
       ]
     },
@@ -72,68 +72,68 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
+          "question": "Will Pete Hegseth leave the Trump administration before 2027?",
+          "yes_price": 0.0435,
+          "volume_24h": 422795.0,
+          "url": "https://polymarket.com/event/will-pete-hegseth-leave-the-trump-administration-before-2027"
+        },
+        {
           "question": "Will Pete Hegseth win the 2028 US Presidential Election?",
           "yes_price": 0.0005,
-          "volume_24h": 289024.0,
+          "volume_24h": 293664.0,
           "url": "https://polymarket.com/event/will-pete-hegseth-win-the-2028-us-presidential-election"
         },
         {
-          "question": "Will Bitcoin dip to $20,000 by December 31, 2026?",
-          "yes_price": 0.0025,
-          "volume_24h": 174470.0,
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-20000-by-december-31-2026-121-885-178-397-354-236-731-159-857"
-        },
-        {
           "question": "Will Bitcoin reach $47,500 in December?",
-          "yes_price": 0.947,
-          "volume_24h": 163528.0,
+          "yes_price": 0.85,
+          "volume_24h": 139815.0,
           "url": "https://polymarket.com/event/will-bitcoin-reach-47pt5k-in-december-2026-from-december-14"
         }
       ]
     },
     "stocks": {
-      "totalMarkets": 15,
+      "totalMarkets": 14,
       "top3Markets": [
         {
-          "question": "Will Brentford win the 2026-27 English Premier League (EPL) Championship?",
-          "yes_price": 0.005,
-          "volume_24h": 52254.0,
-          "url": "https://polymarket.com/event/will-brentford-win-the-2026-27-english-premier-league-epl-championship-20260701200428753"
-        },
-        {
-          "question": "Will Anthropic (ANT) 2027 revenue be above $100B?",
-          "yes_price": 0.885,
-          "volume_24h": 38003.0,
-          "url": "https://polymarket.com/event/will-anthropic-ant-2027-revenue-be-above-100b"
-        },
-        {
           "question": "Will Google have the best AI model at the end of December 2026?",
-          "yes_price": 0.0585,
-          "volume_24h": 35880.0,
+          "yes_price": 0.045,
+          "volume_24h": 58622.0,
           "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026"
+        },
+        {
+          "question": "Tesla and SpaceX merger officially announced by December 31?",
+          "yes_price": 0.009,
+          "volume_24h": 25746.0,
+          "url": "https://polymarket.com/event/tesla-and-spacex-merger-officially-announced-by-december-31"
+        },
+        {
+          "question": "Exact Score: Ipswich Town FC 5 - 0 Brentford FC?",
+          "yes_price": 0.09,
+          "volume_24h": 13690.0,
+          "url": "https://polymarket.com/event/epl-ips-bre-2026-12-26-exact-score-5-0"
         }
       ]
     },
     "ai_tech": {
-      "totalMarkets": 15,
+      "totalMarkets": 11,
       "top3Markets": [
         {
-          "question": "Magic vs. Hawks",
-          "yes_price": 0.405,
-          "volume_24h": 148217.0,
-          "url": "https://polymarket.com/event/nba-orl-atl-2026-12-19"
+          "question": "Will Anthropic have the best AI model at the end of December 2026?",
+          "yes_price": 0.175,
+          "volume_24h": 35124.0,
+          "url": "https://polymarket.com/event/will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
           "question": "Will Anthropic's valuation hit (HIGH) $2.25T by December 31?",
-          "yes_price": 0.489,
-          "volume_24h": 40744.0,
+          "yes_price": 0.434,
+          "volume_24h": 32820.0,
           "url": "https://polymarket.com/event/will-anthropics-valuation-hit-high-2pt25t-by-december-31"
         },
         {
-          "question": "Magic vs. Hawks: O/U 218.5",
-          "yes_price": 0.445,
-          "volume_24h": 36640.0,
-          "url": "https://polymarket.com/event/nba-orl-atl-2026-12-19-total-218pt5"
+          "question": "Will Orlando Magic win the 2027 NBA Finals?",
+          "yes_price": 0.0115,
+          "volume_24h": 26548.0,
+          "url": "https://polymarket.com/event/will-orlando-magic-win-the-2027-nba-finals"
         }
       ]
     },
@@ -141,22 +141,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will Stephen Miller win the 2028 US Presidential Election?",
-          "yes_price": 0.0005,
-          "volume_24h": 333170.0,
-          "url": "https://polymarket.com/event/will-stephen-miller-win-the-2028-us-presidential-election"
-        },
-        {
           "question": "Trump out as President before 2027?",
-          "yes_price": 0.0035,
-          "volume_24h": 147732.0,
+          "yes_price": 0.0045,
+          "volume_24h": 147928.0,
           "url": "https://polymarket.com/event/trump-out-as-president-before-2027"
         },
         {
-          "question": "Will Tulsi Gabbard win the 2028 US Presidential Election?",
-          "yes_price": 0.0015,
-          "volume_24h": 130598.0,
-          "url": "https://polymarket.com/event/will-tulsi-gabbard-win-the-2028-us-presidential-election"
+          "question": "Will John McEntee win the 2028 US Presidential Election?",
+          "yes_price": 0.0225,
+          "volume_24h": 113446.0,
+          "url": "https://polymarket.com/event/will-john-mcentee-win-the-2028-us-presidential-election"
+        },
+        {
+          "question": "Will J.D. Vance win the 2028 Republican presidential nomination?",
+          "yes_price": 0.3105,
+          "volume_24h": 85664.0,
+          "url": "https://polymarket.com/event/will-jd-vance-win-the-2028-republican-presidential-nomination"
         }
       ]
     }
