@@ -1,42 +1,8 @@
 {
-  "generatedAt": "2026-12-20T14:05:59.962686+00:00",
+  "generatedAt": "2026-12-20T22:57:02.377828+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 3,
-  "signals": [
-    {
-      "marketSlug": "will-san-antonio-spurs-win-the-2027-nba-finals",
-      "question": "Will San Antonio Spurs win the 2027 NBA Finals?",
-      "side": "YES",
-      "yesValue": 23608.86,
-      "noValue": 201.9,
-      "totalValue": 23810.75,
-      "traderCount": 2,
-      "confidence": 0.992,
-      "url": "https://polymarket.com/event/will-san-antonio-spurs-win-the-2027-nba-finals"
-    },
-    {
-      "marketSlug": "will-the-chicago-bears-win-the-2027-nfl-league-championship",
-      "question": "Will the Chicago Bears win the 2027 NFL league championship?",
-      "side": "NO",
-      "yesValue": 228.74,
-      "noValue": 15478.68,
-      "totalValue": 15707.42,
-      "traderCount": 2,
-      "confidence": 0.985,
-      "url": "https://polymarket.com/event/will-the-chicago-bears-win-the-2027-nfl-league-championship"
-    },
-    {
-      "marketSlug": "will-the-seattle-seahawks-win-the-2027-nfl-league-championship",
-      "question": "Will the Seattle Seahawks win the 2027 NFL league championship?",
-      "side": "YES",
-      "yesValue": 873.84,
-      "noValue": 0.0,
-      "totalValue": 873.84,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-the-seattle-seahawks-win-the-2027-nfl-league-championship"
-    }
-  ]
+  "signalCount": 0,
+  "signals": []
 }
