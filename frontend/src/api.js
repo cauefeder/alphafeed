@@ -1,6 +1,6 @@
 import { optionTerm } from './options.mjs';
 import { REPORT_FILES, resolveReport } from './snapshot.mjs';
-import { normalizeBtcTicker } from './briefing.mjs';
+import { marketFeeds, normalizeBtcTicker } from './briefing.mjs';
 
 const API_BASE = (import.meta.env.VITE_API_BASE || (window.location.hostname === 'localhost'
   ? 'http://localhost:8000' : 'https://alphafeed-api.onrender.com')).replace(/\/$/, '');
@@ -108,13 +108,13 @@ async function fetchPolymarket() {
 
 const REPORT_ENDPOINTS = { alpha: 'kelly-signals', smart: 'smart-money', macro: 'macro-report', quant: 'quant-report' };
 
-export function feedRequests() {
+export function feedRequests(requested = []) {
   let bundle;
   const reports = Object.keys(REPORT_FILES).map(key => [key, async showCached => {
     const snapshot = await (bundle ??= tryFetch('/report-snapshots/latest.json', 4500));
     const published = snapshot?.version === 1 ? snapshot.reports?.[key] : null;
     return resolveReport(key, published, () => tryFetch(`${API_BASE}/api/${REPORT_ENDPOINTS[key]}`, 35_000), showCached);
   }]);
-  return { price: fetchBtcPrice, briefing: fetchBriefing, klines: fetchKlines, dvol: fetchDvol, histVol: fetchHistVol,
+  return { price: fetchBtcPrice, ...marketFeeds(requested, fetchBriefing, fetchDvol), klines: fetchKlines, histVol: fetchHistVol,
     book: fetchOptionsBook, poly: fetchPolymarket, ...Object.fromEntries(reports) };
 }

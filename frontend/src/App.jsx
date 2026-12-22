@@ -45,7 +45,7 @@ export default function AlphaFeed() {
   const load = useCallback((keys, refresh = false) => {
     const requested = keys.filter(key => !pending.current.has(key) && (refresh || !cache.current[key]));
     if (!requested.length) return;
-    const providers = feedRequests();
+    const providers = feedRequests(requested);
     requested.forEach(key => pending.current.add(key));
     setLoading([...pending.current]);
     for (const key of requested) {
@@ -134,7 +134,7 @@ export default function AlphaFeed() {
     <main id="main-content" className="main-view" tabIndex={-1}>
       <h1>{PAGES[page].label}</h1>
       <ErrorBoundary key={page}>
-        {page === 'overview' && <OverviewTab quote={snapshot.price} dvol={dvol.at(-1)?.close}
+        {page === 'overview' && <OverviewTab now={now} quote={snapshot.price} dvol={dvol.at(-1)?.close}
           briefing={get('briefing')} notes={{ price: note('price'), dvol: note('dvol'), briefing: note('briefing') }} />}
         {page === 'markets' && <>
           <PolymarketTab polyAnalysis={get('poly')} note={note('poly')} />

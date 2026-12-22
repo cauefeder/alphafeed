@@ -1,5 +1,5 @@
 import { Panel } from '../components/primitives.jsx';
-import { MARKET_VOLUME_FLOOR, rankMarketActivity } from '../briefing.mjs';
+import { eligibleTrend, MARKET_VOLUME_FLOOR, rankMarketActivity } from '../briefing.mjs';
 
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 const dollars = value => `$${compact.format(value)}`;
@@ -64,7 +64,32 @@ function MarketActivity({ briefing }) {
   </>;
 }
 
-export function OverviewTab({ quote, dvol, briefing, notes }) {
+function SpotTrend({ data }) {
+  if (!data) return <section className="metric-card">
+    <h2>BTC Trend <span>4h spot</span></h2>
+    <p className="empty-copy">Waiting for a fresh, completed 4h candle.</p>
+  </section>;
+  const direction = Math.sign(data.ema20 - data.ema50);
+  const label = direction > 0 ? '>' : direction < 0 ? '<' : '=';
+  return <section className="metric-card">
+    <h2>BTC Trend <span>4h spot · {data.provider}</span></h2>
+    <strong className={changeTone(direction) ?? 'trend-flat'}>EMA 20 {label} EMA 50</strong>
+    <div className="briefing-stats">
+      <span>EMA 20 <b>{data.ema20.toFixed(0)}</b></span>
+      <span>EMA 50 <b>{data.ema50.toFixed(0)}</b></span>
+    </div>
+    <div className="feed-note">
+      <span>4h close {data.close.toLocaleString(undefined, { maximumFractionDigits: 2 })} USDT</span>
+      <time dateTime={new Date(data.barClose * 1000).toISOString()}>{utc.format(new Date(data.barClose * 1000))}</time>
+    </div>
+    {data.fundingRate != null && <div className="feed-note">
+      <span>Deribit funding {signed(data.fundingRate * 100, '%', 4)}</span>
+      <time dateTime={new Date(data.fundingAt * 1000).toISOString()}>{utc.format(new Date(data.fundingAt * 1000))}</time>
+    </div>}
+  </section>;
+}
+
+export function OverviewTab({ quote, dvol, briefing, notes, now }) {
   const price = quote?.data;
   return <>
     <div className="overview-grid">
@@ -82,6 +107,7 @@ export function OverviewTab({ quote, dvol, briefing, notes }) {
         <strong>{dvol == null ? '—' : `${dvol.toFixed(1)}%`}</strong>
         {notes.dvol}
       </section>
+      <SpotTrend data={eligibleTrend(briefing?.marketContext, now)} />
     </div>
     {notes.briefing}
     <div className="briefing-grid">

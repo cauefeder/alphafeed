@@ -16,6 +16,8 @@ from xml.etree import ElementTree
 NEWS_HOURS = 72
 MARKET_LIMIT = 50
 MAX_BODY = 1_500_000
+TREND_URL = "https://btctrend.duckdns.org/api/v1/model-context"
+DVOL_URL = "https://www.deribit.com/api/v2/public/get_volatility_index_data?"
 GAMMA_URL = "https://gamma-api.polymarket.com/markets?" + urlencode({
     "active": "true", "closed": "false", "order": "volume24hr", "ascending": "false",
     "limit": MARKET_LIMIT,
@@ -177,13 +179,77 @@ def _read(url: str) -> bytes:
     return body
 
 
+def _finite(x):
+    return type(x) in (int, float) and isfinite(x)
+
+
+def public_trend(packet, now):
+    """Allowlist completed market observations. Never proxy the upstream object."""
+    if (not isinstance(packet, dict) or packet.get("schema") != "btc-trend-model-context-v1"
+            or packet.get("status") != "ready"):
+        return None
+    m = packet.get("market")
+    timestamp = now.timestamp()
+    boundary = int(timestamp) // 14400 * 14400
+    if (not isinstance(m, dict) or m.get("status") != "ready" or m.get("instrument") != "spot"
+            or m.get("symbol") != "BTCUSDT" or m.get("interval") != "4h"
+            or m.get("provider") not in ("Binance.US", "Binance")
+            or m.get("bar_close_at") != boundary or not _finite(m.get("observed_at"))
+            or not max(boundary, timestamp - 3600) <= m["observed_at"] <= timestamp):
+        return None
+    values = m.get("features")
+    if not isinstance(values, dict) or not all(
+            _finite(values.get(k)) and values[k] > 0 for k in ("price", "ema20", "ema50")):
+        return None
+    trend = dict(provider=m["provider"], symbol="BTCUSDT", barClose=boundary,
+                 observedAt=m["observed_at"], close=values["price"],
+                 ema20=values["ema20"], ema50=values["ema50"])
+    flow = packet.get("perpetual")
+    if (isinstance(flow, dict) and flow.get("provider") == "Deribit"
+            and flow.get("instrument") == "BTC-PERPETUAL" and flow.get("status") == "ready"
+            and _finite(flow.get("observed_at")) and 0 <= timestamp - flow["observed_at"] <= 3600
+            and isinstance(flow.get("features"), dict)):
+        rate = flow["features"].get("funding_rate")
+        if _finite(rate) and abs(rate) < 1:
+            trend.update(fundingRate=rate, fundingAt=flow["observed_at"])
+    return trend
+
+
+def hourly_dvol(packet, now):
+    """Preserve the chart's 48-hour Deribit window and provider timestamps."""
+    result = packet.get("result") if isinstance(packet, dict) else None
+    rows = result.get("data") if isinstance(result, dict) else None
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 49:
+        return None
+    end = int(now.timestamp() * 1000)
+    out = []
+    for row in rows:
+        if (not isinstance(row, list) or len(row) != 5 or type(row[0]) is not int
+                or not end - 49 * 3600000 <= row[0] <= end or row[0] % 3600000
+                or (out and row[0] <= out[-1][0]) or not _finite(row[4]) or row[4] <= 0):
+            return None
+        out.append([row[0], row[4]])
+    return out if end - out[-1][0] <= 3 * 3600000 else None
+
+
+def _optional(future, parse, now):
+    try:
+        return parse(json.loads(future.result()), now)
+    except (OSError, HTTPException, LookupError, ValueError, TypeError, OverflowError, RecursionError):
+        return None
+
+
 def collect() -> dict:
     now = datetime.now(timezone.utc)
     items = []
     sources = []
-    with ThreadPoolExecutor(max_workers=len(SOURCES) + 1) as pool:
+    with ThreadPoolExecutor(max_workers=len(SOURCES) + 3) as pool:
         feeds = [(feed, pool.submit(_read, feed.url)) for feed in SOURCES]
         market = pool.submit(_read, GAMMA_URL)
+        trend = pool.submit(_read, TREND_URL)
+        end = int(now.timestamp() * 1000)
+        dvol = pool.submit(_read, DVOL_URL + urlencode(dict(
+            currency="BTC", resolution=3600, start_timestamp=end - 172800000, end_timestamp=end)))
         for feed, future in feeds:
             try:
                 items.extend(parse_headlines(future.result(), feed, now))
@@ -194,10 +260,14 @@ def collect() -> dict:
             markets = market_rows(json.loads(market.result()))
         except (OSError, HTTPException, ValueError):
             markets = None
+    checked = datetime.now(timezone.utc)
+    context = dict(version=1, trend=_optional(trend, public_trend, checked),
+                   dvolHourly=_optional(dvol, hourly_dvol, checked))
     online = sum(source["available"] for source in sources)
     state = ("unavailable" if online == 0 and markets is None else
              "complete" if online == len(SOURCES) and markets is not None else "partial")
-    return {"generatedAt": now.isoformat(), "headlines": rank_headlines(items), "newsHours": NEWS_HOURS,
+    return {"generatedAt": now.isoformat(), "marketContext": context,
+            "headlines": rank_headlines(items), "newsHours": NEWS_HOURS,
             "newsSources": sources, "markets": markets, "marketLimit": MARKET_LIMIT, "coverage": {"status": state}}
 
 
