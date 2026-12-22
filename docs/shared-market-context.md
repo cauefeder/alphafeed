@@ -27,3 +27,22 @@ Run `python -m pytest tests` from the repository root and `npm test` and
 `npm run build` from the frontend folder. Check the Overview at a candle
 boundary and while the briefing is unavailable. A working shared response
 uses one briefing and one ticker request with no direct Deribit request.
+
+## Shared hourly spot history
+
+The BTC Volatility page and the QuantDesk ModelTelegra worker can also request
+`GET /api/btc_hourly`. The only upstream is the fixed [Binance market data
+endpoint](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md).
+There are no client-selected URLs, symbols or credentials. One request asks for
+721 BTCUSDT spot candles ending one millisecond before the current UTC hour.
+This supplies 720 hourly returns. The chart consumes the last 168 candles.
+This route is independent of the news briefing and the 4h BTC Trend source.
+
+The `btc-hourly-v1` response identifies Binance spot, BTCUSDT and 1h.
+`through` is the exclusive end of the closed window. `observedAt` records
+when the server checked the result. Both timestamps are Unix milliseconds.
+Each bar contains start milliseconds, open, high, low, close and base volume.
+Successes are eligible for CDN caching until the next UTC hour. Providers may
+revise history inside that hour. Consumers check the UTC window again on use.
+An incomplete or malformed window produces an uncached 503. Consumers can fall
+back to their existing independent market reads. No order or account data is used.

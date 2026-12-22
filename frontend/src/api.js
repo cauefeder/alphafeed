@@ -1,6 +1,7 @@
 import { optionTerm } from './options.mjs';
 import { REPORT_FILES, resolveReport } from './snapshot.mjs';
 import { marketFeeds, normalizeBtcTicker } from './briefing.mjs';
+import { loadHourly } from './hourly.mjs';
 
 const API_BASE = (import.meta.env.VITE_API_BASE || (window.location.hostname === 'localhost'
   ? 'http://localhost:8000' : 'https://alphafeed-api.onrender.com')).replace(/\/$/, '');
@@ -36,10 +37,14 @@ async function fetchBriefing() {
 }
 
 async function fetchKlines() {
+  return loadHourly(() => tryFetch('/api/btc_hourly', 5500), directKlines);
+}
+
+async function directKlines() {
   const response = await tryFetch(`${BINANCE}/klines?symbol=BTCUSDT&interval=1h&limit=169`);
   if (!Array.isArray(response)) return null;
   const now = Date.now();
-  const data = response.filter(row => Array.isArray(row) && row[6] <= now)
+  const data = response.filter(row => Array.isArray(row) && row[6] < now)
     .map(([openTime, , , , close, , closeTime]) => ({
       openTime, closeTime, close: Number(close), hour: new Date(openTime).getUTCHours(),
       dayOfWeek: new Date(openTime).getUTCDay(),
