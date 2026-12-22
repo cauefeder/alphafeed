@@ -133,7 +133,7 @@ def fetch_gamma_enrichment(slugs: list[str]) -> dict[str, dict]:
     Silently skips any slug that errors (network, 404, etc.).
     """
     enrichment: dict[str, dict] = {}
-    for slug in slugs:
+    for slug in dict.fromkeys(slugs):
         try:
             resp = httpx.get(GAMMA_URL, params={"slug": slug}, timeout=12)
             resp.raise_for_status()

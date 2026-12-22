@@ -42,7 +42,8 @@ export const globalCss = `
   .briefing-meta { display: flex; gap: 3px 10px; flex-wrap: wrap; margin: 0 0 3px; color: ${T.sub}; font-size: 11px; line-height: 1.45; }
   .briefing-why { margin: 4px 0 0; color: ${T.sub}; font-size: 12px; line-height: 1.45; }
   .briefing-gain { color: ${T.green}; }
-  .briefing-loss { color: ${T.red}; }
+  .briefing-loss, .metric-card strong.briefing-loss { color: ${T.red}; }
+  .metric-card strong.trend-flat { color: ${T.text}; }
   .briefing-subtitle { font-size: 13px; margin: 0 0 8px; }
   .briefing-section + .briefing-section { border-top: 1px solid ${T.ln2}; margin-top: 15px; padding-top: 12px; }
   @media (max-width: 740px) { .briefing-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } }
