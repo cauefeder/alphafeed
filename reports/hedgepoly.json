@@ -1,20 +1,8 @@
 {
-  "generatedAt": "2026-12-22T15:35:43.705937+00:00",
+  "generatedAt": "2026-12-23T15:32:03.674618+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 1,
-  "signals": [
-    {
-      "marketSlug": "will-david-lisnard-win-the-2027-french-presidential-election",
-      "question": "Will David Lisnard win the 2027 French presidential election?",
-      "side": "YES",
-      "yesValue": 15947.67,
-      "noValue": 0.0,
-      "totalValue": 15947.67,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election"
-    }
-  ]
+  "signalCount": 0,
+  "signals": []
 }
