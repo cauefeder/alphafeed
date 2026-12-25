@@ -1,8 +1,20 @@
 {
-  "generatedAt": "2026-12-24T15:27:31.396236+00:00",
+  "generatedAt": "2026-12-25T00:00:45.374172+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 0,
-  "signals": []
+  "signalCount": 1,
+  "signals": [
+    {
+      "marketSlug": "will-marco-rubio-win-the-2028-republican-presidential-nomination",
+      "question": "Will Marco Rubio win the 2028 Republican presidential nomination?",
+      "side": "YES",
+      "yesValue": 62261.23,
+      "noValue": 0.0,
+      "totalValue": 62261.23,
+      "traderCount": 2,
+      "confidence": 1.0,
+      "url": "https://polymarket.com/event/will-marco-rubio-win-the-2028-republican-presidential-nomination"
+    }
+  ]
 }
