@@ -1,21 +1,10 @@
 {
-  "generatedAt": "2026-12-26T14:42:37.075910+00:00",
+  "generatedAt": "2026-12-26T23:30:03.358769+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 5,
+  "signalCount": 4,
   "signals": [
-    {
-      "marketSlug": "will-jd-vance-win-the-2028-republican-presidential-nomination",
-      "question": "Will J.D. Vance win the 2028 Republican presidential nomination?",
-      "side": "NO",
-      "yesValue": 184450.67,
-      "noValue": 207150.0,
-      "totalValue": 391600.67,
-      "traderCount": 2,
-      "confidence": 0.529,
-      "url": "https://polymarket.com/event/will-jd-vance-win-the-2028-republican-presidential-nomination"
-    },
     {
       "marketSlug": "will-marco-rubio-win-the-2028-republican-presidential-nomination",
       "question": "Will Marco Rubio win the 2028 Republican presidential nomination?",
@@ -31,11 +20,11 @@
       "marketSlug": "will-eu-emergency-diesel-stocks-be-at-least-35m-tonnes-at-end-of-october-2026",
       "question": "Will EU emergency diesel stocks be at least 35M tonnes at end of October 2026?",
       "side": "NO",
-      "yesValue": 254.11,
-      "noValue": 540.0,
-      "totalValue": 794.11,
+      "yesValue": 247.18,
+      "noValue": 558.0,
+      "totalValue": 805.18,
       "traderCount": 2,
-      "confidence": 0.68,
+      "confidence": 0.693,
       "url": "https://polymarket.com/event/will-eu-emergency-diesel-stocks-be-at-least-35m-tonnes-at-end-of-october-2026"
     },
     {
@@ -53,11 +42,11 @@
       "marketSlug": "h100-average-rental-price-in-january-2027-above-2pt90",
       "question": "Will the average Ornn H100 rental price in January 2027 be above $2.90?",
       "side": "NO",
-      "yesValue": 287.15,
-      "noValue": 313.23,
-      "totalValue": 600.38,
+      "yesValue": 270.74,
+      "noValue": 317.03,
+      "totalValue": 587.77,
       "traderCount": 2,
-      "confidence": 0.522,
+      "confidence": 0.539,
       "url": "https://polymarket.com/event/h100-average-rental-price-in-january-2027-above-2pt90"
     }
   ]
