@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T23:30:04.954607+00:00",
+  "generatedAt": "2026-12-27T15:05:58.141352+00:00",
   "coverage": {
     "status": "complete"
   },
-  "weekOf": "2026-12-26",
+  "weekOf": "2026-12-27",
   "modelVersion": "2026-06-16",
   "modelAuc": 0.6742,
   "summary": {
@@ -19,28 +19,28 @@
   "categoryReport": {},
   "edgeRanking": [],
   "insights": [
-    "Model is 193 days old (trained 2026-06-16). Consider retraining with fresh historical data."
+    "Model is 194 days old (trained 2026-06-16). Consider retraining with fresh historical data."
   ],
   "categoryTrends": {
     "macro": {
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-          "yes_price": 0.105,
-          "volume_24h": 93435.0,
-          "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
+          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+          "yes_price": 0.905,
+          "volume_24h": 235963.0,
+          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
         },
         {
-          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-          "yes_price": 0.885,
-          "volume_24h": 88106.0,
-          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+          "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+          "yes_price": 0.085,
+          "volume_24h": 147363.0,
+          "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
         },
         {
           "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
           "yes_price": 0.0035,
-          "volume_24h": 82818.0,
+          "volume_24h": 131977.0,
           "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
         }
       ]
@@ -50,21 +50,21 @@
       "top3Markets": [
         {
           "question": "US strike on Cuba by December 31?",
-          "yes_price": 0.179,
-          "volume_24h": 907511.0,
+          "yes_price": 0.116,
+          "volume_24h": 795552.0,
           "url": "https://polymarket.com/event/us-strike-on-cuba-by-december-31"
         },
         {
-          "question": "Israel x Iran ceasefire continues through December 28?",
-          "yes_price": 0.9465,
-          "volume_24h": 334013.0,
-          "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-28"
+          "question": "Will the Iranian regime fall before 2027?",
+          "yes_price": 0.002,
+          "volume_24h": 256011.0,
+          "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026"
         },
         {
-          "question": "Putin out as President of Russia by December 31, 2026?",
-          "yes_price": 0.0035,
-          "volume_24h": 187760.0,
-          "url": "https://polymarket.com/event/putin-out-before-2027-346"
+          "question": "Israel x Iran ceasefire continues through December 28?",
+          "yes_price": 0.9715,
+          "volume_24h": 238316.0,
+          "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-28"
         }
       ]
     },
@@ -73,21 +73,21 @@
       "top3Markets": [
         {
           "question": "Will Satoshi move any Bitcoin in 2026?",
-          "yes_price": 0.0115,
-          "volume_24h": 261807.0,
+          "yes_price": 0.0065,
+          "volume_24h": 336404.0,
           "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
         },
         {
           "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
-          "yes_price": 0.185,
-          "volume_24h": 163879.0,
+          "yes_price": 0.155,
+          "volume_24h": 191636.0,
           "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-by-june-30-2027"
         },
         {
-          "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-          "yes_price": 0.0075,
-          "volume_24h": 100930.0,
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
+          "question": "Will the price of Bitcoin be above $50,000 on December 27?",
+          "yes_price": 0.2535,
+          "volume_24h": 108089.0,
+          "url": "https://polymarket.com/event/bitcoin-above-50k-on-december-27-2026"
         }
       ]
     },
@@ -96,44 +96,44 @@
       "top3Markets": [
         {
           "question": "Will Google have the best AI model at the end of December 2026?",
-          "yes_price": 0.0715,
-          "volume_24h": 112412.0,
+          "yes_price": 0.065,
+          "volume_24h": 56906.0,
           "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Will Gold (GC) dip to (LOW) $3,000 by end of December?",
-          "yes_price": 0.001,
-          "volume_24h": 38011.0,
-          "url": "https://polymarket.com/event/will-gold-gc-hit-low-3000-by-end-of-december"
+          "question": "Will Google acquire or acquihire an AI lab before 2028?",
+          "yes_price": 0.28,
+          "volume_24h": 54287.0,
+          "url": "https://polymarket.com/event/will-google-acquire-or-acquihire-an-ai-lab-before-2028"
         },
         {
-          "question": "Will OpenAI’s market cap be $1.5T or greater at market close on IPO day by December 31, 2027?",
-          "yes_price": 0.295,
-          "volume_24h": 26490.0,
-          "url": "https://polymarket.com/event/will-openais-market-cap-be-1pt5t-or-greater-at-market-close-on-ipo-day-by-december-31-2027-911"
+          "question": "Will Meta acquire or acquihire an AI lab before 2028?",
+          "yes_price": 0.275,
+          "volume_24h": 43221.0,
+          "url": "https://polymarket.com/event/will-meta-acquire-or-acquihire-an-ai-lab-before-2028"
         }
       ]
     },
     "ai_tech": {
-      "totalMarkets": 15,
+      "totalMarkets": 10,
       "top3Markets": [
         {
-          "question": "Raptors vs. Magic: O/U 215.5",
-          "yes_price": 0.505,
-          "volume_24h": 110398.0,
-          "url": "https://polymarket.com/event/nba-tor-orl-2026-12-26-total-215pt5"
-        },
-        {
           "question": "Will OpenAI have the best AI model at the end of December 2026?",
-          "yes_price": 0.9185,
-          "volume_24h": 49857.0,
+          "yes_price": 0.923,
+          "volume_24h": 42157.0,
           "url": "https://polymarket.com/event/will-openai-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
           "question": "Will Anthropic have the best AI model at the end of December 2026?",
-          "yes_price": 0.0115,
-          "volume_24h": 31030.0,
+          "yes_price": 0.0125,
+          "volume_24h": 30650.0,
           "url": "https://polymarket.com/event/will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026"
+        },
+        {
+          "question": "Will OpenAI default before 2028?",
+          "yes_price": 0.095,
+          "volume_24h": 26446.0,
+          "url": "https://polymarket.com/event/will-openai-default-before-2028-1"
         }
       ]
     },
@@ -141,22 +141,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will John McEntee win the 2028 US Presidential Election?",
-          "yes_price": 0.044,
-          "volume_24h": 371999.0,
-          "url": "https://polymarket.com/event/will-john-mcentee-win-the-2028-us-presidential-election"
+          "question": "Will Andrew Yang win the 2028 Democratic presidential nomination?",
+          "yes_price": 0.0015,
+          "volume_24h": 447124.0,
+          "url": "https://polymarket.com/event/will-andrew-yang-win-the-2028-democratic-presidential-nomination"
         },
         {
-          "question": "Will John McEntee win the 2028 Republican presidential nomination?",
-          "yes_price": 0.0885,
-          "volume_24h": 124248.0,
-          "url": "https://polymarket.com/event/will-john-mcentee-win-the-2028-republican-presidential-nomination"
+          "question": "Trump out as President before 2027?",
+          "yes_price": 0.0025,
+          "volume_24h": 244966.0,
+          "url": "https://polymarket.com/event/trump-out-as-president-before-2027"
         },
         {
-          "question": "Will Jordan Bardella win the 2027 French presidential election?",
-          "yes_price": 0.0115,
-          "volume_24h": 122858.0,
-          "url": "https://polymarket.com/event/will-jordan-bardella-win-the-2027-french-presidential-election"
+          "question": "Will Jon Ossoff win the 2028 Democratic presidential nomination?",
+          "yes_price": 0.2495,
+          "volume_24h": 179928.0,
+          "url": "https://polymarket.com/event/will-jon-ossoff-win-the-2028-democratic-presidential-nomination-885"
         }
       ]
     }
