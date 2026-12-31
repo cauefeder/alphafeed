@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-30T16:08:17.053790+00:00",
+  "generatedAt": "2026-12-31T00:58:05.066576+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 17,
+  "signalCount": 13,
   "signals": [
     {
       "marketSlug": "will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568",
       "question": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
       "side": "NO",
-      "yesValue": 281812.8,
-      "noValue": 2262146.8,
-      "totalValue": 2543959.59,
+      "yesValue": 245904.47,
+      "noValue": 2363599.73,
+      "totalValue": 2609504.2,
       "traderCount": 3,
-      "confidence": 0.889,
+      "confidence": 0.906,
       "url": "https://polymarket.com/event/will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568"
     },
     {
@@ -21,66 +21,44 @@
       "question": "Will Manchester City win the 2026-27 English Premier League (EPL) Championship?",
       "side": "NO",
       "yesValue": 0.0,
-      "noValue": 771002.98,
-      "totalValue": 771002.98,
+      "noValue": 768517.21,
+      "totalValue": 768517.21,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-manchester-city-win-the-2026-27-english-premier-league-epl-championship-20260701200428761"
     },
     {
-      "marketSlug": "will-jd-vance-win-the-2028-republican-presidential-nomination",
-      "question": "Will J.D. Vance win the 2028 Republican presidential nomination?",
-      "side": "NO",
-      "yesValue": 252540.67,
-      "noValue": 359060.0,
-      "totalValue": 611600.67,
-      "traderCount": 2,
-      "confidence": 0.587,
-      "url": "https://polymarket.com/event/will-jd-vance-win-the-2028-republican-presidential-nomination"
-    },
-    {
       "marketSlug": "will-arsenal-win-the-2026-27-english-premier-league-epl-championship-20260701200428750",
       "question": "Will Arsenal win the 2026-27 English Premier League (EPL) Championship?",
       "side": "YES",
-      "yesValue": 302505.6,
+      "yesValue": 310737.04,
       "noValue": 0.0,
-      "totalValue": 302505.6,
+      "totalValue": 310737.04,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-arsenal-win-the-2026-27-english-premier-league-epl-championship-20260701200428750"
     },
     {
-      "marketSlug": "will-kansas-city-chiefs-win-the-2027-nfl-afc-championship-257",
-      "question": "Will Kansas City Chiefs win the 2027 NFL AFC Championship?",
-      "side": "NO",
-      "yesValue": 2075.98,
-      "noValue": 150677.71,
-      "totalValue": 152753.68,
-      "traderCount": 2,
-      "confidence": 0.986,
-      "url": "https://polymarket.com/event/will-kansas-city-chiefs-win-the-2027-nfl-afc-championship-257"
-    },
-    {
-      "marketSlug": "will-jon-ossoff-win-the-2028-democratic-presidential-nomination-885",
-      "question": "Will Jon Ossoff win the 2028 Democratic presidential nomination?",
+      "marketSlug": "will-david-lisnard-win-the-2027-french-presidential-election",
+      "question": "Will David Lisnard win the 2027 French presidential election?",
       "side": "YES",
-      "yesValue": 65131.32,
+      "yesValue": 87258.06,
       "noValue": 0.0,
-      "totalValue": 65131.32,
+      "totalValue": 87258.06,
       "traderCount": 2,
       "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-jon-ossoff-win-the-2028-democratic-presidential-nomination-885"
+      "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election"
     },
     {
-      "marketSlug": "will-marco-rubio-win-the-2028-republican-presidential-nomination",
-      "question": "Will Marco Rubio win the 2028 Republican presidential nomination?",
+      "marketSlug": "will-marine-le-pen-win-the-2027-french-presidential-election",
+      "question": "Will Marine Le Pen win the 2027 French presidential election?",
       "side": "YES",
-      "yesValue": 64341.56,
+      "yesValue": 49137.21,
       "noValue": 0.0,
-      "totalValue": 64341.56,
+      "totalValue": 49137.21,
       "traderCount": 2,
       "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-marco-rubio-win-the-2028-republican-presidential-nomination"
+      "url": "https://polymarket.com/event/will-marine-le-pen-win-the-2027-french-presidential-election"
     },
     {
       "marketSlug": "will-san-antonio-spurs-win-the-2027-nba-finals",
@@ -94,70 +72,59 @@
       "url": "https://polymarket.com/event/will-san-antonio-spurs-win-the-2027-nba-finals"
     },
     {
-      "marketSlug": "will-trump-veto-the-chip-export-bill",
-      "question": "Will Trump veto the chip export bill?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 21908.45,
-      "totalValue": 21908.45,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill"
-    },
-    {
       "marketSlug": "will-the-chicago-bears-win-the-2027-nfl-league-championship",
       "question": "Will the Chicago Bears win the 2027 NFL league championship?",
       "side": "NO",
-      "yesValue": 211.25,
-      "noValue": 15444.72,
-      "totalValue": 15655.97,
+      "yesValue": 215.91,
+      "noValue": 15410.76,
+      "totalValue": 15626.67,
       "traderCount": 2,
-      "confidence": 0.987,
+      "confidence": 0.986,
       "url": "https://polymarket.com/event/will-the-chicago-bears-win-the-2027-nfl-league-championship"
     },
     {
       "marketSlug": "will-no-fed-rate-cuts-happen-in-2027",
       "question": "Will no Fed rate cuts happen in 2027?",
       "side": "YES",
-      "yesValue": 10325.97,
+      "yesValue": 12175.74,
       "noValue": 0.0,
-      "totalValue": 10325.97,
+      "totalValue": 12175.74,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-no-fed-rate-cuts-happen-in-2027"
-    },
-    {
-      "marketSlug": "cuban-regime-falls-in-2026",
-      "question": "Cuban regime falls by December 31, 2026?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 9184.78,
-      "totalValue": 9184.78,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/cuban-regime-falls-in-2026"
-    },
-    {
-      "marketSlug": "will-buffalo-bills-win-the-2027-nfl-afc-championship-542",
-      "question": "Will Buffalo Bills win the 2027 NFL AFC Championship?",
-      "side": "YES",
-      "yesValue": 4522.36,
-      "noValue": 0.0,
-      "totalValue": 4522.36,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-buffalo-bills-win-the-2027-nfl-afc-championship-542"
     },
     {
       "marketSlug": "will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244",
       "question": "Will NVIDIA be the largest company in the world by market cap on December 31?",
       "side": "NO",
       "yesValue": 0.0,
-      "noValue": 3668.72,
-      "totalValue": 3668.72,
+      "noValue": 3672.4,
+      "totalValue": 3672.4,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244"
+    },
+    {
+      "marketSlug": "will-raphal-glucksmann-win-the-2027-french-presidential-election",
+      "question": "Will Raphaël Glucksmann win the 2027 French presidential election?",
+      "side": "YES",
+      "yesValue": 3389.36,
+      "noValue": 0.0,
+      "totalValue": 3389.36,
+      "traderCount": 2,
+      "confidence": 1.0,
+      "url": "https://polymarket.com/event/will-raphal-glucksmann-win-the-2027-french-presidential-election"
+    },
+    {
+      "marketSlug": "will-the-price-of-bitcoin-be-between-50000-52000-on-december-31-2026",
+      "question": "Will the price of Bitcoin be between $50,000 and $52,000 on December 31?",
+      "side": "YES",
+      "yesValue": 1376.15,
+      "noValue": 0.0,
+      "totalValue": 1376.15,
+      "traderCount": 2,
+      "confidence": 1.0,
+      "url": "https://polymarket.com/event/will-the-price-of-bitcoin-be-between-50000-52000-on-december-31-2026"
     },
     {
       "marketSlug": "will-kylian-mbappe-score-the-most-goals-in-the-2026-27-uefa-champions-league",
@@ -171,26 +138,15 @@
       "url": "https://polymarket.com/event/will-kylian-mbappe-score-the-most-goals-in-the-2026-27-uefa-champions-league"
     },
     {
-      "marketSlug": "b200-average-rental-price-in-december-2027-above-8pt00",
-      "question": "Will the average Ornn B200 rental price in December 2027 be above $8.00?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 784.45,
-      "totalValue": 784.45,
+      "marketSlug": "taylor-swift-pregnant-by-june-30-2027",
+      "question": "Taylor Swift pregnant by June 30, 2027?",
+      "side": "YES",
+      "yesValue": 1138.89,
+      "noValue": 0.0,
+      "totalValue": 1138.89,
       "traderCount": 2,
       "confidence": 1.0,
-      "url": "https://polymarket.com/event/b200-average-rental-price-in-december-2027-above-8pt00"
-    },
-    {
-      "marketSlug": "will-eu-emergency-diesel-stocks-be-at-least-35m-tonnes-at-end-of-october-2026",
-      "question": "Will EU emergency diesel stocks be at least 35M tonnes at end of October 2026?",
-      "side": "NO",
-      "yesValue": 272.59,
-      "noValue": 492.0,
-      "totalValue": 764.59,
-      "traderCount": 2,
-      "confidence": 0.643,
-      "url": "https://polymarket.com/event/will-eu-emergency-diesel-stocks-be-at-least-35m-tonnes-at-end-of-october-2026"
+      "url": "https://polymarket.com/event/taylor-swift-pregnant-by-june-30-2027"
     }
   ]
 }

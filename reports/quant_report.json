@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T16:08:18.563024+00:00",
+  "generatedAt": "2026-12-31T00:58:06.939687+00:00",
   "coverage": {
     "status": "complete"
   },
-  "weekOf": "2026-12-30",
+  "weekOf": "2026-12-31",
   "modelVersion": "2026-06-16",
   "modelAuc": 0.6742,
   "summary": {
@@ -19,7 +19,7 @@
   "categoryReport": {},
   "edgeRanking": [],
   "insights": [
-    "Model is 197 days old (trained 2026-06-16). Consider retraining with fresh historical data."
+    "Model is 198 days old (trained 2026-06-16). Consider retraining with fresh historical data."
   ],
   "categoryTrends": {
     "macro": {
@@ -28,20 +28,20 @@
         {
           "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
           "yes_price": 0.0025,
-          "volume_24h": 508377.0,
+          "volume_24h": 519945.0,
           "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
         },
         {
-          "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-          "yes_price": 0.875,
-          "volume_24h": 408960.0,
-          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+          "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+          "yes_price": 0.006,
+          "volume_24h": 422370.0,
+          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
         },
         {
-          "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
-          "yes_price": 0.0055,
-          "volume_24h": 304697.0,
-          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
+          "question": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
+          "yes_price": 0.0035,
+          "volume_24h": 406836.0,
+          "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
         }
       ]
     },
@@ -51,20 +51,20 @@
         {
           "question": "Will the Iranian regime fall before 2027?",
           "yes_price": 0.0015,
-          "volume_24h": 555450.0,
+          "volume_24h": 714119.0,
           "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026"
         },
         {
-          "question": "Will China invade Taiwan by end of 2026?",
-          "yes_price": 0.0025,
-          "volume_24h": 274246.0,
-          "url": "https://polymarket.com/event/will-china-invade-taiwan-before-2027"
+          "question": "Xi Jinping out before 2027?",
+          "yes_price": 0.0015,
+          "volume_24h": 624653.0,
+          "url": "https://polymarket.com/event/xi-jinping-out-before-2027"
         },
         {
-          "question": "Cuban regime falls by December 31, 2026?",
-          "yes_price": 0.0065,
-          "volume_24h": 266624.0,
-          "url": "https://polymarket.com/event/cuban-regime-falls-in-2026"
+          "question": "Will the U.S. invade Iran before 2027?",
+          "yes_price": 0.0025,
+          "volume_24h": 460578.0,
+          "url": "https://polymarket.com/event/will-the-us-invade-iran-before-2027"
         }
       ]
     },
@@ -73,21 +73,21 @@
       "top3Markets": [
         {
           "question": "Will Satoshi move any Bitcoin in 2026?",
-          "yes_price": 0.0025,
-          "volume_24h": 180399.0,
+          "yes_price": 0.0055,
+          "volume_24h": 168338.0,
           "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
         },
         {
-          "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-          "yes_price": 0.002,
-          "volume_24h": 130517.0,
-          "url": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
+          "question": "Will Variational launch a token by December 31, 2026?",
+          "yes_price": 0.0025,
+          "volume_24h": 147100.0,
+          "url": "https://polymarket.com/event/will-variational-launch-a-token-by-december-31-2026-577-621"
         },
         {
-          "question": "Will the price of Bitcoin be above $50,000 on December 30?",
-          "yes_price": 0.008,
-          "volume_24h": 126328.0,
-          "url": "https://polymarket.com/event/bitcoin-above-50k-on-december-30-2026"
+          "question": "Will Bitcoin dip to $47,500 in December?",
+          "yes_price": 0.06,
+          "volume_24h": 143099.0,
+          "url": "https://polymarket.com/event/will-bitcoin-dip-to-47pt5k-in-december-2026-from-december-24"
         }
       ]
     },
@@ -96,44 +96,44 @@
       "top3Markets": [
         {
           "question": "Will Google have the best AI model at the end of December 2026?",
-          "yes_price": 0.15,
-          "volume_24h": 73528.0,
+          "yes_price": 0.168,
+          "volume_24h": 102435.0,
           "url": "https://polymarket.com/event/will-google-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Will Meta have the best AI model at the end of December 2026?",
-          "yes_price": 0.0005,
-          "volume_24h": 44148.0,
-          "url": "https://polymarket.com/event/will-meta-have-the-best-ai-model-at-the-end-of-december-2026"
+          "question": "Edmonton Oilers vs. Boston Bruins: O/U 6.5",
+          "yes_price": 0.585,
+          "volume_24h": 58259.0,
+          "url": "https://polymarket.com/event/nhl-edm-bos-2026-12-30-total-6pt5"
         },
         {
-          "question": "Will Brentford FC win on 2026-12-30?",
-          "yes_price": 0.555,
-          "volume_24h": 43021.0,
-          "url": "https://polymarket.com/event/epl-cov-bre-2026-12-30-bre"
+          "question": "Edmonton Oilers vs. Boston Bruins",
+          "yes_price": 0.715,
+          "volume_24h": 41955.0,
+          "url": "https://polymarket.com/event/nhl-edm-bos-2026-12-30"
         }
       ]
     },
     "ai_tech": {
-      "totalMarkets": 12,
+      "totalMarkets": 14,
       "top3Markets": [
         {
           "question": "Will OpenAI have the best AI model at the end of December 2026?",
-          "yes_price": 0.85,
-          "volume_24h": 133910.0,
+          "yes_price": 0.829,
+          "volume_24h": 114956.0,
           "url": "https://polymarket.com/event/will-openai-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Will Anthropic have the best AI model at the end of December 2026?",
-          "yes_price": 0.003,
-          "volume_24h": 61827.0,
-          "url": "https://polymarket.com/event/will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026"
+          "question": "Will xAI have the best AI model at the end of December 2026?",
+          "yes_price": 0.0015,
+          "volume_24h": 51566.0,
+          "url": "https://polymarket.com/event/will-xai-have-the-best-ai-model-at-the-end-of-december-2026"
         },
         {
-          "question": "Will xAI have the best AI model at the end of December 2026?",
-          "yes_price": 0.0005,
-          "volume_24h": 44842.0,
-          "url": "https://polymarket.com/event/will-xai-have-the-best-ai-model-at-the-end-of-december-2026"
+          "question": "Will Anthropic have the best AI model at the end of December 2026?",
+          "yes_price": 0.0045,
+          "volume_24h": 28158.0,
+          "url": "https://polymarket.com/event/will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026"
         }
       ]
     },
@@ -141,22 +141,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Will Michelle Obama win the 2028 US Presidential Election?",
-          "yes_price": 0.0035,
-          "volume_24h": 129275.0,
-          "url": "https://polymarket.com/event/will-michelle-obama-win-the-2028-us-presidential-election"
+          "question": "Will Chris Murphy win the 2028 Democratic presidential nomination?",
+          "yes_price": 0.0005,
+          "volume_24h": 227690.0,
+          "url": "https://polymarket.com/event/will-chris-murphy-win-the-2028-democratic-presidential-nomination"
         },
         {
           "question": "Will Trump veto the chip export bill?",
-          "yes_price": 0.0765,
-          "volume_24h": 111468.0,
+          "yes_price": 0.0595,
+          "volume_24h": 124532.0,
           "url": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill"
         },
         {
-          "question": "Will Sara Nelson win the 2028 Democratic presidential nomination?",
-          "yes_price": 0.0035,
-          "volume_24h": 102500.0,
-          "url": "https://polymarket.com/event/will-sara-nelson-win-the-2028-democratic-presidential-nomination"
+          "question": "Will Kamala Harris win the 2028 US Presidential Election?",
+          "yes_price": 0.0335,
+          "volume_24h": 92214.0,
+          "url": "https://polymarket.com/event/will-kamala-harris-win-the-2028-us-presidential-election"
         }
       ]
     }
