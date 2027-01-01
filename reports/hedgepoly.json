@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-31T16:00:23.004231+00:00",
+  "generatedAt": "2027-01-01T01:19:28.251712+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 18,
+  "signalCount": 12,
   "signals": [
     {
       "marketSlug": "will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568",
       "question": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
       "side": "NO",
-      "yesValue": 309996.6,
-      "noValue": 2299683.4,
-      "totalValue": 2609680.0,
-      "traderCount": 3,
+      "yesValue": 310417.71,
+      "noValue": 2298378.98,
+      "totalValue": 2608796.7,
+      "traderCount": 2,
       "confidence": 0.881,
       "url": "https://polymarket.com/event/will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568"
     },
@@ -21,8 +21,8 @@
       "question": "Will Manchester City win the 2026-27 English Premier League (EPL) Championship?",
       "side": "NO",
       "yesValue": 0.0,
-      "noValue": 749459.64,
-      "totalValue": 749459.64,
+      "noValue": 747802.46,
+      "totalValue": 747802.46,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-manchester-city-win-the-2026-27-english-premier-league-epl-championship-20260701200428761"
@@ -42,9 +42,9 @@
       "marketSlug": "will-david-lisnard-win-the-2027-french-presidential-election",
       "question": "Will David Lisnard win the 2027 French presidential election?",
       "side": "YES",
-      "yesValue": 86963.77,
+      "yesValue": 86228.04,
       "noValue": 0.0,
-      "totalValue": 86963.77,
+      "totalValue": 86228.04,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election"
@@ -53,9 +53,9 @@
       "marketSlug": "will-marine-le-pen-win-the-2027-french-presidential-election",
       "question": "Will Marine Le Pen win the 2027 French presidential election?",
       "side": "YES",
-      "yesValue": 50551.5,
+      "yesValue": 51747.44,
       "noValue": 0.0,
-      "totalValue": 50551.5,
+      "totalValue": 51747.44,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-marine-le-pen-win-the-2027-french-presidential-election"
@@ -83,89 +83,34 @@
       "url": "https://polymarket.com/event/will-the-chicago-bears-win-the-2027-nfl-league-championship"
     },
     {
-      "marketSlug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-      "side": "NO",
-      "yesValue": 3986.25,
-      "noValue": 4578.66,
-      "totalValue": 8564.91,
-      "traderCount": 2,
-      "confidence": 0.535,
-      "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
-    },
-    {
-      "marketSlug": "will-the-price-of-bitcoin-be-between-50000-52000-on-december-31-2026",
-      "question": "Will the price of Bitcoin be between $50,000 and $52,000 on December 31?",
-      "side": "NO",
-      "yesValue": 1293.59,
-      "noValue": 4509.79,
-      "totalValue": 5803.38,
-      "traderCount": 2,
-      "confidence": 0.777,
-      "url": "https://polymarket.com/event/will-the-price-of-bitcoin-be-between-50000-52000-on-december-31-2026"
-    },
-    {
-      "marketSlug": "will-the-price-of-bitcoin-be-between-48000-50000-on-december-31-2026",
-      "question": "Will the price of Bitcoin be between $48,000 and $50,000 on December 31?",
-      "side": "YES",
-      "yesValue": 4285.63,
-      "noValue": 0.0,
-      "totalValue": 4285.63,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-the-price-of-bitcoin-be-between-48000-50000-on-december-31-2026"
-    },
-    {
-      "marketSlug": "will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244",
-      "question": "Will NVIDIA be the largest company in the world by market cap on December 31?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 3672.4,
-      "totalValue": 3672.4,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244"
-    },
-    {
-      "marketSlug": "will-raphal-glucksmann-win-the-2027-french-presidential-election",
-      "question": "Will Raphaël Glucksmann win the 2027 French presidential election?",
-      "side": "YES",
-      "yesValue": 3451.26,
-      "noValue": 0.0,
-      "totalValue": 3451.26,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-raphal-glucksmann-win-the-2027-french-presidential-election"
-    },
-    {
-      "marketSlug": "ethereum-above-1700-on-december-31-2026",
-      "question": "Will the price of Ethereum be above $1,700 on December 31?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 1421.67,
-      "totalValue": 1421.67,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/ethereum-above-1700-on-december-31-2026"
-    },
-    {
       "marketSlug": "will-the-price-of-bitcoin-be-less-than-40000-on-january-1-2027",
       "question": "Will the price of Bitcoin be less than $40,000 on January 1?",
       "side": "NO",
       "yesValue": 0.0,
-      "noValue": 1416.38,
-      "totalValue": 1416.38,
+      "noValue": 4933.23,
+      "totalValue": 4933.23,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-the-price-of-bitcoin-be-less-than-40000-on-january-1-2027"
     },
     {
+      "marketSlug": "will-raphal-glucksmann-win-the-2027-french-presidential-election",
+      "question": "Will Raphaël Glucksmann win the 2027 French presidential election?",
+      "side": "YES",
+      "yesValue": 3563.85,
+      "noValue": 0.0,
+      "totalValue": 3563.85,
+      "traderCount": 2,
+      "confidence": 1.0,
+      "url": "https://polymarket.com/event/will-raphal-glucksmann-win-the-2027-french-presidential-election"
+    },
+    {
       "marketSlug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-february-2027-meeting",
       "question": "Will the ECB make no change to the deposit facility rate at the February meeting?",
       "side": "YES",
-      "yesValue": 1332.4,
+      "yesValue": 1347.29,
       "noValue": 0.0,
-      "totalValue": 1332.4,
+      "totalValue": 1347.29,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-february-2027-meeting"
@@ -185,23 +130,12 @@
       "marketSlug": "taylor-swift-pregnant-by-june-30-2027",
       "question": "Taylor Swift pregnant by June 30, 2027?",
       "side": "YES",
-      "yesValue": 1288.45,
+      "yesValue": 1306.35,
       "noValue": 0.0,
-      "totalValue": 1288.45,
+      "totalValue": 1306.35,
       "traderCount": 2,
       "confidence": 1.0,
       "url": "https://polymarket.com/event/taylor-swift-pregnant-by-june-30-2027"
-    },
-    {
-      "marketSlug": "epl-mun-new-2027-01-07-mun",
-      "question": "Will Manchester United FC win on 2027-01-07?",
-      "side": "NO",
-      "yesValue": 232.75,
-      "noValue": 601.46,
-      "totalValue": 834.21,
-      "traderCount": 2,
-      "confidence": 0.721,
-      "url": "https://polymarket.com/event/epl-mun-new-2027-01-07-mun"
     }
   ]
 }
