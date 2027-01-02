@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T16:23:37.618168+00:00",
+  "generatedAt": "2027-01-02T01:09:10.864520+00:00",
   "coverage": {
     "status": "complete"
   },
-  "weekOf": "2027-01-01",
+  "weekOf": "2027-01-02",
   "modelVersion": "2026-06-16",
   "modelAuc": 0.6742,
   "summary": {
@@ -19,7 +19,7 @@
   "categoryReport": {},
   "edgeRanking": [],
   "insights": [
-    "Model is 199 days old (trained 2026-06-16). Consider retraining with fresh historical data."
+    "Model is 200 days old (trained 2026-06-16). Consider retraining with fresh historical data."
   ],
   "categoryTrends": {
     "macro": {
@@ -28,20 +28,20 @@
         {
           "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
           "yes_price": 0.915,
-          "volume_24h": 493570.0,
+          "volume_24h": 242960.0,
           "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
         },
         {
           "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
           "yes_price": 0.075,
-          "volume_24h": 144008.0,
+          "volume_24h": 205810.0,
           "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
         },
         {
-          "question": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
-          "yes_price": 0.0035,
-          "volume_24h": 120617.0,
-          "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
+          "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+          "yes_price": 0.011,
+          "volume_24h": 193047.0,
+          "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
         }
       ]
     },
@@ -49,21 +49,21 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
-          "question": "Israel x Iran ceasefire continues through January 2, 2027?",
-          "yes_price": 0.755,
-          "volume_24h": 937295.0,
-          "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-january-2-2027"
+          "question": "Israel x Iran ceasefire continues through January 1, 2027?",
+          "yes_price": 0.966,
+          "volume_24h": 5667464.0,
+          "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-january-1-2027"
         },
         {
-          "question": "Israel x Iran ceasefire continues through January 1, 2027?",
-          "yes_price": 0.9125,
-          "volume_24h": 816779.0,
-          "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-january-1-2027"
+          "question": "Iran leadership change by January 31, 2027?",
+          "yes_price": 0.675,
+          "volume_24h": 1246795.0,
+          "url": "https://polymarket.com/event/iran-leadership-change-by-january-31-2027"
         },
         {
           "question": "Will China invade Taiwan by December 31, 2027?",
           "yes_price": 0.085,
-          "volume_24h": 460336.0,
+          "volume_24h": 979750.0,
           "url": "https://polymarket.com/event/will-china-invade-taiwan-by-december-31-2027"
         }
       ]
@@ -74,20 +74,20 @@
         {
           "question": "Will CMI declare a Millennium Prize Problem solved by December 31, 2027?",
           "yes_price": 0.095,
-          "volume_24h": 307504.0,
+          "volume_24h": 334250.0,
           "url": "https://polymarket.com/event/will-cmi-declare-a-millennium-prize-problem-solved-by-december-31-2027-20260723160122981"
         },
         {
-          "question": "Will the price of Bitcoin be above $48,000 on January 1?",
-          "yes_price": 0.9985,
-          "volume_24h": 166541.0,
-          "url": "https://polymarket.com/event/bitcoin-above-48k-on-january-1-2027"
+          "question": "Will the price of Bitcoin be above $46,000 on January 2?",
+          "yes_price": 0.7605,
+          "volume_24h": 98022.0,
+          "url": "https://polymarket.com/event/bitcoin-above-46k-on-january-2-2027"
         },
         {
-          "question": "Will the price of Bitcoin be above $50,000 on January 1?",
-          "yes_price": 0.001,
-          "volume_24h": 163476.0,
-          "url": "https://polymarket.com/event/bitcoin-above-50k-on-january-1-2027"
+          "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
+          "yes_price": 0.175,
+          "volume_24h": 90832.0,
+          "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-by-june-30-2027"
         }
       ]
     },
@@ -96,44 +96,44 @@
       "top3Markets": [
         {
           "question": "Will Crude Oil reach a new all-time high by March 31, 2027?",
-          "yes_price": 0.055,
-          "volume_24h": 31128.0,
+          "yes_price": 0.135,
+          "volume_24h": 110305.0,
           "url": "https://polymarket.com/event/will-crude-oil-reach-a-new-all-time-high-by-march-31-2027"
         },
         {
-          "question": "Will WTI Crude Oil (WTI) hit (HIGH) $120 in January?",
-          "yes_price": 0.0465,
-          "volume_24h": 22277.0,
-          "url": "https://polymarket.com/event/will-wti-reach-120-in-january-2027"
+          "question": "Will WTI Crude Oil (WTI) hit (HIGH) $140 in January?",
+          "yes_price": 0.034,
+          "volume_24h": 82791.0,
+          "url": "https://polymarket.com/event/will-wti-reach-140-in-january-2027"
         },
         {
-          "question": "Will Anthropic (ANT) 2027 revenue be above $100B?",
-          "yes_price": 0.93,
-          "volume_24h": 16915.0,
-          "url": "https://polymarket.com/event/will-anthropic-ant-2027-revenue-be-above-100b"
+          "question": "Will WTI Crude Oil (WTI) hit (HIGH) $150 in January?",
+          "yes_price": 0.018,
+          "volume_24h": 34905.0,
+          "url": "https://polymarket.com/event/will-wti-reach-150-in-january-2027"
         }
       ]
     },
     "ai_tech": {
-      "totalMarkets": 12,
+      "totalMarkets": 15,
       "top3Markets": [
         {
           "question": "Magic vs. Pistons",
-          "yes_price": 0.295,
-          "volume_24h": 75752.0,
+          "yes_price": 0.155,
+          "volume_24h": 443996.0,
           "url": "https://polymarket.com/event/nba-orl-det-2027-01-01"
         },
         {
-          "question": "Will Anthropic's valuation hit (LOW) $800B by December 31?",
+          "question": "Will OpenAI's valuation hit (LOW) $750B by December 31?",
           "yes_price": 0.0005,
-          "volume_24h": 24734.0,
-          "url": "https://polymarket.com/event/will-anthropics-valuation-hit-low-800b-by-december-31-957-743"
+          "volume_24h": 37284.0,
+          "url": "https://polymarket.com/event/will-openais-valuation-hit-low-750b-by-december-31-995-138"
         },
         {
-          "question": "Will Anthropic announce bankruptcy by December 31, 2028?",
-          "yes_price": 0.125,
-          "volume_24h": 21805.0,
-          "url": "https://polymarket.com/event/will-anthropic-announce-bankruptcy-by-december-31-2028"
+          "question": "Magic vs. Pistons: O/U 211.5",
+          "yes_price": 0.595,
+          "volume_24h": 35161.0,
+          "url": "https://polymarket.com/event/nba-orl-det-2027-01-01-total-211pt5"
         }
       ]
     },
@@ -141,22 +141,22 @@
       "totalMarkets": 15,
       "top3Markets": [
         {
+          "question": "Will JD Vance win the 2028 US Presidential Election?",
+          "yes_price": 0.1075,
+          "volume_24h": 298717.0,
+          "url": "https://polymarket.com/event/will-jd-vance-win-the-2028-us-presidential-election"
+        },
+        {
           "question": "Will Tom Cotton win the 2028 US Presidential Election?",
           "yes_price": 0.0015,
-          "volume_24h": 282000.0,
+          "volume_24h": 282013.0,
           "url": "https://polymarket.com/event/will-tom-cotton-win-the-2028-us-presidential-election"
         },
         {
-          "question": "Will Elon Musk post 380-399 tweets from December 25 to January 1, 2027?",
-          "yes_price": 0.0015,
-          "volume_24h": 256922.0,
-          "url": "https://polymarket.com/event/elon-musk-of-tweets-december-25-january-1-2027-380-399"
-        },
-        {
-          "question": "Will Elon Musk post 360-379 tweets from December 25 to January 1, 2027?",
-          "yes_price": 0.136,
-          "volume_24h": 245948.0,
-          "url": "https://polymarket.com/event/elon-musk-of-tweets-december-25-january-1-2027-360-379"
+          "question": "Will Chris Van Hollen win the 2028 Democratic presidential nomination?",
+          "yes_price": 0.0155,
+          "volume_24h": 232326.0,
+          "url": "https://polymarket.com/event/will-chris-van-hollen-win-the-2028-democratic-presidential-nomination"
         }
       ]
     }

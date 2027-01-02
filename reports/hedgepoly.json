@@ -1,64 +1,86 @@
 {
-  "generatedAt": "2027-01-01T16:23:35.416284+00:00",
+  "generatedAt": "2027-01-02T01:09:09.647459+00:00",
   "topN": 25,
   "minPositionValue": 200.0,
   "minTraders": 2,
-  "signalCount": 12,
+  "signalCount": 15,
   "signals": [
     {
       "marketSlug": "will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568",
       "question": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
       "side": "NO",
-      "yesValue": 324764.75,
-      "noValue": 2284030.42,
-      "totalValue": 2608795.17,
+      "yesValue": 290703.37,
+      "noValue": 2439153.67,
+      "totalValue": 2729857.04,
       "traderCount": 2,
-      "confidence": 0.876,
+      "confidence": 0.894,
       "url": "https://polymarket.com/event/will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568"
     },
     {
-      "marketSlug": "will-manchester-city-win-the-2026-27-english-premier-league-epl-championship-20260701200428761",
-      "question": "Will Manchester City win the 2026-27 English Premier League (EPL) Championship?",
+      "marketSlug": "will-marine-le-pen-win-the-2027-french-presidential-election",
+      "question": "Will Marine Le Pen win the 2027 French presidential election?",
       "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 752774.0,
-      "totalValue": 752774.0,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-manchester-city-win-the-2026-27-english-premier-league-epl-championship-20260701200428761"
+      "yesValue": 52553.13,
+      "noValue": 414108.25,
+      "totalValue": 466661.38,
+      "traderCount": 3,
+      "confidence": 0.887,
+      "url": "https://polymarket.com/event/will-marine-le-pen-win-the-2027-french-presidential-election"
     },
     {
-      "marketSlug": "will-arsenal-win-the-2026-27-english-premier-league-epl-championship-20260701200428750",
-      "question": "Will Arsenal win the 2026-27 English Premier League (EPL) Championship?",
+      "marketSlug": "will-david-lisnard-win-the-2027-french-presidential-election",
+      "question": "Will David Lisnard win the 2027 French presidential election?",
+      "side": "NO",
+      "yesValue": 85198.01,
+      "noValue": 363057.62,
+      "totalValue": 448255.63,
+      "traderCount": 3,
+      "confidence": 0.81,
+      "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election"
+    },
+    {
+      "marketSlug": "iran-leadership-change-by-december-31-2027",
+      "question": "Iran leadership change by December 31, 2027?",
       "side": "YES",
-      "yesValue": 306621.32,
+      "yesValue": 151302.29,
       "noValue": 0.0,
-      "totalValue": 306621.32,
+      "totalValue": 151302.29,
       "traderCount": 2,
       "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-arsenal-win-the-2026-27-english-premier-league-epl-championship-20260701200428750"
+      "url": "https://polymarket.com/event/iran-leadership-change-by-december-31-2027"
     },
     {
-      "marketSlug": "elc-nor-lin-2027-01-01-nor",
-      "question": "Will Norwich City FC win on 2027-01-01?",
+      "marketSlug": "iran-leadership-change-by-june-30-2027-674-937-179-655",
+      "question": "Iran leadership change by June 30, 2027?",
       "side": "YES",
-      "yesValue": 152166.24,
+      "yesValue": 101762.13,
       "noValue": 0.0,
-      "totalValue": 152166.24,
+      "totalValue": 101762.13,
       "traderCount": 2,
       "confidence": 1.0,
-      "url": "https://polymarket.com/event/elc-nor-lin-2027-01-01-nor"
+      "url": "https://polymarket.com/event/iran-leadership-change-by-june-30-2027-674-937-179-655"
     },
     {
-      "marketSlug": "will-the-buffalo-bills-win-the-2027-nfl-league-championship",
-      "question": "Will the Buffalo Bills win the 2027 NFL league championship?",
+      "marketSlug": "will-jean-luc-mlenchon-win-the-2027-french-presidential-election",
+      "question": "Will Jean-Luc Mélenchon win the 2027 French presidential election?",
       "side": "YES",
-      "yesValue": 59481.54,
-      "noValue": 3126.42,
-      "totalValue": 62607.96,
+      "yesValue": 45167.53,
+      "noValue": 17853.4,
+      "totalValue": 63020.93,
       "traderCount": 2,
-      "confidence": 0.95,
-      "url": "https://polymarket.com/event/will-the-buffalo-bills-win-the-2027-nfl-league-championship"
+      "confidence": 0.717,
+      "url": "https://polymarket.com/event/will-jean-luc-mlenchon-win-the-2027-french-presidential-election"
+    },
+    {
+      "marketSlug": "will-franois-hollande-win-the-2027-french-presidential-election",
+      "question": "Will François Hollande win the 2027 French presidential election?",
+      "side": "NO",
+      "yesValue": 13598.23,
+      "noValue": 46825.0,
+      "totalValue": 60423.23,
+      "traderCount": 3,
+      "confidence": 0.775,
+      "url": "https://polymarket.com/event/will-franois-hollande-win-the-2027-french-presidential-election"
     },
     {
       "marketSlug": "will-san-antonio-spurs-win-the-2027-nba-finals",
@@ -83,59 +105,70 @@
       "url": "https://polymarket.com/event/will-the-chicago-bears-win-the-2027-nfl-league-championship"
     },
     {
-      "marketSlug": "elc-bir-por-2027-01-01-bir",
-      "question": "Will Birmingham City FC win on 2027-01-01?",
-      "side": "NO",
-      "yesValue": 561.58,
-      "noValue": 7491.7,
-      "totalValue": 8053.28,
-      "traderCount": 2,
-      "confidence": 0.93,
-      "url": "https://polymarket.com/event/elc-bir-por-2027-01-01-bir"
-    },
-    {
-      "marketSlug": "will-the-price-of-bitcoin-be-less-than-40000-on-january-1-2027",
-      "question": "Will the price of Bitcoin be less than $40,000 on January 1?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 4950.67,
-      "totalValue": 4950.67,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-the-price-of-bitcoin-be-less-than-40000-on-january-1-2027"
-    },
-    {
-      "marketSlug": "elc-bir-por-2027-01-01-halftime-result-home",
-      "question": "Birmingham City FC leading at halftime?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 2970.08,
-      "totalValue": 2970.08,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/elc-bir-por-2027-01-01-halftime-result-home"
-    },
-    {
-      "marketSlug": "will-kylian-mbappe-score-the-most-goals-in-the-2026-27-uefa-champions-league",
-      "question": "Will Kylian Mbappé score the most goals in the 2026-27 UEFA Champions League?",
-      "side": "NO",
-      "yesValue": 0.0,
-      "noValue": 1327.22,
-      "totalValue": 1327.22,
-      "traderCount": 2,
-      "confidence": 1.0,
-      "url": "https://polymarket.com/event/will-kylian-mbappe-score-the-most-goals-in-the-2026-27-uefa-champions-league"
-    },
-    {
-      "marketSlug": "elc-bir-por-2027-01-01-halftime-result-away",
-      "question": "Portsmouth FC leading at halftime?",
+      "marketSlug": "cuban-regime-falls-by-june-30-2027",
+      "question": "Cuban regime falls by June 30, 2027?",
       "side": "YES",
-      "yesValue": 1013.05,
+      "yesValue": 7087.1,
+      "noValue": 821.71,
+      "totalValue": 7908.81,
+      "traderCount": 2,
+      "confidence": 0.896,
+      "url": "https://polymarket.com/event/cuban-regime-falls-by-june-30-2027"
+    },
+    {
+      "marketSlug": "jensen-huang-announced-resignation-or-removal-again-by-march-31-2027",
+      "question": "Jensen Huang announced resignation or removal again by March 31, 2027?",
+      "side": "YES",
+      "yesValue": 3570.18,
+      "noValue": 333.63,
+      "totalValue": 3903.81,
+      "traderCount": 2,
+      "confidence": 0.915,
+      "url": "https://polymarket.com/event/jensen-huang-announced-resignation-or-removal-again-by-march-31-2027"
+    },
+    {
+      "marketSlug": "will-raphal-glucksmann-win-the-2027-french-presidential-election",
+      "question": "Will Raphaël Glucksmann win the 2027 French presidential election?",
+      "side": "YES",
+      "yesValue": 3653.11,
       "noValue": 0.0,
-      "totalValue": 1013.05,
+      "totalValue": 3653.11,
       "traderCount": 2,
       "confidence": 1.0,
-      "url": "https://polymarket.com/event/elc-bir-por-2027-01-01-halftime-result-away"
+      "url": "https://polymarket.com/event/will-raphal-glucksmann-win-the-2027-french-presidential-election"
+    },
+    {
+      "marketSlug": "will-russia-invade-another-country-by-december-31-2027",
+      "question": "Will Russia invade another country by December 31, 2027?",
+      "side": "YES",
+      "yesValue": 2646.55,
+      "noValue": 290.96,
+      "totalValue": 2937.52,
+      "traderCount": 2,
+      "confidence": 0.901,
+      "url": "https://polymarket.com/event/will-russia-invade-another-country-by-december-31-2027"
+    },
+    {
+      "marketSlug": "taylor-swift-pregnant-by-june-30-2027",
+      "question": "Taylor Swift pregnant by June 30, 2027?",
+      "side": "YES",
+      "yesValue": 1817.01,
+      "noValue": 0.0,
+      "totalValue": 1817.01,
+      "traderCount": 2,
+      "confidence": 1.0,
+      "url": "https://polymarket.com/event/taylor-swift-pregnant-by-june-30-2027"
+    },
+    {
+      "marketSlug": "es2-gir-sab-2027-01-02-gir",
+      "question": "Will Girona FC win on 2027-01-02?",
+      "side": "NO",
+      "yesValue": 362.88,
+      "noValue": 512.54,
+      "totalValue": 875.42,
+      "traderCount": 2,
+      "confidence": 0.585,
+      "url": "https://polymarket.com/event/es2-gir-sab-2027-01-02-gir"
     }
   ]
 }
